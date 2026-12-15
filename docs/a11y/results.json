@@ -1,0 +1,193 @@
+{
+  "url": "http://127.0.0.1:3112/docs/a11y/nav-pattern.html",
+  "date": "2026-12-11T06:52:14.573Z",
+  "results": [
+    {
+      "name": "axe: closed page has no WCAG A/AA violations",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Tab order: skip link, then brand, then About",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "Calvin Institute of Technology — home"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "About"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Academics"
+        },
+        {
+          "tag": "A",
+          "label": "Life at Calvin"
+        },
+        {
+          "tag": "A",
+          "label": "Admissions"
+        },
+        {
+          "tag": "A",
+          "label": "News & Events"
+        },
+        {
+          "tag": "A",
+          "label": "More to Explore"
+        }
+      ]
+    },
+    {
+      "name": "Keyboard reaches the About trigger",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "label": "About"
+      }
+    },
+    {
+      "name": "Enter opens the About panel",
+      "pass": true,
+      "detail": {
+        "expanded": "true",
+        "visible": true
+      }
+    },
+    {
+      "name": "Focus stays on the trigger after open",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "label": "About"
+      }
+    },
+    {
+      "name": "Next Tab enters the panel at its first link",
+      "pass": true,
+      "detail": {
+        "tag": "A",
+        "label": "Calvin in Brief"
+      }
+    },
+    {
+      "name": "Keyboard focus has a visible 2 px ring",
+      "pass": true,
+      "detail": {
+        "width": "2px",
+        "style": "solid",
+        "color": "rgb(252, 175, 23)",
+        "offset": "2px"
+      }
+    },
+    {
+      "name": "Escape closes the panel and returns focus to the trigger",
+      "pass": true,
+      "detail": {
+        "expanded": "false",
+        "hidden": true,
+        "active": "About"
+      }
+    },
+    {
+      "name": "Open panel does not cover its trigger",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "hit": "BUTTON.nav-btn"
+      }
+    },
+    {
+      "name": "All visible controls are at least 44 x 44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Panel closes when focus leaves it, so focus is never behind the surface",
+      "pass": true,
+      "detail": {
+        "lastLink": {
+          "tag": "A",
+          "label": "Future of Calvin"
+        },
+        "focusOut": {
+          "hidden": true,
+          "expanded": "false",
+          "focused": "Academics",
+          "unobscured": true
+        }
+      }
+    },
+    {
+      "name": "Outside click closes the panel",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "Menu opens a modal dialog, focus inside, background inert",
+      "pass": true,
+      "detail": {
+        "hidden": false,
+        "modal": "true",
+        "focusInside": true,
+        "inert": true
+      }
+    },
+    {
+      "name": "Tab is trapped inside the open sheet",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "axe: open sheet has no WCAG A/AA violations",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Escape closes the sheet, restores focus, clears inert",
+      "pass": true,
+      "detail": {
+        "hidden": true,
+        "focused": "Open menu",
+        "inert": false
+      }
+    },
+    {
+      "name": "320 px viewport has no horizontal scroll",
+      "pass": true,
+      "detail": {
+        "scrollWidth": 320,
+        "innerWidth": 320
+      }
+    },
+    {
+      "name": "Reduced motion removes the panel transition",
+      "pass": true,
+      "detail": {
+        "duration": "1e-06s",
+        "animation": "1e-06s"
+      }
+    },
+    {
+      "name": "Accessibility tree exposes two named navigations and one main",
+      "pass": {
+        "navs": [
+          "Primary",
+          "Information for"
+        ],
+        "main": 1,
+        "headings": [
+          "Pursuing academic excellence without compromising faith."
+        ]
+      }
+    }
+  ],
+  "failures": 0
+}

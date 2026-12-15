@@ -1,0 +1,108 @@
+/* CIT brand layer. Only brand facts live here: type faces, colours, logo rules,
+   focus, printing. Each concept owns its own composition and must not rely on
+   this file for layout. Sources: DesignGuide 2025.pptx, fonts/, assets/brand/,
+   css/lab.css tokens. Maroon #800507, gold #FCAF17, grey #808285, ink, paper.
+   Guide blue #0F4C81 is the one secondary colour the guide names. */
+
+@font-face {
+  font-family: "Gotham";
+  src: url("../../../../public/fonts/Gotham%20ScreenSmart/GothamSSm-Book.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Gotham";
+  src: url("../../../../public/fonts/Gotham%20ScreenSmart/GothamSSm-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Gotham";
+  src: url("../../../../public/fonts/Gotham%20ScreenSmart/GothamSSm-Bold.otf") format("opentype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Gotham";
+  src: url("../../../../public/fonts/Gotham%20ScreenSmart/GothamSSm-Black.otf") format("opentype");
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Gotham Narrow";
+  src: url("../../../../public/fonts/Gotham%20Narrow/GothamNarrow-Book.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Gotham Narrow";
+  src: url("../../../../public/fonts/Gotham%20Narrow/GothamNarrow-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Gotham Narrow";
+  src: url("../../../../public/fonts/Gotham%20Narrow/GothamNarrow-Bold.otf") format("opentype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  --maroon: #800507;
+  --maroon-deep: #5c0305;
+  --gold: #fcaf17;
+  --gold-deep: #d18f0a;
+  --grey: #808285;
+  --grey-light: #bcbec0;
+  --ink: #16181d;
+  --paper: #f5f2ea;
+  --paper-warm: #ece6d9;
+  --guide-blue: #0f4c81;
+  --sans: "Gotham", "Gotham ScreenSmart", system-ui, sans-serif;
+  --narrow: "Gotham Narrow", "Gotham", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+::selection { background: var(--gold); color: var(--maroon); }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+/* Official lockups. Horizontal logo 260 px wide minimum in print; on screen it
+   sits at 200–260 px. Square mark 150 px. */
+.lockup { display: block; width: 218px; }
+.lockup img { width: 100%; height: auto; }
+.lockup--sm { width: 176px; }
+
+.skip {
+  position: fixed; left: 16px; top: -100px; z-index: 200;
+  background: var(--gold); color: var(--maroon);
+  padding: 10px 16px; font-weight: 700; text-decoration: none;
+}
+.skip:focus { top: 16px; }
+
+.sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

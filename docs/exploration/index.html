@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CIT navigation — six models, working</title>
+    <link rel="icon" href="data:," />
+    <style>
+      @font-face {
+        font-family: "CIT Gotham";
+        src: url("/public/fonts/Gotham%20ScreenSmart/GothamSSm-Book.otf") format("opentype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "CIT Gotham";
+        src: url("/public/fonts/Gotham%20ScreenSmart/GothamSSm-Medium.otf") format("opentype");
+        font-weight: 500 600;
+      }
+      @font-face {
+        font-family: "CIT Gotham Narrow";
+        src: url("/public/fonts/Gotham%20Narrow/GothamNarrow-Book.otf") format("opentype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "CIT Gotham Narrow";
+        src: url("/public/fonts/Gotham%20Narrow/GothamNarrow-Medium.otf") format("opentype");
+        font-weight: 500 600;
+      }
+      @font-face {
+        font-family: "CIT Gotham Narrow";
+        src: url("/public/fonts/Gotham%20Narrow/GothamNarrow-Bold.otf") format("opentype");
+        font-weight: 700 800;
+      }
+
+      :root {
+        --paper: #fcfbf8;
+        --field: #e9e5db;
+        --ink: #17181c;
+        --muted: #5f646c;
+        --line: #d3ccbd;
+        --maroon: #800507;
+        --gold: #fcaf17;
+        --narrow: "CIT Gotham Narrow", "Gotham Narrow", "Arial Narrow", sans-serif;
+        --gotham: "CIT Gotham", "Avenir Next", Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--field); scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--gotham);
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      button { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+      button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 4px;
+      }
+
+      /* ---------- intro: one colour field ---------- */
+      .intro { background: var(--maroon); color: var(--paper); padding: 84px 56px 70px; }
+      .intro-in { max-width: 1320px; margin: 0 auto; }
+      .intro h1 {
+        margin: 0 0 28px;
+        font-family: var(--narrow);
+        font-weight: 600;
+        font-size: clamp(46px, 7vw, 100px);
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+        max-width: 17ch;
+      }
+      .intro p { margin: 0; max-width: 58ch; font-size: 19px; line-height: 1.45; color: #f6ece7; }
+      .intro p b { font-weight: 500; color: var(--paper); }
+      .intro .hint { margin-top: 40px; font-size: 13px; color: #e8c9c4; }
+
+      /* ---------- model shell ---------- */
+      .model {
+        min-height: 100vh;
+        padding: 40px 56px 48px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 28px;
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+      .meta { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; }
+      .meta .n { font-family: var(--narrow); font-size: 13px; color: var(--muted); }
+      .meta h2 { margin: 0; font-family: var(--narrow); font-weight: 600; font-size: 34px; letter-spacing: -0.02em; }
+      .meta .how { margin: 0 0 0 auto; font-size: 13px; color: var(--muted); }
+      .note { margin: 0; max-width: 74ch; font-size: 14px; line-height: 1.55; color: #3a3d43; }
+      .note b { font-weight: 600; }
+      .demo { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+
+      /* ---------- 01 threshold ---------- */
+      .t-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 7vw; align-items: start; width: 100%; }
+      .t-q { margin: 0 0 22px; font-family: var(--narrow); font-size: 19px; color: var(--muted); }
+      .t-intents button {
+        display: block;
+        font-family: var(--narrow);
+        font-weight: 500;
+        font-size: clamp(30px, 4.4vw, 60px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        margin: 0 0 0.06em;
+        color: #23252a;
+        transition: color 0.2s, transform 0.25s;
+      }
+      .t-intents button:hover, .t-intents button.on { color: var(--maroon); transform: translateX(0.12em); }
+      .t-out { border-top: 1px solid var(--line); padding-top: 18px; min-height: 260px; }
+      .t-out .idle { margin: 0; font-size: 14px; color: var(--muted); max-width: 34ch; }
+      .t-path { margin: 0 0 18px; font-family: var(--narrow); font-size: 23px; line-height: 1.25; color: var(--maroon); }
+      .t-path span { color: var(--muted); }
+      .t-links { display: grid; gap: 4px; }
+      .t-links a { font-size: 19px; line-height: 1.5; }
+      .t-links a:hover { color: var(--maroon); }
+
+      /* ---------- 02 term ---------- */
+      .term { width: 100%; }
+      .term .rule { position: relative; height: 1px; background: var(--ink); opacity: 0.5; margin: 12px 0 0; }
+      .term .stops { display: flex; justify-content: space-between; margin: 0; }
+      .term .stops button { position: relative; font-family: var(--narrow); font-size: 20px; color: var(--muted); padding-bottom: 14px; }
+      .term .stops button.on { color: var(--ink); }
+      .term .stops button.on::after { content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 2px; background: var(--gold); }
+      .term .list { margin-top: 40px; display: grid; gap: 22px; max-width: 780px; }
+      .term .item { display: grid; grid-template-columns: 130px 1fr; gap: 26px; align-items: baseline; }
+      .term .item .when { font-size: 12.5px; color: var(--muted); }
+      .term .item h3 { margin: 0 0 4px; font-family: var(--narrow); font-weight: 500; font-size: 24px; line-height: 1.15; }
+      .term .item .to { font-size: 14px; color: var(--maroon); }
+      .term .item .to span { color: var(--line); padding: 0 6px; }
+
+      /* ---------- 03 grounds ---------- */
+      .grounds { position: relative; width: 100%; height: 58vh; min-height: 380px; }
+      .grounds svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .grounds .zone { cursor: pointer; }
+      .grounds .zone polygon { fill: transparent; stroke: #b9b2a2; stroke-width: 1.2; transition: stroke 0.2s, fill 0.2s; }
+      .grounds .zone text { font-family: var(--narrow); font-size: 21px; fill: #2b2e34; pointer-events: none; }
+      .grounds .zone:hover polygon, .grounds .zone.on polygon { stroke: var(--maroon); fill: rgba(128, 5, 7, 0.05); }
+      .grounds .zone:focus { outline: none; }
+      .grounds .zone:hover text, .grounds .zone.on text { fill: var(--maroon); }
+      .grounds .cap {
+        position: absolute;
+        width: 250px;
+        border-top: 2px solid var(--gold);
+        padding-top: 10px;
+        pointer-events: none;
+      }
+      .grounds .cap b { display: block; font-family: var(--narrow); font-weight: 500; font-size: 19px; margin-bottom: 6px; }
+      .grounds .cap a { display: block; font-size: 14px; line-height: 1.7; pointer-events: auto; }
+      .grounds .cap a:hover { color: var(--maroon); }
+      .grounds .hint { position: absolute; left: 0; bottom: 0; font-size: 13px; color: var(--muted); }
+
+      /* ---------- 04 catalogue ---------- */
+      .cat-wrap { display: grid; grid-template-columns: 180px 1fr; gap: 48px; width: 100%; height: 62vh; min-height: 380px; }
+      .cat-run { padding-top: 6px; }
+      .cat-run .now { display: block; font-family: var(--narrow); font-weight: 500; font-size: 20px; }
+      .cat-run .pos { display: block; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+      .cat { overflow-y: auto; padding-right: 24px; scroll-behavior: smooth; }
+      .cat-sec { padding: 0 0 44px; }
+      .cat-sec h3 { margin: 0 0 12px; font-family: var(--narrow); font-weight: 500; font-size: 34px; line-height: 1; letter-spacing: -0.02em; }
+      .cat-sec p { margin: 0 0 10px; font-size: 14px; color: var(--muted); max-width: 46ch; }
+      .cat-sec .links { columns: 2; column-gap: 40px; }
+      .cat-sec .links a { display: block; font-size: 15px; line-height: 1.9; }
+      .cat-sec .links a:hover { color: var(--maroon); }
+
+      /* ---------- 05 question ---------- */
+      .ask { width: 100%; max-width: 1100px; }
+      .ask input {
+        width: 100%;
+        border: 0;
+        border-bottom: 1px solid var(--ink);
+        background: none;
+        font-family: var(--narrow);
+        font-weight: 500;
+        font-size: clamp(30px, 4.6vw, 58px);
+        letter-spacing: -0.02em;
+        padding: 6px 0 10px;
+        color: var(--ink);
+      }
+      .ask input::placeholder { color: #b4ad9e; }
+      .ask input:focus { outline: none; border-bottom-color: var(--maroon); }
+      .ask .count { margin: 12px 0 0; font-size: 13px; color: var(--muted); min-height: 20px; }
+      .ask .idx { margin-top: 26px; columns: 4; column-gap: 34px; }
+      .ask .idx a { display: block; font-size: 15px; line-height: 1.85; break-inside: avoid; transition: opacity 0.18s; }
+      .ask .idx a .g { color: var(--muted); font-size: 12px; display: block; }
+      .ask .idx a.dim { opacity: 0.08; }
+      .ask .idx a.hit { color: var(--maroon); }
+
+      /* ---------- 06 web ---------- */
+      .web-wrap { display: grid; grid-template-columns: 1fr 300px; gap: 48px; width: 100%; height: 58vh; min-height: 380px; }
+      .web { position: relative; }
+      .web svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .web svg line { stroke: #c8c1b1; stroke-width: 1; transition: stroke 0.2s; }
+      .web svg line.on { stroke: var(--gold); stroke-width: 2; }
+      .web .node {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        font-family: var(--narrow);
+        font-weight: 500;
+        font-size: 19px;
+        color: #2b2e34;
+        white-space: nowrap;
+        transition: color 0.2s;
+      }
+      .web .node::before { content: ""; position: absolute; left: -14px; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--line); transform: translateY(-50%); }
+      .web .node.on { color: var(--maroon); font-size: 24px; }
+      .web .node.on::before { background: var(--gold); }
+      .web .node.near { color: var(--ink); }
+      .web .node.near::before { background: var(--maroon); }
+      .web-side { padding-top: 6px; border-top: 2px solid var(--gold); }
+      .web-side b { display: block; font-family: var(--narrow); font-weight: 500; font-size: 22px; margin-bottom: 8px; }
+      .web-side p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+      .web-side a { display: block; font-size: 16px; line-height: 1.85; }
+      .web-side a:hover { color: var(--maroon); }
+
+      /* ---------- close ---------- */
+      .close { background: var(--ink); color: var(--paper); padding: 76px 56px 84px; }
+      .close-in { max-width: 1320px; margin: 0 auto; }
+      .close h2 { margin: 0 0 30px; font-family: var(--narrow); font-weight: 600; font-size: 44px; letter-spacing: -0.03em; }
+      .close ol { margin: 0; padding: 0; list-style: none; max-width: 900px; }
+      .close li { display: grid; grid-template-columns: 180px 1fr; gap: 26px; padding: 13px 0; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 15px; line-height: 1.5; }
+      .close li:first-child { border-top: 0; }
+      .close li b { font-family: var(--narrow); font-weight: 500; font-size: 18px; }
+      .close .limits { margin-top: 38px; font-size: 13px; color: #b9b6ad; max-width: 80ch; }
+      .close a { border-bottom: 1px solid #6e6a60; }
+
+      @media (max-width: 900px) {
+        .intro, .model, .close { padding-left: 24px; padding-right: 24px; }
+        .t-wrap, .cat-wrap, .web-wrap { grid-template-columns: 1fr; gap: 28px; }
+        .cat-wrap { height: auto; }
+        .cat { max-height: 60vh; }
+        .meta .how { margin-left: 0; width: 100%; }
+        .ask .idx { columns: 2; }
+        .web-wrap { height: 64vh; }
+        .grounds { height: 52vh; }
+        .close li { grid-template-columns: 1fr; gap: 4px; }
+        .model { min-height: 0; padding-top: 32px; padding-bottom: 40px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; scroll-behavior: auto !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="intro">
+      <div class="intro-in">
+        <h1>Navigation is not a menu.</h1>
+        <p>
+          Three rounds changed how navigation looked. All three kept one model: six
+          labels, then links, then utilities. The drawing changed; the thinking did not.
+          These six are six different models, and <b>they work</b>. Use them.
+        </p>
+        <p class="hint">Choose · type · scroll · follow. Every label is the real CIT label.</p>
+      </div>
+    </header>
+
+    <main>
+      <!-- 01 -->
+      <section class="model" id="threshold">
+        <div class="meta"><span class="n">01</span><h2>The Threshold</h2><p class="how">Choose a reason.</p></div>
+        <div class="demo">
+          <div class="t-wrap">
+            <div>
+              <p class="t-q">What brings you here?</p>
+              <div class="t-intents" id="intents">
+                <button data-intent="study">To study</button>
+                <button data-intent="apply">To apply</button>
+                <button data-intent="visit">To visit</button>
+                <button data-intent="research">To research</button>
+                <button data-intent="work">To work here</button>
+                <button data-intent="find">To find something</button>
+              </div>
+            </div>
+            <div class="t-out" id="t-out" aria-live="polite">
+              <p class="idle">The site begins with your reason, not with our departments. Choose one and the institution answers with a path and the three or four pages that path needs.</p>
+            </div>
+          </div>
+        </div>
+        <p class="note"><b>Model: intention.</b> The six sections are outcomes, not the front door. A visitor states a purpose; the site builds a short path and ends at real destinations. No visitor has to know that "Academics" exists before they can study.</p>
+      </section>
+
+      <!-- 02 -->
+      <section class="model" id="term">
+        <div class="meta"><span class="n">02</span><h2>The Term</h2><p class="how">Choose a time.</p></div>
+        <div class="demo">
+          <div class="term">
+            <div class="stops" id="stops">
+              <button data-term="now" class="on">Now</button>
+              <button data-term="week">This week</button>
+              <button data-term="term">This term</button>
+              <button data-term="year">Next year</button>
+            </div>
+            <div class="rule"></div>
+            <div class="list" id="term-list"></div>
+          </div>
+        </div>
+        <p class="note"><b>Model: time.</b> The institution is organised by when things happen, not by department. Deadlines, events and openings sit on one line. Sections become filters on time, and the answer to "what matters now?" comes first.</p>
+      </section>
+
+      <!-- 03 -->
+      <section class="model" id="grounds">
+        <div class="meta"><span class="n">03</span><h2>The Grounds</h2><p class="how">Choose a place.</p></div>
+        <div class="demo">
+          <div class="grounds" id="grounds-demo">
+            <svg viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 430 C 180 400, 300 470, 470 440 S 760 380, 940 420 S 1120 470, 1200 440" fill="none" stroke="#ddd6c7" stroke-width="1" />
+              <path d="M0 520 C 220 490, 380 550, 600 520 S 900 470, 1200 510" fill="none" stroke="#ddd6c7" stroke-width="1" />
+              <path d="M120 0 C 160 140, 120 260, 170 380 S 210 520, 180 600" fill="none" stroke="#ddd6c7" stroke-width="1" />
+              <path d="M980 0 C 940 150, 1010 280, 960 400 S 920 520, 960 600" fill="none" stroke="#ddd6c7" stroke-width="1" />
+            </svg>
+            <div class="hint">Six zones. Choose one to see what is inside.</div>
+          </div>
+        </div>
+        <p class="note"><b>Model: place.</b> The plan is the navigation. The six sections are grounds on it and the destinations are what stands there. Position carries meaning, so a visitor learns the institution as a place, not as a list.</p>
+      </section>
+
+      <!-- 04 -->
+      <section class="model" id="catalogue">
+        <div class="meta"><span class="n">04</span><h2>The Catalogue</h2><p class="how">Scroll the whole.</p></div>
+        <div class="demo">
+          <div class="cat-wrap">
+            <div class="cat-run">
+              <span class="now" id="cat-now">Academics</span>
+              <span class="pos" id="cat-pos">1 of 6</span>
+            </div>
+            <div class="cat" id="cat"></div>
+          </div>
+        </div>
+        <p class="note"><b>Model: document.</b> The whole institution is one continuous text, in the approved order. The margin tells you where you are. Nothing opens and nothing covers the page; navigation is the act of reading on, the way a catalogue is used.</p>
+      </section>
+
+      <!-- 05 -->
+      <section class="model" id="question">
+        <div class="meta"><span class="n">05</span><h2>The Question</h2><p class="how">Type a word.</p></div>
+        <div class="demo">
+          <div class="ask">
+            <input id="ask" type="text" autocomplete="off" spellcheck="false" placeholder="What do you need?" aria-label="Search every destination" />
+            <p class="count" id="ask-count">All 48 destinations, always on the page.</p>
+            <div class="idx" id="idx"></div>
+          </div>
+        </div>
+        <p class="note"><b>Model: query.</b> There is no menu. Every destination is already set in the index; typing only removes what does not match. Discovery is asking. The six sections survive as quiet groups inside the answer.</p>
+      </section>
+
+      <!-- 06 -->
+      <section class="model" id="web">
+        <div class="meta"><span class="n">06</span><h2>The Web</h2><p class="how">Follow a connection.</p></div>
+        <div class="demo">
+          <div class="web-wrap">
+            <div class="web" id="web-demo">
+              <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" id="edges"></svg>
+              <button class="node on" data-node="you" style="left: 50%; top: 46%">You are here</button>
+              <button class="node" data-node="academics" style="left: 26%; top: 20%">Academics</button>
+              <button class="node" data-node="admissions" style="left: 17%; top: 58%">Admissions</button>
+              <button class="node" data-node="life" style="left: 42%; top: 80%">Life at Calvin</button>
+              <button class="node" data-node="about" style="left: 72%; top: 20%">About</button>
+              <button class="node" data-node="news" style="left: 84%; top: 52%">News &amp; Events</button>
+              <button class="node" data-node="more" style="left: 68%; top: 82%">More to Explore</button>
+            </div>
+            <div class="web-side" id="web-side"></div>
+          </div>
+        </div>
+        <p class="note"><b>Model: relation.</b> Destinations are linked by what they mean to each other, not by a tree. You move by following the next useful thing. The six sections stay as anchors, so the map never becomes a maze.</p>
+      </section>
+    </main>
+
+    <footer class="close">
+      <div class="close-in">
+        <h2>What actually differs</h2>
+        <ol>
+          <li><b>The Threshold</b><span>You state a reason. The site answers with a path.</span></li>
+          <li><b>The Term</b><span>You choose a time. The site answers with what happens then.</span></li>
+          <li><b>The Grounds</b><span>You choose a place. The site answers with what stands there.</span></li>
+          <li><b>The Catalogue</b><span>You read the whole. The site answers with where you are.</span></li>
+          <li><b>The Question</b><span>You type. The site answers by removing everything else.</span></li>
+          <li><b>The Web</b><span>You follow a connection. The site answers with the next useful thing.</span></li>
+        </ol>
+        <p class="limits">
+          Working exploration, not production. Every label and destination is the real
+          CIT content. Links are placeholders. Keyboard, reduced motion and focus are
+          supported; screen-reader naming is written but not tested. The earlier rounds
+          are kept at <a href="v4.html">v4</a> and <a href="v3.html">v3</a> for comparison.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      /* ---------- content ---------- */
+      const groups = {
+        academics: {
+          label: "Academics",
+          links: ["Explore Study Programs", "Other Programs", "Academic Calendar", "Faculty & Mentors"],
+          summary: "Programs, calendar and the people who teach.",
+        },
+        admissions: {
+          label: "Admissions",
+          links: ["How to Apply", "Tuition & Scholarships", "Referral Program", "Schedule a Visit", "Admissions FAQ", "Apply Now"],
+          summary: "Steps, costs and a first visit.",
+        },
+        life: {
+          label: "Life at Calvin",
+          links: ["Spiritual Life", "Dormitory Life", "Student Life", "Student Care", "Career & Calling", "Campus Spaces"],
+          summary: "Life on campus, in community and beyond it.",
+        },
+        about: {
+          label: "About",
+          links: ["Calvin in Brief", "Vision & Mission", "Calvin Research Center", "More Than Education", "Statement of Faith", "Reformed Liberal Arts Curriculum (RLAC)", "Partnerships", "Future of Calvin"],
+          summary: "Who we are and what we hold to.",
+        },
+        news: {
+          label: "News & Events",
+          links: ["News", "Events", "Student Achievements", "Gallery"],
+          summary: "What is happening on campus.",
+        },
+        more: {
+          label: "More to Explore",
+          links: ["Wonder Space", "The U Project", "Your Next Chapter", "Challenge Accepted!"],
+          summary: "Programs that start somewhere else.",
+        },
+      };
+
+      /* ---------- 01 threshold ---------- */
+      const intents = {
+        study: { path: ["To study", "Choose a programme", "Academics"], groups: ["academics", "admissions"] },
+        apply: { path: ["To apply", "Check steps and costs", "Admissions"], groups: ["admissions", "academics"] },
+        visit: { path: ["To visit", "Book a time", "Admissions"], groups: ["admissions", "life"] },
+        research: { path: ["To research", "The research centre", "About"], groups: ["about", "academics"] },
+        work: { path: ["To work here", "Offices and vocations", "Offices"], groups: ["about", "news"] },
+        find: { path: ["To find something", "Ask the institute", "Search"], groups: ["about", "academics"] },
+      };
+      const tOut = document.getElementById("t-out");
+      document.querySelectorAll("#intents button").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#intents button").forEach((x) => x.classList.remove("on"));
+          b.classList.add("on");
+          const d = intents[b.dataset.intent];
+          const links = d.groups.flatMap((g) => groups[g].links.slice(0, g === "academics" ? 3 : 2));
+          tOut.innerHTML =
+            '<p class="t-path">' + d.path.join(" <span>→</span> ") + "</p>" +
+            '<div class="t-links">' + links.map((l) => '<a href="#">' + l + "</a>").join("") + "</div>";
+        });
+      });
+
+      /* ---------- 02 term ---------- */
+      const terms = {
+        now: [
+          ["Today", "Applications for the January intake are open", ["How to Apply", "Tuition & Scholarships"]],
+          ["This month", "Semester ends on 19 December", ["Academic Calendar"]],
+          ["Every Wednesday", "Advent chapel, 07.00", ["Spiritual Life", "Events"]],
+        ],
+        week: [
+          ["Saturday, 10.00", "Open house on campus", ["Schedule a Visit", "Campus Spaces"]],
+          ["Friday, 18.00", "Student exhibition", ["Gallery", "Student Achievements"]],
+          ["All week", "Library hours extended to 23.00", ["Library"]],
+        ],
+        term: [
+          ["12 January", "January intake begins", ["Academic Calendar", "How to Apply"]],
+          ["5 January", "Dormitory applications close", ["Dormitory Life", "Student Care"]],
+          ["28 January", "Research symposium", ["Calvin Research Center", "Events"]],
+        ],
+        year: [
+          ["August", "The new curriculum begins", ["Other Programs", "Reformed Liberal Arts Curriculum (RLAC)"]],
+          ["14 August", "Alumni reunion", ["Alumni Events", "Honor Graduates"]],
+          ["September", "Wonder Space opens", ["Wonder Space", "The U Project"]],
+        ],
+      };
+      const termList = document.getElementById("term-list");
+      function drawTerm(key) {
+        termList.innerHTML = terms[key]
+          .map(
+            ([when, title, links]) =>
+              '<div class="item"><div class="when">' + when + '</div><div><h3>' + title + '</h3><div class="to">' +
+              links.join(' <span>·</span> ') + "</div></div></div>"
+          )
+          .join("");
+      }
+      document.querySelectorAll("#stops button").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#stops button").forEach((x) => x.classList.remove("on"));
+          b.classList.add("on");
+          drawTerm(b.dataset.term);
+        });
+      });
+      drawTerm("now");
+
+      /* ---------- 03 grounds ---------- */
+      const zones = [
+        { key: "academics", x: 40, y: 90, label: "Academics", building: "40,60 330,60 330,210 40,210" },
+        { key: "admissions", x: 90, y: 255, label: "Admissions", building: "40,225 330,225 330,375 40,375" },
+        { key: "life", x: 420, y: 300, label: "Life at Calvin", building: "380,150 620,150 620,390 380,390" },
+        { key: "about", x: 690, y: 70, label: "About", building: "660,40 900,40 900,200 660,200" },
+        { key: "news", x: 960, y: 230, label: "News & Events", building: "930,210 1170,210 1170,370 930,370" },
+        { key: "more", x: 700, y: 480, label: "More to Explore", building: "660,420 900,420 900,560 660,560" },
+      ];
+      const grounds = document.getElementById("grounds-demo");
+      const gsvg = grounds.querySelector("svg");
+      zones.forEach((z) => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "zone");
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("role", "button");
+        g.setAttribute("aria-label", z.label);
+        g.dataset.zone = z.key;
+        const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        poly.setAttribute("points", z.building);
+        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        text.setAttribute("x", String(z.x));
+        text.setAttribute("y", String(z.y));
+        text.textContent = z.label;
+        g.appendChild(poly);
+        g.appendChild(text);
+        gsvg.appendChild(g);
+      });
+      const gcap = document.createElement("div");
+      gcap.className = "cap";
+      gcap.style.display = "none";
+      grounds.appendChild(gcap);
+      function openZone(g) {
+        grounds.querySelectorAll(".zone").forEach((x) => x.classList.remove("on"));
+        g.classList.add("on");
+        const key = g.dataset.zone;
+        const box = grounds.getBoundingClientRect();
+        const r = g.getBoundingClientRect();
+        const left = Math.min(Math.max(r.left - box.left + r.width * 0.55, 0), box.width - 260);
+        const top = Math.min(r.bottom - box.top + 12, box.height - 150);
+        gcap.style.left = left + "px";
+        gcap.style.top = top + "px";
+        gcap.style.display = "block";
+        gcap.innerHTML =
+          "<b>" + groups[key].label + "</b>" +
+          groups[key].links.slice(0, 4).map((l) => '<a href="#">' + l + "</a>").join("");
+      }
+      grounds.querySelectorAll(".zone").forEach((g) => {
+        g.addEventListener("click", () => openZone(g));
+        g.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZone(g); }
+        });
+      });
+
+      /* ---------- 04 catalogue ---------- */
+      const order = ["academics", "admissions", "life", "about", "news", "more"];
+      const cat = document.getElementById("cat");
+      cat.innerHTML = order
+        .map(
+          (k, i) =>
+            '<section class="cat-sec" data-sec="' + k + '" id="cat-' + k + '"><h3>' + groups[k].label + "</h3><p>" +
+            groups[k].summary + '</p><div class="links">' +
+            groups[k].links.map((l) => '<a href="#">' + l + "</a>").join("") + "</div></section>"
+        )
+        .join("");
+      const catNow = document.getElementById("cat-now");
+      const catPos = document.getElementById("cat-pos");
+      function spy() {
+        const edge = cat.getBoundingClientRect().top + 40;
+        let current = cat.querySelector(".cat-sec");
+        cat.querySelectorAll(".cat-sec").forEach((sec) => {
+          if (sec.getBoundingClientRect().top <= edge) current = sec;
+        });
+        if (!current) return;
+        const k = current.dataset.sec;
+        catNow.textContent = groups[k].label;
+        catPos.textContent = order.indexOf(k) + 1 + " of 6";
+      }
+      cat.addEventListener("scroll", spy, { passive: true });
+      spy();
+
+      /* ---------- 05 question ---------- */
+      const utility = [
+        { g: "Parents", links: ["What Parents Need to Know", "Parent Stories", "Tuition & Scholarships", "Schedule a Visit", "Parent FAQ"] },
+        { g: "Alumni", links: ["Alumni Stories", "Honor Graduates", "Alumni Events"] },
+        { g: "Offices", links: ["Rectorate", "LPMI", "LPPM", "PPKPT"] },
+        { g: "Helpful Links", links: ["Library", "Academic Calendar", "Vocations at Calvin", "Contact Us"] },
+      ];
+      const entries = order.flatMap((k) => groups[k].links.map((l) => ({ l, g: groups[k].label }))).concat(
+        utility.flatMap((u) => u.links.map((l) => ({ l, g: u.g })))
+      );
+      const idx = document.getElementById("idx");
+      idx.innerHTML = entries
+        .map((e) => '<a href="#" data-label="' + e.l.toLowerCase() + '">' + e.l + '<span class="g">' + e.g + "</span></a>")
+        .join("");
+      const ask = document.getElementById("ask");
+      const count = document.getElementById("ask-count");
+      const total = entries.length;
+      ask.addEventListener("input", () => {
+        const q = ask.value.trim().toLowerCase();
+        let hits = 0;
+        idx.querySelectorAll("a").forEach((a) => {
+          const hit = !q || a.dataset.label.includes(q);
+          a.classList.toggle("hit", !!q && hit);
+          a.classList.toggle("dim", !hit);
+          if (hit) hits++;
+        });
+        count.textContent = q ? hits + " of " + total + " destinations match “" + ask.value.trim() + "”" : "All " + total + " destinations, always on the page.";
+      });
+
+      /* ---------- 06 web ---------- */
+      const nodes = {
+        you: { label: "You are here", summary: "Six ways in. Choose a section and follow.", links: order.map((k) => groups[k].label), neighbours: order },
+        academics: { label: "Academics", summary: groups.academics.summary, links: groups.academics.links, neighbours: ["you", "admissions", "about"] },
+        admissions: { label: "Admissions", summary: groups.admissions.summary, links: groups.admissions.links, neighbours: ["you", "academics", "life"] },
+        life: { label: "Life at Calvin", summary: groups.life.summary, links: groups.life.links, neighbours: ["you", "admissions", "news"] },
+        about: { label: "About", summary: groups.about.summary, links: groups.about.links, neighbours: ["you", "academics", "news"] },
+        news: { label: "News & Events", summary: groups.news.summary, links: groups.news.links, neighbours: ["you", "life", "about", "more"] },
+        more: { label: "More to Explore", summary: groups.more.summary, links: groups.more.links, neighbours: ["you", "news"] },
+      };
+      const pos = {
+        you: [500, 276], academics: [260, 120], admissions: [170, 348],
+        life: [420, 480], about: [720, 120], news: [840, 312], more: [680, 492],
+      };
+      const edges = document.getElementById("edges");
+      const seen = new Set();
+      Object.entries(nodes).forEach(([k, n]) => {
+        n.neighbours.forEach((m) => {
+          const id = [k, m].sort().join("-");
+          if (seen.has(id)) return;
+          seen.add(id);
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          line.setAttribute("x1", pos[k][0]); line.setAttribute("y1", pos[k][1]);
+          line.setAttribute("x2", pos[m][0]); line.setAttribute("y2", pos[m][1]);
+          line.dataset.a = k; line.dataset.b = m;
+          edges.appendChild(line);
+        });
+      });
+      const side = document.getElementById("web-side");
+      const webNodes = document.querySelectorAll(".web .node");
+      function openNode(key) {
+        const n = nodes[key];
+        webNodes.forEach((b) => {
+          b.classList.toggle("on", b.dataset.node === key);
+          b.classList.toggle("near", n.neighbours.includes(b.dataset.node));
+        });
+        edges.querySelectorAll("line").forEach((l) => {
+          l.classList.toggle("on", (l.dataset.a === key || l.dataset.b === key));
+        });
+        side.innerHTML =
+          "<b>" + n.label + "</b><p>" + n.summary + '</p>' +
+          n.links.map((l) => '<a href="#">' + l + "</a>").join("");
+      }
+      webNodes.forEach((b) => b.addEventListener("click", () => openNode(b.dataset.node)));
+      openNode("you");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,324 @@
+{
+  "axe": {
+    "classic-desktop-closed": {
+      "violations": [],
+      "incomplete": []
+    },
+    "classic-desktop-open": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    "mega-desktop-closed": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    "mega-desktop-open": {
+      "violations": [],
+      "incomplete": []
+    },
+    "editorial-desktop-closed": {
+      "violations": [],
+      "incomplete": []
+    },
+    "editorial-desktop-open": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    "immersive-desktop-closed": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    "immersive-desktop-open": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    "split-desktop-closed": {
+      "violations": [],
+      "incomplete": []
+    },
+    "split-desktop-open": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    "experimental-desktop-closed": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    "experimental-desktop-open": {
+      "violations": [],
+      "incomplete": []
+    },
+    "classic-mobile-closed": {
+      "violations": [],
+      "incomplete": []
+    },
+    "classic-mobile-open": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    "mega-mobile-closed": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    "mega-mobile-open": {
+      "violations": [],
+      "incomplete": []
+    },
+    "editorial-mobile-closed": {
+      "violations": [],
+      "incomplete": []
+    },
+    "editorial-mobile-open": {
+      "violations": [],
+      "incomplete": []
+    },
+    "immersive-mobile-closed": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    "immersive-mobile-open": {
+      "violations": [],
+      "incomplete": []
+    },
+    "split-mobile-closed": {
+      "violations": [],
+      "incomplete": []
+    },
+    "split-mobile-open": {
+      "violations": [],
+      "incomplete": []
+    },
+    "experimental-mobile-closed": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    "experimental-mobile-open": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    }
+  },
+  "targets": {
+    "classic-desktop": [],
+    "mega-desktop": [],
+    "editorial-desktop": [],
+    "immersive-desktop": [],
+    "split-desktop": [],
+    "experimental-desktop": [],
+    "classic-mobile": [],
+    "mega-mobile": [],
+    "editorial-mobile": [],
+    "immersive-mobile": [],
+    "split-mobile": [],
+    "experimental-mobile": []
+  },
+  "keyboard": {
+    "classic-desktop": {
+      "focused": true,
+      "open": true,
+      "small": 0,
+      "smallList": [],
+      "focusAfterOpen": "Academics",
+      "insidePanel": false,
+      "tabReachedPanel": true,
+      "tabPresses": 8,
+      "closedByEscape": true,
+      "focusAfterEscape": "Academics"
+    },
+    "mega-desktop": {
+      "focused": true,
+      "open": true,
+      "small": 0,
+      "smallList": [],
+      "focusAfterOpen": "Close",
+      "insidePanel": false,
+      "tabReachedPanel": true,
+      "tabPresses": 1,
+      "closedByEscape": true,
+      "focusAfterEscape": "Explore"
+    },
+    "editorial-desktop": {
+      "focused": true,
+      "open": true,
+      "small": 0,
+      "smallList": [],
+      "focusAfterOpen": "Close",
+      "insidePanel": false,
+      "tabReachedPanel": true,
+      "tabPresses": 1,
+      "closedByEscape": true,
+      "focusAfterEscape": "Index"
+    },
+    "immersive-desktop": {
+      "focused": true,
+      "open": true,
+      "small": 0,
+      "smallList": [],
+      "focusAfterOpen": "Academics",
+      "insidePanel": false,
+      "tabReachedPanel": true,
+      "tabPresses": 6,
+      "closedByEscape": true,
+      "focusAfterEscape": "Academics"
+    },
+    "split-desktop": {
+      "focused": true,
+      "open": true,
+      "small": 0,
+      "smallList": [],
+      "focusAfterOpen": "Academics",
+      "insidePanel": false,
+      "tabReachedPanel": true,
+      "tabPresses": 9,
+      "closedByEscape": true,
+      "focusAfterEscape": "Academics"
+    },
+    "experimental-desktop": {
+      "focused": true,
+      "open": true,
+      "small": 0,
+      "smallList": [],
+      "focusAfterOpen": "Academics",
+      "insidePanel": true,
+      "tabReachedPanel": true,
+      "tabPresses": 1,
+      "closedByEscape": true,
+      "focusAfterEscape": "Menu"
+    },
+    "classic-mobile": {
+      "focused": true,
+      "open": true,
+      "small": 0,
+      "smallList": [],
+      "focusAfterOpen": "Close menu",
+      "insidePanel": true,
+      "tabReachedPanel": true,
+      "tabPresses": 1,
+      "closedByEscape": true,
+      "focusAfterEscape": "Open menu"
+    },
+    "mega-mobile": {
+      "focused": true,
+      "open": true,
+      "small": 0,
+      "smallList": [],
+      "focusAfterOpen": "Close menu",
+      "insidePanel": true,
+      "tabReachedPanel": true,
+      "tabPresses": 1,
+      "closedByEscape": true,
+      "focusAfterEscape": "Explore"
+    },
+    "editorial-mobile": {
+      "focused": true,
+      "open": true,
+      "small": 0,
+      "smallList": [],
+      "focusAfterOpen": "Close menu",
+      "insidePanel": true,
+      "tabReachedPanel": true,
+      "tabPresses": 1,
+      "closedByEscape": true,
+      "focusAfterEscape": "Index"
+    },
+    "immersive-mobile": {
+      "focused": true,
+      "open": true,
+      "small": 0,
+      "smallList": [],
+      "focusAfterOpen": "Close panel",
+      "insidePanel": true,
+      "tabReachedPanel": true,
+      "tabPresses": 1,
+      "closedByEscape": true,
+      "focusAfterEscape": "Academics"
+    },
+    "split-mobile": {
+      "focused": true,
+      "open": true,
+      "small": 0,
+      "smallList": [],
+      "focusAfterOpen": "Close menu",
+      "insidePanel": true,
+      "tabReachedPanel": true,
+      "tabPresses": 1,
+      "closedByEscape": true,
+      "focusAfterEscape": "Open menu"
+    },
+    "experimental-mobile": {
+      "focused": true,
+      "open": true,
+      "small": 0,
+      "smallList": [],
+      "focusAfterOpen": "Academics",
+      "insidePanel": true,
+      "tabReachedPanel": true,
+      "tabPresses": 1,
+      "closedByEscape": true,
+      "focusAfterEscape": "Menu"
+    }
+  },
+  "errors": {
+    "classic-desktop": [],
+    "mega-desktop": [],
+    "editorial-desktop": [],
+    "immersive-desktop": [],
+    "split-desktop": [],
+    "experimental-desktop": [],
+    "classic-mobile": [],
+    "mega-mobile": [],
+    "editorial-mobile": [],
+    "immersive-mobile": [],
+    "split-mobile": [],
+    "experimental-mobile": []
+  },
+  "shots": [
+    "impl-classic-desktop-closed.png",
+    "impl-classic-desktop-open.png",
+    "impl-mega-desktop-closed.png",
+    "impl-mega-desktop-open.png",
+    "impl-editorial-desktop-closed.png",
+    "impl-editorial-desktop-open.png",
+    "impl-immersive-desktop-closed.png",
+    "impl-immersive-desktop-open.png",
+    "impl-split-desktop-closed.png",
+    "impl-split-desktop-open.png",
+    "impl-experimental-desktop-closed.png",
+    "impl-experimental-desktop-open.png",
+    "impl-classic-mobile-closed.png",
+    "impl-classic-mobile-open.png",
+    "impl-mega-mobile-closed.png",
+    "impl-mega-mobile-open.png",
+    "impl-editorial-mobile-closed.png",
+    "impl-editorial-mobile-open.png",
+    "impl-immersive-mobile-closed.png",
+    "impl-immersive-mobile-open.png",
+    "impl-split-mobile-closed.png",
+    "impl-split-mobile-open.png",
+    "impl-experimental-mobile-closed.png",
+    "impl-experimental-mobile-open.png"
+  ]
+}

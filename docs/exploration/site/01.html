@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calvin Institute of Technology — God’s People for God’s Glory</title>
+<meta name="description" content="Calvin Institute of Technology, Kemayoran, Jakarta. A Christian research university. Nine programmes, a Reformed Liberal Arts Curriculum, and research from the first semester.">
+<link rel="icon" href="img/cit-logo-color.png">
+<link rel="stylesheet" href="css/brand.css">
+<style>
+/* 01 — THE THRESHOLD
+   World: an invitation, printed. Maroon field, paper type, gold hairlines.
+   The page is a letter: reason, path, programme, voice, charge. */
+
+:root { --pad: clamp(20px, 5vw, 84px); --rule: rgba(252, 175, 23, 0.38); }
+
+body { background: var(--maroon); color: var(--paper); }
+
+.mast {
+  position: sticky; top: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; padding: 18px var(--pad);
+  background: var(--maroon);
+  border-bottom: 1px solid rgba(252, 175, 23, 0.22);
+}
+.mast__right { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 40px); }
+.mast__link { color: var(--paper); text-decoration: none; font-size: 14px; letter-spacing: .01em; padding: 6px 0; }
+.mast__link span { color: var(--gold); }
+.mast__link:hover, .mast__open:hover { color: var(--gold); }
+.mast__open { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: .01em; }
+.mast__open i { display: block; width: 18px; height: 1px; background: var(--gold); box-shadow: 0 4px 0 var(--gold), 0 -4px 0 var(--gold); }
+
+.wrap { padding: 0 var(--pad); }
+
+/* Hero */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(24px, 4vw, 64px); align-items: end;
+  padding-top: clamp(56px, 9vw, 132px); padding-bottom: clamp(40px, 6vw, 88px);
+  min-height: calc(100svh - 84px);
+}
+.kicker { font-family: var(--narrow); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: rgba(245, 242, 234, .62); }
+.hero h1 {
+  font-size: clamp(46px, 7.1vw, 116px); font-weight: 700;
+  line-height: .94; letter-spacing: -.035em; margin-top: 26px; max-width: 15ch;
+}
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero__foot { display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-end; margin-top: clamp(28px, 4vw, 56px); }
+.hero__lede { max-width: 46ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; color: rgba(245, 242, 234, .82); }
+.act { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 15px; letter-spacing: .01em; padding: 6px 0; border-bottom: 2px solid var(--gold); }
+.act:hover { color: var(--gold); }
+.act svg { width: 20px; height: 10px; }
+
+.hero__fig { position: relative; }
+.hero__fig img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 40%; }
+.hero__fig figcaption { font-family: var(--narrow); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(245,242,234,.55); margin-top: 12px; }
+
+/* Motto band */
+.motto { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.motto span { font-family: var(--narrow); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.motto p { font-family: var(--narrow); font-size: 14px; color: rgba(245,242,234,.7); }
+
+/* Paper body */
+.paper { background: var(--paper); color: var(--ink); padding: clamp(64px, 9vw, 140px) var(--pad) 0; }
+.sec { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px 48px; padding-bottom: clamp(64px, 8vw, 120px); }
+.sec__head { position: sticky; top: 108px; align-self: start; }
+.sec__no { font-family: var(--narrow); font-size: 13px; letter-spacing: .16em; color: var(--maroon); }
+.sec h2 { font-size: clamp(26px, 2.4vw, 36px); line-height: 1.08; letter-spacing: -.02em; margin-top: 10px; max-width: 14ch; }
+.sec__lede { font-size: 15px; line-height: 1.6; color: #4a4d53; margin-top: 14px; max-width: 30ch; }
+
+/* The path: four ways in, numbered, no boxes */
+.path { display: grid; gap: 0; }
+.path li { border-top: 1px solid #d8d2c4; }
+.path li:last-child { border-bottom: 1px solid #d8d2c4; }
+.path a { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: baseline; gap: 20px; padding: clamp(20px, 2.4vw, 30px) 0; text-decoration: none; }
+.path a:hover { color: var(--maroon); }
+.path b { font-family: var(--narrow); font-weight: 500; font-size: 13px; color: var(--gold-deep); letter-spacing: .12em; }
+.path strong { font-size: clamp(21px, 2vw, 28px); font-weight: 500; letter-spacing: -.015em; }
+.path span { font-size: 14px; color: #6b6e73; text-align: right; max-width: 30ch; }
+.path a:hover span { color: var(--maroon); }
+
+/* Nine programmes, preview on the right */
+.progs { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.prog-list li { border-top: 1px solid #d8d2c4; }
+.prog-list li:last-child { border-bottom: 1px solid #d8d2c4; }
+.prog-btn { width: 100%; text-align: left; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; align-items: baseline; padding: 18px 0; }
+.prog-btn b { font-family: var(--narrow); font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--grey); }
+.prog-btn strong { font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; }
+.prog-btn small { display: block; font-size: 13px; color: #6b6e73; margin-top: 4px; }
+.prog-btn[aria-pressed="true"] { color: var(--maroon); }
+.prog-btn[aria-pressed="true"] b { color: var(--maroon); }
+.prog-fig { position: sticky; top: 120px; }
+.prog-fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: opacity .25s; }
+.prog-fig figcaption { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #d8d2c4; margin-top: 12px; padding-top: 10px; font-family: var(--narrow); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6b6e73; }
+
+/* Quote */
+.quote { background: var(--maroon); color: var(--paper); padding: clamp(56px, 8vw, 120px) var(--pad); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); gap: 32px; }
+.quote p { font-size: clamp(28px, 3.6vw, 54px); line-height: 1.08; letter-spacing: -.025em; max-width: 24ch; }
+.quote p i { color: var(--gold); font-style: normal; }
+.quote cite { display: block; margin-top: 30px; font-style: normal; font-family: var(--narrow); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: rgba(245,242,234,.66); }
+.quote cite b { color: var(--gold); font-weight: 500; }
+
+/* Four values */
+.values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 40px); }
+.values > div { border-top: 2px solid var(--maroon); padding-top: 16px; }
+.values h3 { font-size: clamp(18px, 1.6vw, 23px); font-weight: 700; letter-spacing: -.01em; }
+.values p { margin-top: 10px; font-size: 14px; line-height: 1.55; color: #4a4d53; }
+
+/* Full bleed closer */
+.close-band { position: relative; margin-top: clamp(40px, 6vw, 80px); }
+.close-band img { width: 100%; height: clamp(320px, 52vw, 620px); object-fit: cover; }
+.close-copy { position: absolute; inset: auto 0 0 0; padding: clamp(24px, 4vw, 56px) var(--pad); background: linear-gradient(to top, rgba(0,0,0,.72), transparent); color: var(--paper); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+.close-copy h2 { font-size: clamp(24px, 3vw, 44px); line-height: 1.05; letter-spacing: -.02em; max-width: 18ch; }
+.close-copy p { font-family: var(--narrow); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: rgba(245,242,234,.8); }
+
+/* Footer */
+.foot { background: var(--maroon); color: var(--paper); padding: clamp(48px, 6vw, 88px) var(--pad) 28px; }
+.foot__top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr); gap: 28px; padding-bottom: 40px; border-bottom: 1px solid rgba(245,242,234,.18); }
+.foot h3 { font-family: var(--narrow); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 14px; }
+.foot p, .foot a, .foot li { font-size: 14px; line-height: 1.7; color: rgba(245,242,234,.84); text-decoration: none; }
+.foot a:hover { color: var(--gold); }
+.foot blockquote { font-size: 15px; line-height: 1.55; max-width: 32ch; color: rgba(245,242,234,.9); }
+.foot cite { display: block; margin-top: 10px; font-style: normal; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(245,242,234,.5); }
+.foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 22px; font-size: 12px; color: rgba(245,242,234,.55); }
+
+/* Navigation overlay: the reasons */
+.reasons { position: fixed; inset: 0; z-index: 100; background: var(--maroon); color: var(--paper); display: none; overflow-y: auto; }
+.reasons[data-open="true"] { display: grid; grid-template-rows: auto 1fr auto; }
+body[data-nav="open"] { overflow: hidden; }
+.reasons__bar { display: flex; justify-content: space-between; align-items: center; padding: 18px var(--pad); border-bottom: 1px solid rgba(252,175,23,.22); }
+.reasons__bar button { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; }
+.reasons__bar button:hover { color: var(--gold); }
+.reasons__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); padding: clamp(28px, 4vw, 56px) var(--pad); align-items: start; }
+.reasons__ask { font-family: var(--narrow); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: rgba(245,242,234,.55); margin-bottom: 14px; }
+.reasons ol { display: grid; }
+.reasons li { border-top: 1px solid rgba(245,242,234,.16); }
+.reasons li:last-child { border-bottom: 1px solid rgba(245,242,234,.16); }
+.reason { display: block; width: 100%; text-align: left; padding: clamp(8px, 1.1vw, 14px) 0; font-size: clamp(30px, 4.2vw, 64px); line-height: 1.02; letter-spacing: -.03em; font-weight: 700; color: rgba(245,242,234,.55); transition: color .2s; }
+.reason:hover, .reason[aria-current="true"] { color: var(--paper); }
+.reason[aria-current="true"] span { color: var(--gold); }
+.reason span { display: inline-block; margin-left: 10px; font-size: .4em; vertical-align: super; opacity: 0; transition: opacity .2s; }
+.reason:hover span, .reason[aria-current="true"] span { opacity: 1; }
+.reasons__panel { padding-top: 38px; }
+.reasons__panel h2 { font-size: clamp(20px, 1.6vw, 24px); font-weight: 500; letter-spacing: -.01em; }
+.reasons__panel p { margin-top: 8px; font-size: 14px; color: rgba(245,242,234,.6); max-width: 34ch; }
+.reasons__panel ul { margin-top: 18px; }
+.reasons__panel li { border-top: 1px solid rgba(245,242,234,.14); }
+.reasons__panel a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; text-decoration: none; font-size: 15px; }
+.reasons__panel a:hover { color: var(--gold); }
+.reasons__panel a i { font-style: normal; color: rgba(252,175,23,.7); }
+.reasons__panel .act { margin-top: 22px; }
+.reasons__util { display: flex; flex-wrap: wrap; gap: 14px 34px; padding: 18px var(--pad) 24px; border-top: 1px solid rgba(252,175,23,.22); }
+.reasons__util a { font-family: var(--narrow); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(245,242,234,.7); text-decoration: none; }
+.reasons__util a:hover { color: var(--gold); }
+
+@media (max-width: 1080px) {
+  .sec { grid-template-columns: 1fr; }
+  .sec__head { position: static; }
+  .quote { grid-template-columns: 1fr; }
+  .quote > *:first-child { display: none; }
+  .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero__fig img { aspect-ratio: 4 / 3; }
+  .mast { padding: 14px 20px; }
+  .lockup { width: 158px; }
+  .mast__link--apply { display: none; }
+  .path a { grid-template-columns: 40px minmax(0, 1fr); }
+  .path span { grid-column: 2; text-align: left; }
+  .progs { grid-template-columns: 1fr; }
+  .prog-fig { display: none; }
+  .reasons__body { grid-template-columns: 1fr; }
+  .reasons__panel { padding-top: 8px; border-top: 1px solid rgba(245,242,234,.16); }
+  .reason { font-size: clamp(28px, 8.4vw, 40px); }
+  .values { grid-template-columns: 1fr; }
+  .close-copy { position: static; background: var(--maroon); }
+  .foot__top { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <a class="lockup" href="#" aria-label="Calvin Institute of Technology, home">
+    <img src="img/cit-logo-white.png" alt="Calvin Institute of Technology" width="3000" height="980">
+  </a>
+  <div class="mast__right">
+    <button class="mast__open" id="open" aria-expanded="false" aria-controls="reasons"><i aria-hidden="true"></i> Reasons</button>
+    <a class="mast__link mast__link--apply" href="04.html">Apply now <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div>
+      <p class="kicker">Calvin Institute of Technology · Jakarta</p>
+      <h1>Pursuing academic excellence without <em>compromising faith.</em></h1>
+      <div class="hero__foot">
+        <p class="hero__lede">A Christian research university in Kemayoran, Jakarta. Nine undergraduate programmes, a Reformed Liberal Arts Curriculum, and research with faculty from the first semester.</p>
+        <button class="act" data-open-reasons>Begin with a reason
+          <svg viewBox="0 0 20 10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 5h18M14 1l4 4-4 4"/></svg>
+        </button>
+      </div>
+    </div>
+    <figure class="hero__fig">
+      <img src="img/mg7709-scaled-1.jpg" alt="Students together on the Calvin Institute of Technology campus">
+      <figcaption>Life at Calvin · Jakarta</figcaption>
+    </figure>
+  </section>
+
+  <div class="wrap">
+    <div class="motto">
+      <span>God’s People for God’s Glory</span>
+      <p>Shaping a life every day.</p>
+    </div>
+  </div>
+
+  <div class="paper">
+    <section class="sec wrap" id="path">
+      <div class="sec__head">
+        <p class="sec__no">01 — The path</p>
+        <h2>Four ways in.</h2>
+        <p class="sec__lede">You do not need to know the shape of the university. Start where you are.</p>
+      </div>
+      <ol class="path">
+        <li><a href="#programmes"><b>01</b><strong>Choose a programme</strong><span>Nine programmes in two faculties.</span></a></li>
+        <li><a href="04.html"><b>02</b><strong>Apply online</strong><span>Admissions are rolling, all year.</span></a></li>
+        <li><a href="04.html"><b>03</b><strong>Speak to a counsellor</strong><span>0812-1272-1250 · admissions@calvin.ac.id</span></a></li>
+        <li><a href="03.html"><b>04</b><strong>Visit the campus</strong><span>Menara Calvin, Kemayoran, Jakarta.</span></a></li>
+      </ol>
+    </section>
+
+    <section class="sec wrap" id="programmes">
+      <div class="sec__head">
+        <p class="sec__no">02 — Study</p>
+        <h2>Nine programmes.<br>One curriculum.</h2>
+        <p class="sec__lede">Two faculties, and a Reformed Liberal Arts Curriculum that runs through both.</p>
+      </div>
+      <div class="progs">
+        <ul class="prog-list" id="prog-list">
+          <li><button class="prog-btn" data-img="img/prog-IBDA.webp" data-name="IT and Big Data Analytics" aria-pressed="true"><b>IBDA</b><strong>IT and Big Data Analytics<small>Data Analytics · Cybersecurity</small></strong></button></li>
+          <li><button class="prog-btn" data-img="img/prog-CDS.webp" data-name="Computer and Data Science" aria-pressed="false"><b>CDS</b><strong>Computer and Data Science<small>Artificial Intelligence · Data Science</small></strong></button></li>
+          <li><button class="prog-btn" data-img="img/prog-IRES.webp" data-name="Intelligent Robotics and Electronic Systems" aria-pressed="false"><b>IRES</b><strong>Intelligent Robotics and Electronic Systems<small>Robotics · Smart Industry</small></strong></button></li>
+          <li><button class="prog-btn" data-img="img/prog-CFP.webp" data-name="Chemical and Food Processing" aria-pressed="false"><b>CFP</b><strong>Chemical and Food Processing<small>Energy and Water Management · Food Processing and Business</small></strong></button></li>
+          <li><button class="prog-btn" data-img="img/prog-BMS.webp" data-name="Biomedical Science" aria-pressed="false"><b>BMS</b><strong>Biomedical Science<small>Biomedicine · Industrial Biotechnology</small></strong></button></li>
+          <li><button class="prog-btn" data-img="img/prog-SCCE.webp" data-name="Smart Construction and Civil Engineering" aria-pressed="false"><b>SCCE</b><strong>Smart Construction and Civil Engineering<small>Structural and Geotechnical Engineering · Green Infrastructure</small></strong></button></li>
+          <li><button class="prog-btn" data-img="img/prog-ASD.webp" data-name="Architectural and Sustainable Design" aria-pressed="false"><b>ASD</b><strong>Architectural and Sustainable Design<small>Sustainable Architecture</small></strong></button></li>
+          <li><button class="prog-btn" data-img="img/prog-DBI.webp" data-name="Digital Business and Innovation" aria-pressed="false"><b>DBI</b><strong>Digital Business and Innovation<small>Business Analytics · Digital Marketing · Financial Technology</small></strong></button></li>
+          <li><button class="prog-btn" data-img="img/prog-EMI.webp" data-name="Entrepreneurship Management and Innovation" aria-pressed="false"><b>EMI</b><strong>Entrepreneurship Management and Innovation<small>Business Development · Business Startup</small></strong></button></li>
+        </ul>
+        <figure class="prog-fig" aria-live="polite">
+          <img id="prog-img" src="img/prog-IBDA.webp" alt="IT and Big Data Analytics">
+          <figcaption><span id="prog-name">IT and Big Data Analytics</span><span>01 / 09</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <section class="quote">
+    <p class="sec__no" style="color: var(--gold)">03 — The voice</p>
+    <div>
+      <p>“God’s revelation tells us that these two, <i>wisdom and righteousness,</i> are not to be separated.”</p>
+      <cite><b>Rev. Dr. (H.C.) Stephen Tong</b><br>Founder, Calvin Institute of Technology</cite>
+    </div>
+  </section>
+
+  <div class="paper">
+    <section class="sec wrap" id="values">
+      <div class="sec__head">
+        <p class="sec__no">04 — The charge</p>
+        <h2>Shaping a life every day.</h2>
+      </div>
+      <div class="values">
+        <div><h3>We are challenged</h3><p>Christ’s supremacy over everything challenges our presumed autonomous thinking.</p></div>
+        <div><h3>We are transformed</h3><p>Rooted in scriptures, our transformation begins. Knowledge and skills are moulded by the Word of God.</p></div>
+        <div><h3>We are equipped</h3><p>We are God’s renewal agents in all aspects of life, for the shalom of the people around us.</p></div>
+        <div><h3>We are transforming</h3><p>We are equipped for excellence through academics, research, internships and social work.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="close-band">
+    <img src="img/dji0941.jpg" alt="Aerial view of the land for the future Calvin Institute of Technology campus">
+    <div class="close-copy">
+      <h2>On 44.4k sqm in BSD, the future campus is already drawn.</h2>
+      <p>A 3,000-seat hall · a 1,200-seat opera house · a library of 100,000 books</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__top">
+    <div>
+      <h3>Calvin Institute of Technology</h3>
+      <p>Menara Calvin Lt. 8, RMCI<br>Jl. Industri Blok B14 Kav. 1<br>Kemayoran, Jakarta Pusat<br>DKI Jakarta 10610, Indonesia</p>
+    </div>
+    <div>
+      <h3>Admissions</h3>
+      <p><a href="04.html">Apply Now</a><br><a href="03.html">Schedule a Visit</a><br><a href="04.html">Tuition &amp; Scholarships</a><br><a href="04.html">Admissions FAQ</a></p>
+    </div>
+    <div>
+      <h3>Reach us</h3>
+      <p>WhatsApp 0812-1272-1250<br><a href="mailto:admissions@calvin.ac.id">admissions@calvin.ac.id</a><br>0800-1-CALVIN</p>
+    </div>
+    <div>
+      <blockquote>“For the earth will be filled with the knowledge of the glory of the LORD as the waters cover the sea.”<cite>Habakkuk 2:14</cite></blockquote>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© 2026 Calvin Institute of Technology</span>
+    <span>Instagram · YouTube · Facebook</span>
+    <span>Exploration 01 of 06 · The Threshold</span>
+  </div>
+</footer>
+
+<!-- Navigation: the reasons -->
+<div class="reasons" id="reasons" role="dialog" aria-modal="true" aria-labelledby="reasons-title" data-open="false">
+  <div class="reasons__bar">
+    <a class="lockup lockup--sm" href="#" aria-label="Calvin Institute of Technology, home"><img src="img/cit-logo-white.png" alt="Calvin Institute of Technology" width="3000" height="980"></a>
+    <button id="close">Close <span aria-hidden="true">✕</span></button>
+  </div>
+  <div class="reasons__body">
+    <div>
+      <p class="reasons__ask" id="reasons-title">What brings you here?</p>
+      <ol>
+        <li><button class="reason" data-reason="study" aria-current="true">To study<span aria-hidden="true">→</span></button></li>
+        <li><button class="reason" data-reason="apply">To apply<span aria-hidden="true">→</span></button></li>
+        <li><button class="reason" data-reason="visit">To visit<span aria-hidden="true">→</span></button></li>
+        <li><button class="reason" data-reason="research">To research<span aria-hidden="true">→</span></button></li>
+        <li><button class="reason" data-reason="work">To work here<span aria-hidden="true">→</span></button></li>
+        <li><button class="reason" data-reason="find">To find something<span aria-hidden="true">→</span></button></li>
+      </ol>
+    </div>
+    <div class="reasons__panel">
+      <h2 id="panel-title">To study</h2>
+      <p id="panel-note">Programmes, concentrations, and the curriculum that holds them together.</p>
+      <ul id="panel-list"></ul>
+      <a class="act" href="04.html">Apply now <svg viewBox="0 0 20 10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 5h18M14 1l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+  <div class="reasons__util" id="util"></div>
+</div>
+
+<script src="js/cit-data.js"></script>
+<script>
+const overlay = document.getElementById('reasons');
+const openBtn = document.getElementById('open');
+const closeBtn = document.getElementById('close');
+let lastFocus = null;
+
+const REASONS = {
+  study: { note: 'Programmes, concentrations, and the curriculum that holds them together.',
+    links: ['Explore Study Programs', 'Other Programs', 'Reformed Liberal Arts Curriculum (RLAC)', 'Faculty & Mentors', 'Tuition & Scholarships'] },
+  apply: { note: 'Steps, costs, and the people who answer your questions.',
+    links: ['How to Apply', 'Apply Now', 'Tuition & Scholarships', 'Referral Program', 'Admissions FAQ'] },
+  visit: { note: 'Come and see the campus before you decide.',
+    links: ['Schedule a Visit', 'Campus Spaces', 'Events', 'Contact Us'] },
+  research: { note: 'Five groups, frontier problems, and students from the first semester.',
+    links: ['Calvin Research Center', 'Faculty & Mentors', 'Partnerships', 'Student Achievements'] },
+  work: { note: 'Teaching, research and professional roles at CIT.',
+    links: ['Vocations at Calvin', 'Offices', 'Contact Us', 'Partnerships'] },
+  find: { note: 'Every destination, in the order the university keeps them.',
+    links: ['Explore Study Programs', 'Academic Calendar', 'Library', 'News', 'Contact Us'] }
+};
+
+function setReason(key) {
+  const r = REASONS[key];
+  document.querySelectorAll('.reason').forEach(b => b.setAttribute('aria-current', String(b.dataset.reason === key)));
+  document.getElementById('panel-title').textContent = 'To ' + (key === 'find' ? 'find something' : key === 'work' ? 'work here' : key);
+  document.getElementById('panel-note').textContent = r.note;
+  const list = document.getElementById('panel-list');
+  list.innerHTML = '';
+  r.links.forEach(l => {
+    const li = document.createElement('li');
+    li.innerHTML = '<a href="#">' + l + '<i aria-hidden="true">→</i></a>';
+    list.appendChild(li);
+  });
+}
+
+function openNav() {
+  lastFocus = document.activeElement;
+  overlay.dataset.open = 'true';
+  document.body.dataset.nav = 'open';
+  openBtn.setAttribute('aria-expanded', 'true');
+  document.getElementById('close').focus();
+}
+function closeNav() {
+  overlay.dataset.open = 'false';
+  delete document.body.dataset.nav;
+  openBtn.setAttribute('aria-expanded', 'false');
+  if (lastFocus) lastFocus.focus();
+}
+
+openBtn.addEventListener('click', openNav);
+document.querySelectorAll('[data-open-reasons]').forEach(b => b.addEventListener('click', openNav));
+closeBtn.addEventListener('click', closeNav);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && overlay.dataset.open === 'true') closeNav();
+  if (e.key === 'Tab' && overlay.dataset.open === 'true') {
+    const f = overlay.querySelectorAll('button, a[href]');
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+document.querySelectorAll('.reason').forEach(b => {
+  b.addEventListener('click', () => setReason(b.dataset.reason));
+  b.addEventListener('focus', () => setReason(b.dataset.reason));
+});
+
+/* Utilities */
+document.getElementById('util').innerHTML = CIT.utility
+  .map(u => '<a href="#">' + u.label + '</a>').join('');
+
+/* Programmes */
+const progBtns = [...document.querySelectorAll('.prog-btn')];
+const progImg = document.getElementById('prog-img');
+const progName = document.getElementById('prog-name');
+progBtns.forEach((b, i) => {
+  const set = () => {
+    progBtns.forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true');
+    progImg.src = b.dataset.img;
+    progImg.alt = b.dataset.name;
+    progName.textContent = b.dataset.name;
+  };
+  b.addEventListener('click', set);
+  b.addEventListener('mouseenter', set);
+});
+
+setReason('study');
+</script>
+</body>
+</html>

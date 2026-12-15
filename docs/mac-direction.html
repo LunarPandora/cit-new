@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CIT navigation — Mac-inspired visual direction</title>
+    <style>
+      @font-face {
+        font-family: "CIT Gotham";
+        src: url("/public/fonts/Gotham%20ScreenSmart/GothamSSm-Book.otf") format("opentype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "CIT Gotham";
+        src: url("/public/fonts/Gotham%20ScreenSmart/GothamSSm-Medium.otf") format("opentype");
+        font-weight: 500 600;
+      }
+      @font-face {
+        font-family: "CIT Gotham";
+        src: url("/public/fonts/Gotham%20ScreenSmart/GothamSSm-Bold.otf") format("opentype");
+        font-weight: 700 800;
+      }
+      @font-face {
+        font-family: "CIT Gotham Narrow";
+        src: url("/public/fonts/Gotham%20Narrow/GothamNarrow-Bold.otf") format("opentype");
+        font-weight: 500 800;
+      }
+
+      :root {
+        --maroon: #800507;
+        --gold: #fcaf17;
+        --ink: #17181c;
+        --muted: #5a616b;
+        --paper: #fcfbf8;
+        --line: #d8d3c8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 44px 40px 52px;
+        width: 1980px;
+        background: #e9e6df;
+        color: var(--ink);
+        font-family: "CIT Gotham", "Avenir Next", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      header { max-width: 1180px; margin-bottom: 30px; }
+      h1 {
+        margin: 0 0 12px;
+        font-family: "CIT Gotham Narrow", "Arial Narrow", sans-serif;
+        font-size: 46px;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1;
+      }
+      .intro { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 92ch; }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .legend span {
+        padding: 9px 15px;
+        border-radius: 999px;
+        background: rgba(252, 251, 248, 0.72);
+        font-size: 12px;
+        color: #4a4f57;
+      }
+      .legend b { font-weight: 600; color: var(--ink); }
+
+      section { margin-top: 34px; }
+      .head { display: flex; align-items: baseline; gap: 20px; margin-bottom: 14px; }
+      .head h2 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+      .head p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+      .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+      .tile { min-width: 0; }
+      .tile img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+        box-shadow: 0 2px 6px rgba(23, 24, 28, 0.06), 0 22px 44px -30px rgba(23, 24, 28, 0.45);
+        background: #fff;
+      }
+      .cap { display: flex; gap: 8px; margin-top: 9px; font-size: 12px; line-height: 1.45; }
+      .cap b { font-weight: 600; white-space: nowrap; }
+      .cap span { color: var(--muted); }
+
+      .mobile-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+      .mobile-grid img { border-radius: 18px; }
+      .open-row { display: grid; grid-template-columns: 920px 1fr; gap: 40px; align-items: start; }
+      .open-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .open-row .note { margin-top: 0; }
+
+      .notes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 8px; }
+      .note {
+        padding: 22px 24px;
+        border-radius: 22px;
+        background: rgba(252, 251, 248, 0.8);
+      }
+      .note h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; }
+      .note ul { margin: 0; padding: 0; list-style: none; }
+      .note li { position: relative; padding-left: 16px; font-size: 12.5px; line-height: 1.6; color: #4a4f57; }
+      .note li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+      .note.locked li::before { background: var(--maroon); }
+      footer { margin-top: 26px; font-size: 12px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <header>
+                <h1>First pass: six navigation compositions</h1>
+      <p class="intro">
+        The first visual study. This board is kept as a record; the reviewed second pass is <b>mac-direction-v2.jpg</b>. The six approved architectures are kept and
+        rebuilt with rounded surfaces, floating layers, open page composition and Gotham type. The
+        logo, brand colours, type and approved button colours are unchanged. Every link is a
+        placeholder. Compositions are drawn at 1280 × 720 and 390 × 740, then shown here side by side.
+      </p>
+      <div class="legend">
+        <span><b>Radius</b> 11 control · 16 tile · 24 surface · 30 window · 38 shell</span>
+        <span><b>Materials</b> paper, warm tone, one translucent layer</span>
+        <span><b>Depth</b> one soft shadow, one hairline highlight</span>
+        <span><b>Page</b> no rules, no card grid, no nested panels</span>
+      </div>
+    </header>
+
+    <section>
+      <div class="head">
+        <h2>Desktop, at rest</h2>
+        <p>Six architectures, one material language. The page is open; only navigation is contained.</p>
+      </div>
+      <div class="grid3">
+        <div class="tile">
+          <img src="mac/a-closed.png" alt="Classic Institutional, desktop at rest" />
+          <p class="cap"><b>A · Quiet Portico</b><span>The maroon ribbon stays; the panel floats.</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/b-closed.png" alt="Modern Mega Menu, desktop at rest" />
+          <p class="cap"><b>B · Expansive Shelf</b><span>One pill header; type and photo share the width.</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/c-closed.png" alt="Editorial Minimalist, desktop at rest" />
+          <p class="cap"><b>C · Reading Room</b><span>Type and air; the photo breaks the measure.</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/d-closed.png" alt="Immersive Student-Centric, desktop at rest" />
+          <p class="cap"><b>D · Field</b><span>The photograph is the page; a rail of soft tiles.</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/e-closed.png" alt="Split-Level Navigation, desktop at rest" />
+          <p class="cap"><b>E · Two Layers</b><span>A floating bar and a detached maroon rail.</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/f-closed.png" alt="Experimental Contemporary, desktop at rest" />
+          <p class="cap"><b>F · Curtain</b><span>No top bar; a dock and a rising surface.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="head">
+        <h2>Desktop, navigation open</h2>
+        <p>Every menu is a rounded floating surface. No full-width bordered panel, no divider grid.</p>
+      </div>
+      <div class="grid3">
+        <div class="tile">
+          <img src="mac/before-a-open.png" alt="Classic Institutional, menu open, first pass" />
+          <p class="cap"><b>A</b><span>Inset panel, soft dim, type-led columns.</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/before-b-open.png" alt="Modern Mega Menu, board open, first pass" />
+          <p class="cap"><b>B</b><span>Board fills the stage; audience tone block, no dividers.</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/before-c-open.png" alt="Editorial Minimalist, index open, first pass" />
+          <p class="cap"><b>C</b><span>Contents card; names in Gotham Narrow, links beneath.</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/d-open.png" alt="Immersive, photo panel open" />
+          <p class="cap"><b>D</b><span>Photo rows; the active links sit on the material.</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/before-e-open.png" alt="Split-Level, sections panel open, first pass" />
+          <p class="cap"><b>E</b><span>Sections panel under the bar; the rail stays separate.</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/f-open.png" alt="Experimental, curtain open" />
+          <p class="cap"><b>F</b><span>Curtain with a stepped ladder and one tall image.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="head">
+        <h2>Two layers, two menus</h2>
+        <p>E keeps its two edges. The audience layer is a separate floating surface, not a tab inside the sections panel.</p>
+      </div>
+      <div class="grid3">
+        <div class="tile">
+          <img src="mac/before-e-open.png" alt="Split-Level sections panel, first pass" />
+          <p class="cap"><b>Sections</b><span>Under the institution bar.</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/e-audience.png" alt="Split-Level audience flyout" />
+          <p class="cap"><b>Audience</b><span>From the maroon rail, on its own surface.</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/e-closed.png" alt="Split-Level at rest" />
+          <p class="cap"><b>At rest</b><span>Bar and rail, no panel. The two layers stay apart.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="head">
+        <h2>Mobile, at rest</h2>
+        <p>390 × 740. The same surfaces, sized for the hand: pill headers, photo rails, a bottom dock.</p>
+      </div>
+      <div class="mobile-grid">
+        <div class="tile">
+          <img src="mac/am.png" alt="Classic Institutional, mobile" />
+          <p class="cap"><b>A</b><span>Quiet Portico</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/bm.png" alt="Modern Mega Menu, mobile" />
+          <p class="cap"><b>B</b><span>Expansive Shelf</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/cm.png" alt="Editorial Minimalist, mobile" />
+          <p class="cap"><b>C</b><span>Reading Room</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/dm.png" alt="Immersive, mobile" />
+          <p class="cap"><b>D</b><span>Field</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/em.png" alt="Split-Level, mobile" />
+          <p class="cap"><b>E</b><span>Two Layers</span></p>
+        </div>
+        <div class="tile">
+          <img src="mac/fm.png" alt="Experimental, mobile" />
+          <p class="cap"><b>F</b><span>Curtain</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="head">
+        <h2>Mobile, navigation open</h2>
+        <p>Three mobile menu models: a sheet, a photo panel, a curtain. Each keeps its own architecture.</p>
+      </div>
+      <div class="open-row">
+        <div class="open-tiles">
+          <div class="tile">
+            <img src="mac/amo.png" alt="Classic Institutional, mobile sheet open" />
+            <p class="cap"><b>A</b><span>Sheet with a handle; accordion, no rules.</span></p>
+          </div>
+          <div class="tile">
+            <img src="mac/dmo.png" alt="Immersive, mobile photo panel open" />
+            <p class="cap"><b>D</b><span>Photo rows; links on the material.</span></p>
+          </div>
+          <div class="tile">
+            <img src="mac/fmo.png" alt="Experimental, mobile curtain open" />
+            <p class="cap"><b>F</b><span>Stepped ladder; the dock stays.</span></p>
+          </div>
+        </div>
+        <div class="note">
+          <h3>Mobile behaviour</h3>
+          <ul>
+            <li>Sheets and curtains rise with one easing curve and a rounded top edge.</li>
+            <li>The page stays visible above a sheet; the handle shows it can be dismissed.</li>
+            <li>The photo panel keeps the strip order: Life at Calvin and Admissions first.</li>
+            <li>Escape, focus trap and reduced motion are unchanged from the approved behaviour.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="head">
+        <h2>What the direction changes</h2>
+        <p>The test: no concept may read as a box-heavy layout with rounded corners added afterward.</p>
+      </div>
+      <div class="notes">
+        <div class="note">
+          <h3>Removed</h3>
+          <ul>
+            <li>Full-width rules and hairline dividers as structure</li>
+            <li>Bordered panels and nested boxes</li>
+            <li>Card grids and dashboard rows</li>
+            <li>Sharp corners on navigation and media</li>
+            <li>Uppercase metadata and technical labels</li>
+          </ul>
+        </div>
+        <div class="note">
+          <h3>Added</h3>
+          <ul>
+            <li>One radius scale, used by component size</li>
+            <li>Floating navigation surfaces with one soft shadow</li>
+            <li>Translucency only on navigation, never on body text</li>
+            <li>Type-led grouping and deliberate negative space</li>
+            <li>Rounded media and soft tonal blocks instead of borders</li>
+          </ul>
+        </div>
+        <div class="note locked">
+          <h3>Locked</h3>
+          <ul>
+            <li>Official logo and lockups</li>
+            <li>Gotham and Gotham Narrow, approved weights</li>
+            <li>Maroon, gold, grey and navy codes</li>
+            <li>Approved button colours and type</li>
+            <li>Labels, keyboard access, Escape, focus, reduced motion</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Composition study only. No production component or design-system file is changed. Mobile open
+      states follow the same surfaces and are built after approval.
+    </footer>
+  </body>
+</html>

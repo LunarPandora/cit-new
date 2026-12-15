@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CIT navigation directions — captured states</title>
+    <style>
+      :root {
+        --ink: #17181c;
+        --muted: #5a616b;
+        --line: #d8d3c8;
+        --paper: #fcfbf8;
+        --maroon: #800507;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 34px 38px 40px;
+        background: #e9e6df;
+        color: var(--ink);
+        font-family: "Helvetica Neue", Arial, sans-serif;
+      }
+      header { margin-bottom: 24px; max-width: 980px; }
+      h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; }
+      p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+      .row {
+        background: var(--paper);
+        border-top: 2px solid var(--maroon);
+        padding: 16px 18px 18px;
+        margin-bottom: 12px;
+      }
+      .head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 12px; }
+      .head h2 { margin: 0; font-size: 16px; white-space: nowrap; }
+      .head p { font-size: 12px; max-width: 74ch; }
+      .wide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .shot { min-width: 0; }
+      .shot span {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #77716a;
+        margin-bottom: 5px;
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+        height: 236px;
+        object-fit: contain;
+        object-position: top left;
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+      .mobile { display: flex; gap: 14px; margin-top: 12px; align-items: flex-start; }
+      .mobile .shot { width: 138px; }
+      .mobile .shot img { height: 262px; object-position: top center; }
+      footer { margin-top: 14px; font-size: 11.5px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>CIT navigation directions — closed, open and responsive states</h1>
+      <p>
+        All six concepts share one design system: logo, Gotham and Gotham Narrow, brand colours,
+        approved buttons. Each has a different navigation model. Captured at 1280 × 720,
+        834 × 760 and 390 × 740. Every link is a placeholder.
+      </p>
+    </header>
+
+    <section class="row">
+      <div class="head">
+        <h2>A — Classic Institutional</h2>
+        <p>The Portico. Maroon utility strip, then masthead. Inset panel with a left gutter. The page dims but does not move.</p>
+      </div>
+      <div class="wide">
+        <div class="shot"><span>Desktop, closed</span><img src="states/classic-desktop-closed.png" alt="Classic Institutional, desktop closed" /></div>
+        <div class="shot"><span>Desktop, open</span><img src="states/classic-desktop-open.png" alt="Classic Institutional, desktop open" /></div>
+        <div class="shot"><span>Tablet, closed</span><img src="states/classic-tablet-closed.png" alt="Classic Institutional, tablet" /></div>
+      </div>
+      <div class="mobile">
+        <div class="shot"><span>Mobile, closed</span><img src="states/classic-mobile-closed.png" alt="Classic Institutional, mobile closed" /></div>
+        <div class="shot"><span>Mobile, open</span><img src="states/classic-mobile-open.png" alt="Classic Institutional, mobile open" /></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="head">
+        <h2>B — Modern Mega Menu</h2>
+        <p>The Directory. Explore pushes the page down. A full board shows all six sections and all four audiences at once.</p>
+      </div>
+      <div class="wide">
+        <div class="shot"><span>Desktop, closed</span><img src="states/mega-desktop-closed.png" alt="Modern Mega Menu, desktop closed" /></div>
+        <div class="shot"><span>Desktop, open</span><img src="states/mega-desktop-open.png" alt="Modern Mega Menu, desktop open" /></div>
+        <div class="shot"><span>Tablet, closed</span><img src="states/mega-tablet-closed.png" alt="Modern Mega Menu, tablet" /></div>
+      </div>
+      <div class="mobile">
+        <div class="shot"><span>Mobile, closed</span><img src="states/mega-mobile-closed.png" alt="Modern Mega Menu, mobile closed" /></div>
+        <div class="shot"><span>Mobile, open</span><img src="states/mega-mobile-open.png" alt="Modern Mega Menu, mobile open" /></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="head">
+        <h2>C — Editorial Minimalist</h2>
+        <p>The Masthead. No section labels at rest. Index slides a half-height, two-thirds-wide contents band in from the right.</p>
+      </div>
+      <div class="wide">
+        <div class="shot"><span>Desktop, closed</span><img src="states/editorial-desktop-closed.png" alt="Editorial Minimalist, desktop closed" /></div>
+        <div class="shot"><span>Desktop, open</span><img src="states/editorial-desktop-open.png" alt="Editorial Minimalist, desktop open" /></div>
+        <div class="shot"><span>Tablet, closed</span><img src="states/editorial-tablet-closed.png" alt="Editorial Minimalist, tablet" /></div>
+      </div>
+      <div class="mobile">
+        <div class="shot"><span>Mobile, closed</span><img src="states/editorial-mobile-closed.png" alt="Editorial Minimalist, mobile closed" /></div>
+        <div class="shot"><span>Mobile, open</span><img src="states/editorial-mobile-open.png" alt="Editorial Minimalist, mobile open" /></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="head">
+        <h2>D — Immersive Student-Centric</h2>
+        <p>The Campus Strip. A 72 px photo strip on the right edge opens a 380 px image panel; labels stay in text.</p>
+      </div>
+      <div class="wide">
+        <div class="shot"><span>Desktop, closed</span><img src="states/immersive-desktop-closed.png" alt="Immersive, desktop closed" /></div>
+        <div class="shot"><span>Desktop, open</span><img src="states/immersive-desktop-open.png" alt="Immersive, desktop open" /></div>
+        <div class="shot"><span>Tablet, closed</span><img src="states/immersive-tablet-closed.png" alt="Immersive, tablet" /></div>
+      </div>
+      <div class="mobile">
+        <div class="shot"><span>Mobile, closed</span><img src="states/immersive-mobile-closed.png" alt="Immersive, mobile closed" /></div>
+        <div class="shot"><span>Mobile, open</span><img src="states/immersive-mobile-open.png" alt="Immersive, mobile open" /></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="head">
+        <h2>E — Split-Level Navigation</h2>
+        <p>The Two Layers. Institution bar and maroon audience rail. Two menus, two edges; the page keeps clear of the rail.</p>
+      </div>
+      <div class="wide">
+        <div class="shot"><span>Desktop, closed</span><img src="states/split-desktop-closed.png" alt="Split-Level, desktop closed" /></div>
+        <div class="shot"><span>Desktop, sections</span><img src="states/split-desktop-open.png" alt="Split-Level, sections panel" /></div>
+        <div class="shot"><span>Desktop, audience</span><img src="states/split-desktop-audience.png" alt="Split-Level, audience flyout" /></div>
+      </div>
+      <div class="mobile">
+        <div class="shot"><span>Mobile, closed</span><img src="states/split-mobile-closed.png" alt="Split-Level, mobile closed" /></div>
+        <div class="shot"><span>Mobile, open</span><img src="states/split-mobile-open.png" alt="Split-Level, mobile open" /></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="head">
+        <h2>F — Experimental Contemporary</h2>
+        <p>The Curtain. Bottom ink dock. The menu rises from below as a stepped ladder, with the dock as the close control.</p>
+      </div>
+      <div class="wide">
+        <div class="shot"><span>Desktop, closed</span><img src="states/experimental-desktop-closed.png" alt="Experimental, desktop closed" /></div>
+        <div class="shot"><span>Desktop, open</span><img src="states/experimental-desktop-open.png" alt="Experimental, desktop open" /></div>
+        <div class="shot"><span>Tablet, closed</span><img src="states/experimental-tablet-closed.png" alt="Experimental, tablet" /></div>
+      </div>
+      <div class="mobile">
+        <div class="shot"><span>Mobile, closed</span><img src="states/experimental-mobile-closed.png" alt="Experimental, mobile closed" /></div>
+        <div class="shot"><span>Mobile, open</span><img src="states/experimental-mobile-open.png" alt="Experimental, mobile open" /></div>
+      </div>
+    </section>
+
+    <footer>
+      Rows show one concept each. E shows both menus: the section panel under the bar and the Parents flyout from the
+      audience rail.
+    </footer>
+  </body>
+</html>

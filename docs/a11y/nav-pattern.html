@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CIT navigation — disclosure pattern test fixture</title>
+    <style>
+      @font-face {
+        font-family: "CIT Gotham";
+        src: url("/public/fonts/Gotham%20ScreenSmart/GothamSSm-Book.otf") format("opentype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "CIT Gotham";
+        src: url("/public/fonts/Gotham%20ScreenSmart/GothamSSm-Medium.otf") format("opentype");
+        font-weight: 500 600;
+      }
+      @font-face {
+        font-family: "CIT Gotham Narrow";
+        src: url("/public/fonts/Gotham%20Narrow/GothamNarrow-Bold.otf") format("opentype");
+        font-weight: 500 800;
+      }
+
+      :root {
+        --maroon: #800507;
+        --gold: #fcaf17;
+        --ink: #17181c;
+        --muted: #5a616b;
+        --paper: #fcfbf8;
+        --paper2: #f2efe8;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-padding-top: 150px; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "CIT Gotham", "Avenir Next", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      a { color: inherit; }
+      h1, h2, p { margin: 0; }
+      ul { margin: 0; padding: 0; list-style: none; }
+
+      :focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      .skip {
+        position: absolute;
+        left: 16px;
+        top: -60px;
+        padding: 10px 16px;
+        background: var(--maroon);
+        color: #fff;
+        border-radius: 8px;
+        z-index: 100;
+      }
+      .skip:focus { top: 12px; }
+
+      header { position: relative; z-index: 20; padding: 12px 24px 0; }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 10px 12px 10px 18px;
+        border-radius: 999px;
+        background: rgba(252, 251, 248, 0.9);
+        box-shadow: 0 1px 0 rgba(23, 24, 28, 0.07), 0 18px 40px -32px rgba(23, 24, 28, 0.5);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 6px;
+        border-radius: 8px;
+      }
+      .brand img { display: block; height: 24px; width: auto; }
+      nav ul { display: flex; align-items: center; gap: 2px; }
+
+      .nav-btn,
+      .nav-link,
+      .action,
+      .icon-btn,
+      .sheet-close {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .nav-btn[aria-expanded="true"] {
+        background: rgba(128, 5, 7, 0.08);
+        color: var(--maroon);
+      }
+      .nav-link:hover, .nav-btn:hover { color: var(--maroon); }
+      .action {
+        background: var(--maroon);
+        color: #fff;
+        font-weight: 600;
+        padding: 0 18px;
+      }
+      .right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+      .icon-btn { width: 44px; justify-content: center; padding: 0; background: rgba(23, 24, 28, 0.05); }
+      .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+
+      .panel {
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        top: 128px;
+        z-index: 30;
+        padding: 28px 32px;
+        border-radius: 24px;
+        background: var(--paper);
+        box-shadow: 0 2px 6px rgba(23, 24, 28, 0.05), 0 40px 80px -50px rgba(23, 24, 28, 0.5);
+        transition: background-color 0.2s ease;
+      }
+      .panel[hidden] { display: none; }
+      .panel h2 {
+        font-family: "CIT Gotham Narrow", "Arial Narrow", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .panel p { margin-top: 6px; color: var(--muted); font-size: 14px; max-width: 52ch; }
+      .panel ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; margin-top: 16px; }
+      .panel li a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 14px;
+        color: #3c4048;
+        text-decoration: none;
+        border-radius: 8px;
+      }
+      .panel li a:hover { color: var(--maroon); }
+
+      .utility { margin-top: 8px; padding: 0 4px; }
+      .utility ul { gap: 4px; }
+      .utility .nav-btn { font-size: 12.5px; color: var(--muted); }
+
+      main { padding: 56px 24px; max-width: 860px; }
+      main h1 {
+        font-family: "CIT Gotham Narrow", "Arial Narrow", sans-serif;
+        font-size: 44px;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        max-width: 18ch;
+      }
+      main p { margin-top: 16px; color: var(--muted); max-width: 60ch; }
+      main a { color: var(--maroon); }
+      footer { padding: 32px 24px; color: var(--muted); font-size: 13px; }
+
+      .sheet {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        display: flex;
+        flex-direction: column;
+        padding: 16px;
+        background: var(--paper);
+      }
+      .sheet[hidden] { display: none; }
+      .sheet-top { display: flex; align-items: center; justify-content: space-between; }
+      .sheet-top img { height: 22px; width: auto; }
+      .sheet-body { margin-top: 20px; overflow-y: auto; }
+      .sheet h2 {
+        font-family: "CIT Gotham Narrow", "Arial Narrow", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-top: 18px;
+      }
+      .sheet ul { margin-top: 4px; }
+      .sheet li a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 15px;
+        color: #3c4048;
+        text-decoration: none;
+      }
+      .menu-btn { display: none; }
+
+      @media (max-width: 900px) {
+        header .bar nav, header .bar .action { display: none; }
+        .menu-btn { display: inline-flex; }
+        .panel { left: 12px; right: 12px; top: 76px; padding: 20px; }
+        .panel ul { grid-template-columns: 1fr; }
+        .utility { display: none; }
+        main { padding: 36px 20px; }
+        main h1 { font-size: 34px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <header>
+      <div class="bar">
+        <a class="brand" href="#" aria-label="Calvin Institute of Technology — home">
+          <img src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+        </a>
+
+        <nav aria-label="Primary">
+          <ul>
+            <li>
+              <button class="nav-btn" type="button" aria-expanded="false" aria-controls="panel-about" data-disclosure>
+                About
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+              <div class="panel" id="panel-about" hidden aria-labelledby="about-title">
+                <h2 id="about-title">About</h2>
+                <p>Who we are and what we hold to.</p>
+                <ul>
+                  <li><a href="#">Calvin in Brief</a></li>
+                  <li><a href="#">Vision &amp; Mission</a></li>
+                  <li><a href="#">More Than Education</a></li>
+                  <li><a href="#">Statement of Faith</a></li>
+                  <li><a href="#">Reformed Liberal Arts Curriculum (RLAC)</a></li>
+                  <li><a href="#">Calvin Research Center</a></li>
+                  <li><a href="#">Partnerships</a></li>
+                  <li><a href="#">Future of Calvin</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <button class="nav-btn" type="button" aria-expanded="false" aria-controls="panel-academics" data-disclosure>
+                Academics
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+              <div class="panel" id="panel-academics" hidden aria-labelledby="academics-title">
+                <h2 id="academics-title">Academics</h2>
+                <p>Programs, calendar and the people who teach.</p>
+                <ul>
+                  <li><a href="#">Explore Study Programs</a></li>
+                  <li><a href="#">Other Programs</a></li>
+                  <li><a href="#">Academic Calendar</a></li>
+                  <li><a href="#">Faculty &amp; Mentors</a></li>
+                </ul>
+              </div>
+            </li>
+            <li><a class="nav-link" href="#">Life at Calvin</a></li>
+            <li><a class="nav-link" href="#">Admissions</a></li>
+            <li><a class="nav-link" href="#">News &amp; Events</a></li>
+            <li><a class="nav-link" href="#">More to Explore</a></li>
+          </ul>
+        </nav>
+
+        <div class="right">
+          <button class="icon-btn" type="button" aria-label="Search CIT">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M16.5 16.5 21 21" /></svg>
+          </button>
+          <a class="action" href="#">Apply Now</a>
+          <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet" data-menu>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="utility">
+        <nav aria-label="Information for">
+          <ul>
+            <li>
+              <button class="nav-btn" type="button" aria-expanded="false" aria-controls="panel-parents" data-disclosure>
+                Parents
+              </button>
+              <div class="panel" id="panel-parents" hidden aria-labelledby="parents-title">
+                <h2 id="parents-title">Parents</h2>
+                <p>Information for the people around a student.</p>
+                <ul>
+                  <li><a href="#">What Parents Need to Know</a></li>
+                  <li><a href="#">Parent Stories</a></li>
+                  <li><a href="#">Tuition &amp; Scholarships</a></li>
+                  <li><a href="#">Schedule a Visit</a></li>
+                  <li><a href="#">Parent FAQ</a></li>
+                </ul>
+              </div>
+            </li>
+            <li><a class="nav-link" href="#">Alumni</a></li>
+            <li><a class="nav-link" href="#">Offices</a></li>
+            <li><a class="nav-link" href="#">Helpful Links</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <h1>Pursuing academic excellence without compromising faith.</h1>
+      <p>
+        A Christian research university in Kemayoran, Jakarta. This page is a test fixture for the
+        shared navigation pattern. It is not a design concept.
+      </p>
+      <p><a href="#">Visit Calvin</a> or read the <a href="#">admissions FAQ</a>.</p>
+    </main>
+
+    <footer>
+      <p>Test fixture only. No production behaviour lives here.</p>
+    </footer>
+
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+      <div class="sheet-top">
+        <img src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+        <button class="sheet-close icon-btn" type="button" aria-label="Close menu" data-close>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <h2 id="sheet-title">Menu</h2>
+        <h2>About</h2>
+        <ul>
+          <li><a href="#">Calvin in Brief</a></li>
+          <li><a href="#">Vision &amp; Mission</a></li>
+          <li><a href="#">Calvin Research Center</a></li>
+          <li><a href="#">Future of Calvin</a></li>
+        </ul>
+        <h2>Academics</h2>
+        <ul>
+          <li><a href="#">Explore Study Programs</a></li>
+          <li><a href="#">Faculty &amp; Mentors</a></li>
+        </ul>
+        <h2>Life at Calvin</h2>
+        <ul>
+          <li><a href="#">Dormitory Life</a></li>
+          <li><a href="#">Campus Spaces</a></li>
+        </ul>
+        <h2>Information for</h2>
+        <ul>
+          <li><a href="#">Parents</a></li>
+          <li><a href="#">Alumni</a></li>
+          <li><a href="#">Offices</a></li>
+          <li><a href="#">Helpful Links</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var header = document.querySelector("header");
+        var main = document.querySelector("main");
+        var footer = document.querySelector("footer");
+        var sheet = document.getElementById("sheet");
+        var menuBtn = document.querySelector("[data-menu]");
+        var closeBtn = document.querySelector("[data-close]");
+        var lastTrigger = null;
+
+        function closeAll(except) {
+          document.querySelectorAll("[data-disclosure]").forEach(function (btn) {
+            if (btn === except) return;
+            var panel = document.getElementById(btn.getAttribute("aria-controls"));
+            btn.setAttribute("aria-expanded", "false");
+            if (panel) panel.hidden = true;
+          });
+        }
+
+        document.querySelectorAll("[data-disclosure]").forEach(function (btn) {
+          var panel = document.getElementById(btn.getAttribute("aria-controls"));
+          btn.addEventListener("click", function () {
+            var open = btn.getAttribute("aria-expanded") === "true";
+            closeAll(btn);
+            btn.setAttribute("aria-expanded", String(!open));
+            panel.hidden = open;
+          });
+          function close() {
+            btn.setAttribute("aria-expanded", "false");
+            panel.hidden = true;
+            btn.focus();
+          }
+          btn.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+              event.preventDefault();
+              close();
+            }
+          });
+          panel.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              close();
+            }
+          });
+          /* A surface that can cover the page must not stay open while focus
+             moves behind it. Close after focus settles outside. */
+          panel.addEventListener("focusout", function (event) {
+            if (panel.contains(event.relatedTarget) || event.relatedTarget === btn) return;
+            window.setTimeout(function () {
+              if (!panel.contains(document.activeElement) && document.activeElement !== btn) {
+                btn.setAttribute("aria-expanded", "false");
+                panel.hidden = true;
+              }
+            }, 0);
+          });
+        });
+
+        document.addEventListener("pointerdown", function (event) {
+          if (!header.contains(event.target)) closeAll(null);
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key !== "Escape") return;
+          if (!sheet.hidden) return;
+          var openBtn = document.querySelector('[data-disclosure][aria-expanded="true"]');
+          if (!openBtn) return;
+          var panel = document.getElementById(openBtn.getAttribute("aria-controls"));
+          openBtn.setAttribute("aria-expanded", "false");
+          if (panel) panel.hidden = true;
+          openBtn.focus();
+        });
+
+        function openSheet() {
+          lastTrigger = document.activeElement;
+          sheet.hidden = false;
+          menuBtn.setAttribute("aria-expanded", "true");
+          header.inert = true;
+          main.inert = true;
+          footer.inert = true;
+          closeBtn.focus();
+        }
+
+        function closeSheet() {
+          sheet.hidden = true;
+          menuBtn.setAttribute("aria-expanded", "false");
+          header.inert = false;
+          main.inert = false;
+          footer.inert = false;
+          if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
+        }
+
+        menuBtn.addEventListener("click", openSheet);
+        closeBtn.addEventListener("click", closeSheet);
+
+        sheet.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            closeSheet();
+            return;
+          }
+          if (event.key !== "Tab") return;
+          var focusable = sheet.querySelectorAll(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          );
+          if (!focusable.length) return;
+          var first = focusable[0];
+          var last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

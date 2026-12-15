@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calvin Institute of Technology — The catalogue</title>
+<meta name="description" content="Calvin Institute of Technology, read as one document: programmes, admissions, life, research and news.">
+<link rel="icon" href="img/cit-logo-color.png">
+<link rel="stylesheet" href="css/brand.css">
+<style>
+/* 04 — THE CATALOGUE
+   World: a printed book. Folio rail, running head, one measure, marginal notes,
+   numbered plates. Navigation is the contents page. */
+
+:root { --pad: clamp(18px, 4vw, 56px); --rail: 128px; --measure: 620px; --margin: 250px; --rule: #d5cfc0; --soft: #6b6d71; }
+body { background: #f8f6f0; color: var(--ink); }
+
+.mast { position: sticky; top: 0; z-index: 40; background: #f8f6f0; border-bottom: 1px solid var(--ink); }
+.mast__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--pad); }
+.mast__right { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); font-family: var(--narrow); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.mast__right a { text-decoration: none; }
+.mast__right a:hover { color: var(--maroon); }
+.mast__right button:hover { color: var(--maroon); }
+.folio-live { color: var(--soft); }
+
+/* The page grid */
+.book { display: grid; grid-template-columns: var(--rail) minmax(0, var(--measure)) minmax(0, 1fr); gap: 0 clamp(20px, 3vw, 46px); padding: 0 var(--pad); max-width: 1320px; margin: 0 auto; }
+.rail { font-family: var(--narrow); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); padding-top: 26px; }
+.rail b { display: block; color: var(--maroon); font-weight: 500; margin-bottom: 4px; }
+
+/* Title page */
+.title-page { padding: clamp(40px, 7vw, 110px) 0 clamp(30px, 4vw, 56px); grid-column: 1 / -1; border-bottom: 1px solid var(--ink); }
+.title-page__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 24px clamp(20px, 4vw, 64px); align-items: end; }
+.title-page h1 { font-size: clamp(42px, 6.4vw, 100px); line-height: .92; letter-spacing: -.045em; font-weight: 700; }
+.title-page h1 span { display: block; color: var(--maroon); }
+.title-page__meta { font-family: var(--narrow); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); line-height: 1.8; }
+.title-page__meta b { color: var(--ink); font-weight: 500; }
+.title-page__motto { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; font-family: var(--narrow); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--maroon); }
+.title-page__motto span { color: var(--soft); }
+
+/* Chapters */
+.chapter { display: contents; }
+.chapter__rail { border-top: 1px solid var(--ink); padding-top: 14px; margin-top: clamp(34px, 5vw, 70px); }
+.chapter__body { border-top: 1px solid var(--ink); padding-top: 14px; margin-top: clamp(34px, 5vw, 70px); }
+.chapter__margin { border-top: 1px solid var(--ink); padding-top: 14px; margin-top: clamp(34px, 5vw, 70px); }
+.chapter__rail .no { font-size: clamp(34px, 3.4vw, 52px); font-weight: 700; color: var(--maroon); letter-spacing: -.04em; line-height: 1; }
+.chapter__rail .name { display: block; margin-top: 8px; color: var(--ink); font-family: var(--sans); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; }
+.chapter h2 { font-size: clamp(26px, 3vw, 42px); line-height: 1.04; letter-spacing: -.03em; margin-bottom: 18px; max-width: 18ch; }
+.chapter p { font-family: var(--narrow); font-size: 16px; line-height: 1.68; color: #2c2e33; margin-bottom: 14px; }
+.chapter p.lede { font-family: var(--sans); font-size: 18px; line-height: 1.55; color: var(--ink); margin-bottom: 18px; }
+.chapter p.lede b { font-weight: 500; }
+.mnote { font-family: var(--narrow); font-size: 11px; line-height: 1.55; color: var(--soft); border-top: 1px solid var(--rule); padding-top: 8px; margin-bottom: 18px; }
+.mnote b { display: block; color: var(--maroon); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; font-size: 10px; margin-bottom: 4px; }
+.plate { margin: 0 0 18px; }
+.plate img { width: 100%; height: 190px; object-fit: cover; }
+.plate figcaption { font-family: var(--narrow); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); padding-top: 6px; display: flex; gap: 8px; }
+.plate figcaption b { color: var(--maroon); font-weight: 500; }
+
+/* Programme table */
+.table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-family: var(--narrow); }
+.table th { text-align: left; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); font-weight: 500; padding: 0 8px 6px 0; border-bottom: 1px solid var(--ink); }
+.table td { font-size: 13.5px; line-height: 1.4; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.table td:first-child { font-size: 10px; letter-spacing: .08em; color: var(--maroon); width: 52px; padding-top: 10px; }
+.table td b { font-weight: 500; font-family: var(--sans); font-size: 13.5px; }
+.table td span { color: var(--soft); display: block; margin-top: 2px; }
+
+/* Steps */
+.steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); font-family: var(--narrow); font-size: 14px; line-height: 1.5; }
+.steps li:last-child { border-bottom: 1px solid var(--rule); }
+.steps b { color: var(--maroon); font-weight: 500; font-size: 11px; letter-spacing: .08em; padding-top: 3px; }
+.steps strong { font-weight: 500; font-family: var(--sans); font-size: 14px; }
+.steps span { color: var(--soft); }
+
+/* Values: a numbered set in text */
+.values { margin-top: 4px; }
+.values li { border-top: 1px solid var(--rule); padding: 10px 0; font-family: var(--narrow); font-size: 14px; line-height: 1.55; }
+.values li:last-child { border-bottom: 1px solid var(--rule); }
+.values strong { display: block; font-family: var(--sans); font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+
+/* News list */
+.news li { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--rule); font-family: var(--narrow); font-size: 14px; line-height: 1.4; }
+.news li:last-child { border-bottom: 1px solid var(--rule); }
+.news time { font-size: 11px; letter-spacing: .06em; color: var(--soft); padding-top: 3px; }
+
+/* Closing epigraph */
+.epigraph { grid-column: 1 / -1; border-top: 1px solid var(--ink); margin-top: clamp(34px, 5vw, 70px); padding: clamp(30px, 5vw, 64px) 0; display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); gap: 20px; }
+.epigraph p { font-size: clamp(22px, 2.6vw, 36px); line-height: 1.18; letter-spacing: -.02em; max-width: 26ch; }
+.epigraph p i { color: var(--maroon); font-style: normal; }
+
+/* Colophon footer */
+.foot { border-top: 1px solid var(--ink); padding: clamp(28px, 4vw, 52px) var(--pad) 20px; max-width: 1320px; margin: 0 auto; }
+.foot__in { display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2fr)); gap: 22px; padding-bottom: 22px; }
+.foot h3 { font-family: var(--narrow); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin-bottom: 6px; }
+.foot p, .foot a { font-family: var(--narrow); font-size: 12.5px; line-height: 1.7; color: #2c2e33; text-decoration: none; }
+.foot a:hover { color: var(--maroon); }
+.foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--narrow); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+
+/* Contents overlay */
+.contents { position: fixed; inset: 0; z-index: 90; background: #f8f6f0; display: none; overflow-y: auto; }
+.contents[data-open="true"] { display: block; }
+body[data-nav="open"] { overflow: hidden; }
+.contents__bar { position: sticky; top: 0; background: #f8f6f0; display: flex; justify-content: space-between; align-items: center; padding: 10px var(--pad); border-bottom: 1px solid var(--ink); z-index: 2; }
+.contents__bar button { font-family: var(--narrow); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.contents__bar button:hover { color: var(--maroon); }
+.contents__body { padding: clamp(20px, 3.4vw, 44px) var(--pad) 36px; }
+.contents__title { font-family: var(--narrow); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+.contents__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); margin-top: 6px; border-top: 1px solid var(--ink); padding-top: 14px; }
+.contents__grid h2 { font-size: clamp(20px, 1.9vw, 27px); letter-spacing: -.02em; display: flow-root; }
+.contents__grid h2 b { float: left; width: 40px; font-family: var(--narrow); font-size: 11px; letter-spacing: .1em; color: var(--maroon); font-weight: 500; padding-top: 8px; }
+.contents__grid h2 a { text-decoration: none; }
+.contents__grid h2 a:hover { color: var(--maroon); }
+.contents__grid ul { margin: 8px 0 22px; }
+.contents__grid li { border-top: 1px solid var(--rule); }
+.contents__grid li a { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; font-family: var(--narrow); font-size: 13.5px; text-decoration: none; }
+.contents__grid li a:hover { color: var(--maroon); }
+.contents__grid li i { font-style: normal; color: var(--maroon); font-size: 11px; }
+.contents__util { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 3vw, 40px); margin-top: 8px; border-top: 1px solid var(--ink); padding-top: 12px; }
+.contents__util h3 { font-family: var(--narrow); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
+.contents__util a { display: block; font-family: var(--narrow); font-size: 13px; padding: 4px 0; text-decoration: none; }
+.contents__util a:hover { color: var(--maroon); }
+
+@media (max-width: 1100px) {
+  .book { grid-template-columns: 84px minmax(0, 1fr); }
+  .chapter__margin { display: none; }
+  .title-page__in { grid-template-columns: 1fr; }
+  .contents__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .book { grid-template-columns: 1fr; padding: 0 18px; }
+  .rail, .chapter__rail { display: none; }
+  .chapter__body { border-top: 1px solid var(--ink); }
+  .title-page h1 { font-size: clamp(38px, 11vw, 56px); }
+  .epigraph { grid-template-columns: 1fr; }
+  .foot__in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contents__grid { grid-template-columns: 1fr; }
+  .contents__util { grid-template-columns: 1fr 1fr; }
+  .mast__right a:first-child { display: none; }
+  .lockup { width: 150px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="mast__in">
+    <a class="lockup" href="#" aria-label="Calvin Institute of Technology, home"><img src="img/cit-logo-color.png" alt="Calvin Institute of Technology" width="3000" height="980"></a>
+    <div class="mast__right">
+      <a href="02.html">News &amp; Events</a>
+      <a href="04.html">Admissions</a>
+      <button id="open" aria-expanded="false" aria-controls="contents">Contents ☰</button>
+      <span class="folio-live" id="folio">p. 01</span>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="book">
+  <section class="title-page">
+    <div class="title-page__in">
+      <h1>Calvin Institute<br>of <span>Technology</span></h1>
+      <div>
+        <p class="title-page__meta"><b>Jakarta, Indonesia</b><br>Nine programmes · Two faculties<br>One Reformed Liberal Arts Curriculum<br>Set in Gotham, 2026</p>
+      </div>
+    </div>
+    <div class="title-page__motto"><span>God’s People for God’s Glory</span>Shaping a life every day</div>
+  </section>
+
+  <!-- 01 Academics -->
+  <section class="chapter">
+    <div class="chapter__rail"><span class="no">01</span><span class="name">Academics</span></div>
+    <div class="chapter__body">
+      <h2>Nine programmes, and the curriculum that holds them.</h2>
+      <p class="lede">Two faculties: <b>Science and Engineering</b>, and <b>Business, Management and Humanities</b>. Each programme pairs a discipline with concentrations you can shape. Across both, the Reformed Liberal Arts Curriculum runs through every semester.</p>
+      <p>Calvin Institute of Technology teaches technology and business as callings, not only as skills. A student of AI takes theology. A student of business reads the liberal arts. The result is a graduate who can build, and who has thought about why.</p>
+      <table class="table">
+        <caption class="sr">The nine programmes and their concentrations</caption>
+        <thead><tr><th scope="col">Code</th><th scope="col">Programme</th><th scope="col">Concentrations</th></tr></thead>
+        <tbody>
+          <tr><td>IBDA</td><td><b>IT and Big Data Analytics</b></td><td><span>Data Analytics · Cybersecurity</span></td></tr>
+          <tr><td>CDS</td><td><b>Computer and Data Science</b></td><td><span>Artificial Intelligence · Data Science</span></td></tr>
+          <tr><td>IRES</td><td><b>Intelligent Robotics and Electronic Systems</b></td><td><span>Robotics · Smart Industry</span></td></tr>
+          <tr><td>CFP</td><td><b>Chemical and Food Processing</b></td><td><span>Energy and Water Management · Food Processing and Business</span></td></tr>
+          <tr><td>BMS</td><td><b>Biomedical Science</b></td><td><span>Biomedicine · Industrial Biotechnology</span></td></tr>
+          <tr><td>SCCE</td><td><b>Smart Construction and Civil Engineering</b></td><td><span>Structural and Geotechnical Engineering · Green Infrastructure</span></td></tr>
+          <tr><td>ASD</td><td><b>Architectural and Sustainable Design</b></td><td><span>Sustainable Architecture</span></td></tr>
+          <tr><td>DBI</td><td><b>Digital Business and Innovation</b></td><td><span>Business Analytics · Digital Marketing · Financial Technology</span></td></tr>
+          <tr><td>EMI</td><td><b>Entrepreneurship Management and Innovation</b></td><td><span>Business Development · Business Startup</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;color:var(--soft)">Also: Other Programs · Academic Calendar · Faculty &amp; Mentors.</p>
+    </div>
+    <aside class="chapter__margin">
+      <figure class="plate"><img src="img/prog-IBDA.webp" alt="Data points rising on a dark grid"><figcaption><b>Plate 01</b> Big data analytics</figcaption></figure>
+      <p class="mnote"><b>Note</b>Research begins in the first semester, through the Calvin Research Center.</p>
+      <p class="mnote"><b>Note</b>The curriculum is reformed, liberal, and applied. It is not a set of electives around a technical core.</p>
+    </aside>
+  </section>
+
+  <!-- 02 Admissions -->
+  <section class="chapter">
+    <div class="chapter__rail"><span class="no">02</span><span class="name">Admissions</span></div>
+    <div class="chapter__body">
+      <h2>Rolling admission, all year.</h2>
+      <p class="lede">There is no single day when the door opens. Applications are read as they arrive, and a counsellor answers every question before you commit.</p>
+      <ol class="steps">
+        <li><b>01</b><div><strong>Choose a programme</strong><span> Nine programmes. If you are unsure, the counsellors will help you compare.</span></div></li>
+        <li><b>02</b><div><strong>Apply online</strong><span> At apply.calvin.ac.id. The e-PMB 2027 guide explains every document.</span></div></li>
+        <li><b>03</b><div><strong>Discuss tuition and scholarships</strong><span> Fees are set per programme. Scholarships and the referral programme are explained in person.</span></div></li>
+        <li><b>04</b><div><strong>Visit, then enrol</strong><span> A campus visit in Kemayoran is the last step before you decide.</span></div></li>
+      </ol>
+      <p style="font-size:13px;color:var(--soft)">Contact: 0812-1272-1250 · admissions@calvin.ac.id · 0800-1-CALVIN</p>
+    </div>
+    <aside class="chapter__margin">
+      <p class="mnote"><b>Outcome</b>88.8% of graduates are employed within six months. 75.3% within three months. Source: early study of the 2023, 2024 and 2025 cohorts.</p>
+      <figure class="plate"><img src="img/photo52024-02-2911-07-40.jpg" alt="Students at Calvin Institute of Technology"><figcaption><b>Plate 02</b> The student body</figcaption></figure>
+    </aside>
+  </section>
+
+  <!-- 03 Life -->
+  <section class="chapter">
+    <div class="chapter__rail"><span class="no">03</span><span class="name">Life at Calvin</span></div>
+    <div class="chapter__body">
+      <h2>Education is not only what happens in class.</h2>
+      <p class="lede">Dormitory life, chapel, the dining hall and the cultural centre are part of the curriculum, not a service around it.</p>
+      <p>Living on campus is required for the first two semesters. The dormitory is guarded around the clock, with Wi-Fi, laundry and meals. The whole academic community meets every week in chapel. Aula Simfonia Jakarta seats 1,400; Galeria Sophilia holds classical art from six periods across two floors.</p>
+      <p style="font-size:13px;color:var(--soft)">Also: Spiritual Life · Dormitory Life · Student Life · Student Care · Career &amp; Calling · Campus Spaces.</p>
+    </div>
+    <aside class="chapter__margin">
+      <figure class="plate"><img src="img/tower-3.jpg" alt="The globe sculpture at Menara Calvin"><figcaption><b>Plate 03</b> Menara Calvin</figcaption></figure>
+      <p class="mnote"><b>Place</b>Eight floors of RMCI, in Kemayoran, Jakarta Pusat. A campus of 44.4k sqm is planned in BSD.</p>
+    </aside>
+  </section>
+
+  <!-- 04 About -->
+  <section class="chapter">
+    <div class="chapter__rail"><span class="no">04</span><span class="name">About</span></div>
+    <div class="chapter__body">
+      <h2>Who we are, and what we hold to.</h2>
+      <p class="lede">Calvin Institute of Technology is a Christian research university. Its motto is <b>God’s People for God’s Glory</b>; its daily work is shaping a life.</p>
+      <ul class="values">
+        <li><strong>We are challenged</strong>Christ’s supremacy over everything challenges our presumed autonomous thinking.</li>
+        <li><strong>We are transformed</strong>Rooted in scriptures, our transformation begins. Knowledge and skills are moulded by the Word of God.</li>
+        <li><strong>We are equipped</strong>We are God’s renewal agents in all aspects of life, for the shalom of the people around us.</li>
+        <li><strong>We are transforming</strong>We are equipped for excellence through academics, research, internships and social work.</li>
+      </ul>
+      <p>The <b>Calvin Research Center</b> was founded in 2026 with Rp24.75 billion in industry research grants. Five groups work on frontier problems: artificial intelligence, quantum computing, robotics and smart zones, ventilator design, and drug discovery. Students join through the Student Research Fellowship, from the first semester.</p>
+      <p style="font-size:13px;color:var(--soft)">Also: Vision &amp; Mission · Statement of Faith · Partnerships · Future of Calvin.</p>
+    </div>
+    <aside class="chapter__margin">
+      <p class="mnote"><b>Founder</b>“God’s revelation tells us that these two, wisdom and righteousness, are not to be separated.” — Rev. Dr. (H.C.) Stephen Tong</p>
+      <figure class="plate"><img src="img/bsd-2.jpg" alt="Architect's view of the future CIT campus"><figcaption><b>Plate 04</b> The future campus, BSD</figcaption></figure>
+    </aside>
+  </section>
+
+  <!-- 05 News -->
+  <section class="chapter">
+    <div class="chapter__rail"><span class="no">05</span><span class="name">News &amp; Events</span></div>
+    <div class="chapter__body">
+      <h2>The record, most recent first.</h2>
+      <ul class="news">
+        <li><time>5 Feb 2026</time><span>UKM Day 2026: from programming to the art of brewing coffee</span></li>
+        <li><time>20 Jan 2026</time><span>Alumni in focus: a full PhD scholarship at the University of Illinois Chicago</span></li>
+        <li><time>16 Jan 2026</time><span>Calvin 5K Run 2026: running to support mission scholarships</span></li>
+        <li><time>5 Jan 2026</time><span>Carbon-free methanol plant design wins first place at REACTION 2025</span></li>
+        <li><time>10 Oct 2025</time><span>National Symposium 2025: Christian education in the age of AI</span></li>
+        <li><time>11 Sep 2025</time><span>Commencement, class of 2025</span></li>
+      </ul>
+    </div>
+    <aside class="chapter__margin">
+      <p class="mnote"><b>Also</b>Events · Student Achievements · Gallery</p>
+      <p class="mnote"><b>Subscribe</b>News from campus, in the words of the people there.</p>
+    </aside>
+  </section>
+
+  <!-- 06 More -->
+  <section class="chapter">
+    <div class="chapter__rail"><span class="no">06</span><span class="name">More to Explore</span></div>
+    <div class="chapter__body">
+      <h2>Programmes that start somewhere else.</h2>
+      <p class="lede">Four ways into the life of the university that are not a degree.</p>
+      <ul class="values">
+        <li><strong>Wonder Space</strong>A place for curiosity outside the timetable.</li>
+        <li><strong>The U Project</strong>An invitation to try, and to fail safely.</li>
+        <li><strong>Your Next Chapter</strong>For those deciding what comes after school.</li>
+        <li><strong>Challenge Accepted!</strong>A challenge, and the people who take it.</li>
+      </ul>
+    </div>
+    <aside class="chapter__margin">
+      <p class="mnote"><b>Note</b>These programmes sit alongside admissions, not inside them. Ask a counsellor which one fits.</p>
+    </aside>
+  </section>
+
+  <section class="epigraph">
+    <p class="rail">Colophon</p>
+    <p>“For the earth will be filled with the knowledge of the glory of the LORD <i>as the waters cover the sea.</i>” <span style="display:block;margin-top:14px;font-family:var(--narrow);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)">Habakkuk 2:14</span></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <div><h3>Calvin Institute of Technology</h3><p>Menara Calvin Lt. 8, RMCI<br>Jl. Industri Blok B14 Kav. 1<br>Kemayoran, Jakarta Pusat<br>DKI Jakarta 10610, Indonesia</p></div>
+    <div><h3>Read</h3><p><a href="#">Explore Study Programs</a><br><a href="#">Calvin in Brief</a><br><a href="#">Reformed Liberal Arts Curriculum</a></p></div>
+    <div><h3>Apply</h3><p><a href="#">How to Apply</a><br><a href="#">Tuition &amp; Scholarships</a><br><a href="#">Schedule a Visit</a></p></div>
+    <div><h3>Reach</h3><p>0812-1272-1250<br>admissions@calvin.ac.id<br>0800-1-CALVIN</p></div>
+  </div>
+  <div class="foot__base"><span>© 2026 Calvin Institute of Technology</span><span>Exploration 04 of 06 · The Catalogue</span><span>Set in Gotham and Gotham Narrow</span></div>
+</footer>
+
+<div class="contents" id="contents" role="dialog" aria-modal="true" aria-labelledby="contents-h" data-open="false">
+  <div class="contents__bar">
+    <a class="lockup lockup--sm" href="#" aria-label="Calvin Institute of Technology, home"><img src="img/cit-logo-color.png" alt="Calvin Institute of Technology" width="3000" height="980"></a>
+    <button id="close">Close ✕</button>
+  </div>
+  <div class="contents__body">
+    <p class="contents__title" id="contents-h">Contents · six chapters</p>
+    <div class="contents__grid" id="grid"></div>
+    <div class="contents__util" id="util"></div>
+  </div>
+</div>
+
+<script src="js/cit-data.js"></script>
+<script>
+document.getElementById('grid').innerHTML = CIT.sections.map((s, i) =>
+  '<div><h2><b>0' + (i + 1) + '</b><a href="#">' + s.label + '</a></h2><ul>' +
+  s.links.map(l => '<li><a href="#">' + l + '<i aria-hidden="true">p. ' + String(i + 1).padStart(2, '0') + '</i></a></li>').join('') +
+  '</ul></div>').join('');
+document.getElementById('util').innerHTML = CIT.utility.map(u =>
+  '<div><h3>' + u.label + '</h3>' + u.links.map(l => '<a href="#">' + l + '</a>').join('') + '</div>').join('');
+
+const box = document.getElementById('contents');
+const btn = document.getElementById('open');
+let last = null;
+function openNav() { last = document.activeElement; box.dataset.open = 'true'; document.body.dataset.nav = 'open'; btn.setAttribute('aria-expanded', 'true'); document.getElementById('close').focus(); }
+function closeNav() { box.dataset.open = 'false'; delete document.body.dataset.nav; btn.setAttribute('aria-expanded', 'false'); if (last) last.focus(); }
+btn.addEventListener('click', openNav);
+document.getElementById('close').addEventListener('click', closeNav);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.dataset.open === 'true') closeNav(); });
+
+/* The folio follows the chapter in view. */
+const folio = document.getElementById('folio');
+const chapters = [...document.querySelectorAll('.chapter')];
+const spy = () => {
+  const edge = 140;
+  let n = 0;
+  chapters.forEach((c, i) => { if (c.querySelector('.chapter__body').getBoundingClientRect().top <= edge) n = i; });
+  folio.textContent = 'p. ' + String(n + 1).padStart(2, '0');
+};
+document.addEventListener('scroll', spy, { passive: true });
+spy();
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calvin Institute of Technology — The web</title>
+<meta name="description" content="Calvin Institute of Technology, as a network of connected destinations.">
+<link rel="icon" href="img/cit-logo-color.png">
+<link rel="stylesheet" href="css/brand.css">
+<style>
+/* 06 — THE WEB
+   World: a night map. Ink ground, gold hairlines, white type, photography as
+   evidence. Navigation is a graph of relations, not a tree. */
+
+:root { --pad: clamp(18px, 4.4vw, 72px); --ink-bg: #121316; --ink-2: #1a1c20; --hair: rgba(252,175,23,.26); --hair-2: rgba(245,242,234,.14); --dim: rgba(245,242,234,.62); }
+body { background: var(--ink-bg); color: var(--paper); }
+
+.mast { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--pad); background: rgba(18,19,22,.86); backdrop-filter: blur(8px); border-bottom: 1px solid var(--hair); }
+.mast__right { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); }
+.mast__btn { display: inline-flex; align-items: center; gap: 9px; font-family: var(--narrow); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--paper); text-decoration: none; }
+.mast__btn:hover { color: var(--gold); }
+.mast__btn i { width: 9px; height: 9px; border: 1px solid var(--gold); border-radius: 50%; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 60px); align-items: center; min-height: 100svh; padding: 110px var(--pad) 40px; }
+.hero__label { font-family: var(--narrow); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.hero h1 { font-size: clamp(38px, 5.4vw, 82px); line-height: .98; letter-spacing: -.04em; font-weight: 700; margin-top: 16px; max-width: 12ch; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero p { margin-top: 20px; font-size: 15px; line-height: 1.65; color: var(--dim); max-width: 38ch; }
+.hero__cta { margin-top: 26px; display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .02em; text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 4px; }
+.hero__cta:hover { color: var(--gold); }
+.graph-hero { position: relative; aspect-ratio: 4 / 3.2; }
+.graph-hero svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.node-hero { position: absolute; transform: translate(-50%, -50%); font-family: var(--narrow); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--paper); white-space: nowrap; padding: 6px 8px; border: 1px solid var(--hair); background: rgba(18,19,22,.72); }
+.node-hero b { color: var(--gold); font-weight: 500; margin-right: 6px; }
+.node-hero--core { border-color: transparent; font-family: var(--sans); font-size: clamp(16px, 1.4vw, 20px); letter-spacing: -.01em; text-transform: none; background: none; }
+.node-hero--core b { display: block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 4px; }
+
+/* Anchors */
+.anchors { padding: clamp(40px, 6vw, 90px) var(--pad) clamp(20px, 3vw, 40px); border-top: 1px solid var(--hair); }
+.anchors__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; margin-bottom: 6px; }
+.anchors h2 { font-size: clamp(26px, 3vw, 44px); letter-spacing: -.03em; }
+.anchors__head p { font-family: var(--narrow); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.anchor { display: grid; grid-template-columns: 54px minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.6fr); gap: 16px clamp(14px, 2.4vw, 40px); padding: clamp(16px, 2.2vw, 26px) 0; border-top: 1px solid var(--hair-2); align-items: start; }
+.anchor:last-child { border-bottom: 1px solid var(--hair-2); }
+.anchor__no { font-family: var(--narrow); font-size: 10px; letter-spacing: .12em; color: var(--gold); padding-top: 6px; }
+.anchor h2 { font-size: clamp(19px, 1.9vw, 27px); letter-spacing: -.02em; font-weight: 500; }
+.anchor h2 a { text-decoration: none; }
+.anchor h2 a:hover { color: var(--gold); }
+.anchor__sum { font-size: 13px; line-height: 1.55; color: var(--dim); }
+.anchor__links { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; }
+.anchor__links a { font-family: var(--narrow); font-size: 12.5px; line-height: 1.5; color: rgba(245,242,234,.82); text-decoration: none; padding: 2px 0; }
+.anchor__links a:hover { color: var(--gold); }
+.anchor__links a::before { content: "· "; color: var(--gold); }
+
+/* Photographic band */
+.band { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2px; background: var(--ink-bg); }
+.band figure { position: relative; overflow: hidden; }
+.band img { width: 100%; height: clamp(280px, 40vw, 520px); object-fit: cover; opacity: .92; }
+.band figcaption { position: absolute; left: 16px; bottom: 14px; right: 16px; font-family: var(--narrow); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.7); display: flex; justify-content: space-between; gap: 12px; }
+.band figcaption b { color: var(--gold); font-weight: 500; }
+
+/* Statement */
+.statement { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px clamp(20px, 3vw, 48px); padding: clamp(46px, 6vw, 100px) var(--pad); border-top: 1px solid var(--hair); }
+.statement p:first-child { font-family: var(--narrow); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.statement blockquote { font-size: clamp(24px, 3.2vw, 46px); line-height: 1.1; letter-spacing: -.025em; max-width: 26ch; }
+.statement blockquote i { font-style: normal; color: var(--gold); }
+.statement cite { display: block; margin-top: 22px; font-style: normal; font-family: var(--narrow); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+
+/* Footer */
+.foot { border-top: 1px solid var(--hair); padding: clamp(34px, 4.6vw, 64px) var(--pad) 18px; }
+.foot__in { display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2.3fr)); gap: 22px; padding-bottom: 24px; }
+.foot h3 { font-family: var(--narrow); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; font-weight: 500; }
+.foot p, .foot a { font-size: 12.5px; line-height: 1.75; color: rgba(245,242,234,.78); text-decoration: none; }
+.foot a:hover { color: var(--gold); }
+.foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 14px; border-top: 1px solid var(--hair-2); font-family: var(--narrow); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: rgba(245,242,234,.5); }
+
+/* Map overlay */
+.map { position: fixed; inset: 0; z-index: 95; background: var(--ink-bg); display: none; overflow-y: auto; }
+.map[data-open="true"] { display: grid; grid-template-rows: auto 1fr auto; }
+body[data-nav="open"] { overflow: hidden; }
+.map__bar { display: flex; justify-content: space-between; align-items: center; padding: 12px var(--pad); border-bottom: 1px solid var(--hair); }
+.map__bar button { font-family: var(--narrow); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.map__bar button:hover { color: var(--gold); }
+.map__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr); gap: clamp(14px, 2.6vw, 40px); padding: clamp(12px, 2.4vw, 30px) var(--pad); align-items: start; }
+.map__graph { position: relative; aspect-ratio: 1 / 0.78; max-width: 760px; }
+.map__graph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map .node { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; font-family: var(--narrow); font-size: clamp(10px, .95vw, 12px); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; padding: 6px 9px; background: rgba(18,19,22,.9); border: 1px solid var(--hair-2); color: var(--paper); }
+.map .node:hover, .map .node[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.map .node:focus { outline: none; }
+.map .node:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.map .node i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: block; }
+.map__panel { border-top: 1px solid var(--gold); padding-top: 12px; }
+.map__panel h2 { font-size: clamp(22px, 2vw, 30px); letter-spacing: -.02em; font-weight: 500; }
+.map__panel p { font-size: 13px; line-height: 1.55; color: var(--dim); margin-top: 6px; }
+.map__panel ul { margin-top: 12px; }
+.map__panel li { border-top: 1px solid var(--hair-2); }
+.map__panel a { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; font-size: 13.5px; text-decoration: none; color: rgba(245,242,234,.9); }
+.map__panel a:hover { color: var(--gold); }
+.map__panel i { font-style: normal; color: var(--gold); }
+.map__hint { font-family: var(--narrow); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(245,242,234,.45); margin-top: 14px; }
+.map__util { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 14px var(--pad); border-top: 1px solid var(--hair); }
+.map__util a { font-family: var(--narrow); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(245,242,234,.6); text-decoration: none; }
+.map__util a:hover { color: var(--gold); }
+
+@media (max-width: 1020px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 120px; }
+  .graph-hero { max-width: 620px; aspect-ratio: 4 / 3; }
+  .anchor { grid-template-columns: 34px minmax(0, 1fr); }
+  .anchor__sum, .anchor__links { grid-column: 2; }
+  .anchor__links { grid-template-columns: 1fr 1fr; }
+  .statement, .foot__in { grid-template-columns: 1fr; }
+  .map__body { grid-template-columns: 1fr; }
+  .map__graph { max-height: 46vh; }
+}
+@media (max-width: 700px) {
+  .lockup { width: 150px; }
+  .band { grid-template-columns: 1fr; }
+  .band figure:last-child { display: none; }
+  .anchor__links { grid-template-columns: 1fr; }
+  .node-hero { font-size: 9px; padding: 4px 6px; }
+  .map .node { font-size: 9px; padding: 5px 7px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <a class="lockup" href="#" aria-label="Calvin Institute of Technology, home"><img src="img/cit-logo-white.png" alt="Calvin Institute of Technology" width="3000" height="980"></a>
+  <div class="mast__right">
+    <a class="mast__btn" href="#anchors"><i aria-hidden="true"></i> Six anchors</a>
+    <button class="mast__btn" id="open" aria-expanded="false" aria-controls="map">The map</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div>
+      <p class="hero__label">Calvin Institute of Technology</p>
+      <h1>Nothing here stands <em>alone.</em></h1>
+      <p>Programmes lead to research. Research leads to industry. Industry leads back to the classroom. This is the university as it actually works: a set of relations, not a list of pages.</p>
+      <a class="hero__cta" href="#anchors">Follow the connections <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="graph-hero" aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <g stroke="rgba(252,175,23,.35)" stroke-width="0.18" vector-effect="non-scaling-stroke">
+          <line x1="50" y1="40" x2="18" y2="18"/><line x1="50" y1="40" x2="82" y2="18"/>
+          <line x1="50" y1="40" x2="12" y2="60"/><line x1="50" y1="40" x2="50" y2="72"/>
+          <line x1="50" y1="40" x2="88" y2="60"/><line x1="18" y1="18" x2="82" y2="18"/>
+          <line x1="12" y1="60" x2="50" y2="72"/><line x1="50" y1="72" x2="88" y2="60"/>
+          <line x1="18" y1="18" x2="12" y2="60"/><line x1="82" y1="18" x2="88" y2="60"/>
+          <line x1="82" y1="18" x2="50" y2="72"/>
+        </g>
+        <g fill="#FCAF17">
+          <circle cx="50" cy="40" r="0.9"/><circle cx="18" cy="18" r="0.6"/><circle cx="82" cy="18" r="0.6"/>
+          <circle cx="12" cy="60" r="0.6"/><circle cx="50" cy="72" r="0.6"/><circle cx="88" cy="60" r="0.6"/>
+        </g>
+      </svg>
+      <span class="node-hero" style="left:50%;top:40%"><span class="node-hero--core"><b>CIT</b>You are here</span></span>
+      <span class="node-hero" style="left:18%;top:18%"><b>01</b>Academics</span>
+      <span class="node-hero" style="left:82%;top:18%"><b>02</b>Admissions</span>
+      <span class="node-hero" style="left:12%;top:60%"><b>03</b>Life at Calvin</span>
+      <span class="node-hero" style="left:50%;top:76%"><b>04</b>About</span>
+      <span class="node-hero" style="left:88%;top:60%"><b>05</b>News &amp; Events</span>
+    </div>
+  </section>
+
+  <section class="anchors" id="anchors">
+    <div class="anchors__head">
+      <h2>Six anchors.</h2>
+      <p>Each one connects to the others</p>
+    </div>
+    <div id="anchor-list"></div>
+  </section>
+
+  <div class="band">
+    <figure><img src="img/photo52024-02-2911-07-40.jpg" alt="Students at Calvin Institute of Technology"><figcaption><span>Life at Calvin</span><b>Community</b></figcaption></figure>
+    <figure><img src="img/mou-cit-x-calvin-5-scaled.jpg" alt="Partnership signing at Calvin Institute of Technology"><figcaption><span>Partnerships</span><b>Industry</b></figcaption></figure>
+  </div>
+
+  <section class="statement">
+    <p>Why it is a web</p>
+    <div>
+      <blockquote>“CIT equipped me with a great spirit to keep doing my best in every responsibility. That spirit led to research with a professor from the US, and to <i>a full scholarship for a PhD.</i>”</blockquote>
+      <cite>Charis Hulu · IBDA, Class of 2023 · University of Illinois Chicago</cite>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <div><h3>Calvin Institute of Technology</h3><p>Menara Calvin Lt. 8, RMCI<br>Jl. Industri Blok B14 Kav. 1<br>Kemayoran, Jakarta Pusat<br>DKI Jakarta 10610, Indonesia</p></div>
+    <div><h3>Start</h3><p><a href="#">Explore Study Programs</a><br><a href="#">How to Apply</a><br><a href="#">Schedule a Visit</a></p></div>
+    <div><h3>Research</h3><p><a href="#">Calvin Research Center</a><br><a href="#">Faculty &amp; Mentors</a><br><a href="#">Partnerships</a></p></div>
+    <div><h3>Reach</h3><p>0812-1272-1250<br>admissions@calvin.ac.id<br>0800-1-CALVIN</p></div>
+  </div>
+  <div class="foot__base"><span>© 2026 Calvin Institute of Technology</span><span>Exploration 06 of 06 · The Web</span><span>Jakarta</span></div>
+</footer>
+
+<div class="map" id="map" role="dialog" aria-modal="true" aria-labelledby="map-h" data-open="false">
+  <div class="map__bar">
+    <a class="lockup lockup--sm" href="#" aria-label="Calvin Institute of Technology, home"><img src="img/cit-logo-white.png" alt="Calvin Institute of Technology" width="3000" height="980"></a>
+    <button id="close">Close ✕</button>
+  </div>
+  <div class="map__body">
+    <div>
+      <p class="map__hint" id="map-h">The map · choose an anchor</p>
+      <div class="map__graph" id="graph">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" id="edges"></svg>
+      </div>
+    </div>
+    <div class="map__panel">
+      <h2 id="panel-title">Academics</h2>
+      <p id="panel-note">Programs, calendar and the people who teach.</p>
+      <ul id="panel-list"></ul>
+      <p class="map__hint" id="also"></p>
+    </div>
+  </div>
+  <div class="map__util" id="util"></div>
+</div>
+
+<script src="js/cit-data.js"></script>
+<script>
+/* Anchor rows on the page, from the fixed CIT content. */
+const RELATED = {
+  academics: ['Calvin Research Center', 'Faculty & Mentors', 'Student Achievements'],
+  admissions: ['Tuition & Scholarships', 'Schedule a Visit', 'Apply Now'],
+  life: ['Dormitory Life', 'Spiritual Life', 'Career & Calling'],
+  about: ['Vision & Mission', 'Partnerships', 'Future of Calvin'],
+  news: ['Events', 'Gallery', 'Alumni Stories'],
+  more: ['Wonder Space', 'The U Project', 'Your Next Chapter']
+};
+document.getElementById('anchor-list').innerHTML = CIT.sections.map((s, i) => {
+  const rel = RELATED[s.id].map(l => '<a href="#">' + l + '</a>').join('');
+  return '<div class="anchor"><span class="anchor__no">0' + (i + 1) + '</span>' +
+    '<h2><a href="#">' + s.label + '</a></h2>' +
+    '<p class="anchor__sum">' + s.summary + '</p>' +
+    '<div class="anchor__links">' + rel + '</div></div>';
+}).join('');
+
+/* The map: the six anchors on a ring, each joined to the centre. */
+const POS = {
+  academics: [50, 9], admissions: [87, 30], life: [87, 70],
+  news: [50, 91], about: [13, 70], more: [13, 30]
+};
+const byId = Object.fromEntries(CIT.sections.map(s => [s.id, s]));
+const graph = document.getElementById('graph');
+const edges = document.getElementById('edges');
+
+function drawMap() {
+  edges.innerHTML = Object.values(POS).map(([x, y]) =>
+    '<line x1="50" y1="50" x2="' + x + '" y2="' + y + '" stroke="rgba(252,175,23,.3)" stroke-width="0.2" vector-effect="non-scaling-stroke"/>').join('') +
+    '<circle cx="50" cy="50" r="0.7" fill="#FCAF17"/>';
+  graph.querySelectorAll('.node').forEach(n => n.remove());
+  CIT.sections.forEach((s, i) => {
+    const [x, y] = POS[s.id];
+    const b = document.createElement('button');
+    b.className = 'node' + (i === 0 ? '' : '');
+    b.style.left = x + '%'; b.style.top = y + '%';
+    b.dataset.node = s.id;
+    b.setAttribute('aria-pressed', String(i === 0));
+    b.innerHTML = '<i aria-hidden="true"></i>' + s.label;
+    b.addEventListener('click', () => select(s.id));
+    b.addEventListener('mouseenter', () => select(s.id));
+    b.addEventListener('focus', () => select(s.id));
+    graph.appendChild(b);
+  });
+}
+
+function select(id) {
+  const s = byId[id];
+  graph.querySelectorAll('.node').forEach(n => n.setAttribute('aria-pressed', String(n.dataset.node === id)));
+  document.getElementById('panel-title').textContent = s.label;
+  document.getElementById('panel-note').textContent = s.summary;
+  document.getElementById('panel-list').innerHTML = s.links.map(l =>
+    '<li><a href="#">' + l + '<i aria-hidden="true">→</i></a></li>').join('');
+  const others = CIT.sections.filter(x => x.id !== id).slice(0, 3).map(x => x.label).join(' · ');
+  document.getElementById('also').textContent = 'Also connected: ' + others;
+}
+
+const map = document.getElementById('map');
+const openBtn = document.getElementById('open');
+let last = null;
+function openNav() { last = document.activeElement; map.dataset.open = 'true'; document.body.dataset.nav = 'open'; openBtn.setAttribute('aria-expanded', 'true'); document.getElementById('close').focus(); }
+function closeNav() { map.dataset.open = 'false'; delete document.body.dataset.nav; openBtn.setAttribute('aria-expanded', 'false'); if (last) last.focus(); }
+openBtn.addEventListener('click', openNav);
+document.getElementById('close').addEventListener('click', closeNav);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && map.dataset.open === 'true') closeNav(); });
+
+document.getElementById('util').innerHTML = CIT.utility.map(u => '<a href="#">' + u.label + '</a>').join('');
+drawMap();
+select('academics');
+</script>
+</body>
+</html>

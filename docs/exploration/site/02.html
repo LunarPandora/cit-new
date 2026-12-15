@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calvin Institute of Technology — The record</title>
+<meta name="description" content="Calvin Institute of Technology, Jakarta. News, events and milestones, set in time.">
+<link rel="icon" href="img/cit-logo-color.png">
+<link rel="stylesheet" href="css/brand.css">
+<style>
+/* 02 — THE TERM
+   World: the university in time. Paper, ink, full-width rules, a year ruler.
+   Dates are the navigation. Photography runs as a contact strip. */
+
+:root { --pad: clamp(18px, 4.4vw, 72px); --line: #d9d4c7; --soft: #6c6f74; --bg: #f7f4ec; }
+body { background: var(--bg); color: var(--ink); }
+
+/* Header with the year ruler */
+.mast { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--ink); }
+.mast__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px var(--pad); }
+.mast__nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px); }
+.years { display: flex; gap: 2px; }
+.years button { font-family: var(--narrow); font-size: 13px; letter-spacing: .06em; padding: 7px 10px 5px; color: var(--soft); border-bottom: 2px solid transparent; }
+.years button:hover { color: var(--ink); }
+.years button[aria-pressed="true"] { color: var(--maroon); border-bottom-color: var(--maroon); }
+.mast__open { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .02em; }
+.mast__open:hover { color: var(--maroon); }
+.mast__open i { width: 14px; height: 1px; background: currentColor; box-shadow: 0 5px 0 currentColor; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: end; padding: clamp(40px, 6vw, 92px) var(--pad) clamp(28px, 4vw, 52px); }
+.hero__date { font-family: var(--narrow); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); display: flex; gap: 14px; align-items: center; }
+.hero__date i { width: 34px; height: 1px; background: var(--maroon); }
+.hero h1 { font-size: clamp(40px, 5.6vw, 88px); line-height: .96; letter-spacing: -.035em; font-weight: 700; margin-top: 22px; max-width: 15ch; }
+.hero h1 span { color: var(--maroon); }
+.hero__next { border-top: 2px solid var(--maroon); padding-top: 14px; }
+.hero__next p { font-family: var(--narrow); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--maroon); }
+.hero__next h2 { font-size: clamp(20px, 1.9vw, 27px); font-weight: 500; letter-spacing: -.015em; margin-top: 8px; line-height: 1.2; }
+.hero__next h2 b { font-weight: 700; }
+.hero__meta { font-size: 13px; color: var(--soft); margin-top: 10px; line-height: 1.5; }
+.hero__next .act { margin-top: 18px; }
+
+.act { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; padding-bottom: 4px; border-bottom: 1.5px solid var(--maroon); text-decoration: none; }
+.act:hover { color: var(--maroon); }
+.act svg { width: 18px; height: 9px; }
+
+/* Record */
+.record { padding: 0 var(--pad) clamp(48px, 7vw, 100px); }
+.record__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; padding: 14px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.record__head h2 { font-size: clamp(18px, 1.6vw, 23px); font-weight: 500; letter-spacing: -.01em; }
+.record__head p { font-family: var(--narrow); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.rows { display: grid; }
+.row { display: grid; grid-template-columns: 132px 92px minmax(0, 1fr) 40px; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.row:hover { color: var(--maroon); }
+.row:hover .row__title { text-decoration: underline; text-underline-offset: 4px; }
+.row__date { font-family: var(--narrow); font-size: 13px; color: var(--soft); letter-spacing: .04em; }
+.row__tag { font-family: var(--narrow); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--maroon); }
+.row__title { font-size: clamp(17px, 1.7vw, 24px); line-height: 1.22; letter-spacing: -.01em; }
+.row__go { justify-self: end; color: var(--maroon); font-size: 16px; }
+.is-hidden { display: none !important; }
+.record__empty { padding: 26px 0; font-size: 14px; color: var(--soft); }
+
+/* Contact strip: the year in pictures */
+.strip { overflow: hidden; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.strip__track { display: flex; gap: 0; }
+.strip figure { flex: 0 0 auto; width: clamp(180px, 21vw, 320px); border-right: 1px solid var(--bg); }
+.strip img { width: 100%; height: clamp(150px, 16vw, 240px); object-fit: cover; filter: saturate(.92); }
+.strip figcaption { font-family: var(--narrow); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); padding: 8px 6px 10px; background: var(--bg); }
+.strip__note { padding: 10px var(--pad); font-family: var(--narrow); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); display: flex; justify-content: space-between; }
+
+/* Long view */
+.long { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); padding: clamp(48px, 6vw, 96px) var(--pad); }
+.long h2 { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.05; letter-spacing: -.025em; max-width: 12ch; }
+.long__note { font-size: 14px; line-height: 1.6; color: var(--soft); margin-top: 14px; max-width: 30ch; }
+.marks { display: grid; }
+.mark { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); padding: clamp(18px, 2.2vw, 28px) 0; border-top: 1px solid var(--line); }
+.mark:last-child { border-bottom: 1px solid var(--line); }
+.mark b { font-family: var(--narrow); font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--maroon); }
+.mark h3 { font-size: clamp(18px, 1.7vw, 23px); font-weight: 500; letter-spacing: -.01em; }
+.mark p { font-size: 14px; line-height: 1.55; color: var(--soft); margin-top: 6px; max-width: 52ch; }
+
+/* Quote: a dated entry */
+.entry { background: var(--maroon); color: var(--paper); padding: clamp(44px, 6vw, 88px) var(--pad); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px 48px; }
+.entry__stamp { font-family: var(--narrow); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(245,242,234,.6); }
+.entry p { font-size: clamp(24px, 3vw, 44px); line-height: 1.12; letter-spacing: -.02em; max-width: 26ch; }
+.entry cite { display: block; margin-top: 22px; font-style: normal; font-family: var(--narrow); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+
+/* Footer */
+.foot { padding: clamp(40px, 5vw, 72px) var(--pad) 22px; }
+.foot__in { display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2.5fr)); gap: 28px; padding-bottom: 30px; border-bottom: 1px solid var(--ink); }
+.foot h3 { font-family: var(--narrow); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin-bottom: 10px; }
+.foot p, .foot a, .foot li { font-size: 13px; line-height: 1.7; text-decoration: none; color: var(--ink); }
+.foot a:hover { color: var(--maroon); }
+.foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 16px; font-family: var(--narrow); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+
+/* Agenda overlay */
+.agenda { position: fixed; inset: 0; z-index: 90; background: var(--bg); display: none; overflow-y: auto; }
+.agenda[data-open="true"] { display: block; }
+body[data-nav="open"] { overflow: hidden; }
+.agenda__bar { position: sticky; top: 0; background: var(--bg); display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pad); border-bottom: 1px solid var(--ink); }
+.agenda__bar button { font-size: 13px; }
+.agenda__bar button:hover { color: var(--maroon); }
+.agenda__body { padding: clamp(22px, 3.4vw, 48px) var(--pad) 40px; }
+.agenda__kicker { font-family: var(--narrow); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+.agenda__years { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 14px 0 clamp(20px, 3vw, 40px); }
+.agenda__years button { font-size: clamp(40px, 6.4vw, 96px); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: #cfc9ba; }
+.agenda__years button[aria-pressed="true"] { color: var(--maroon); }
+.agenda__years button:hover { color: var(--ink); }
+.agenda__cols { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: clamp(20px, 4vw, 56px); border-top: 1px solid var(--ink); padding-top: 18px; }
+.agenda__cols h2 { font-family: var(--narrow); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin-bottom: 12px; }
+.agenda__list li { border-bottom: 1px solid var(--line); }
+.agenda__list a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; font-size: 14px; text-decoration: none; }
+.agenda__list a:hover { color: var(--maroon); }
+.agenda__list i { font-style: normal; color: var(--maroon); }
+.agenda__util { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 32px; border-top: 1px solid var(--ink); padding-top: 16px; }
+.agenda__util a { font-family: var(--narrow); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); text-decoration: none; }
+.agenda__util a:hover { color: var(--maroon); }
+
+@media (max-width: 1000px) {
+  .hero, .long, .entry { grid-template-columns: 1fr; }
+  .hero__next { margin-top: 8px; }
+  .foot__in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agenda__cols { grid-template-columns: 1fr; gap: 18px; }
+}
+@media (max-width: 720px) {
+  .mast__in { padding: 10px 18px; }
+  .lockup { width: 150px; }
+  .years button { padding: 6px 6px 4px; font-size: 12px; }
+  .mast__open span { display: none; }
+  .row { grid-template-columns: 92px minmax(0, 1fr); gap: 6px 14px; padding: 16px 0; }
+  .row__tag { display: none; }
+  .row__go { display: none; }
+  .row__date { grid-row: span 2; }
+  .strip figure { width: 210px; }
+  .mark { grid-template-columns: 64px minmax(0, 1fr); }
+  .foot__in { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="mast__in">
+    <a class="lockup" href="#" aria-label="Calvin Institute of Technology, home">
+      <img src="img/cit-logo-color.png" alt="Calvin Institute of Technology" width="3000" height="980">
+    </a>
+    <div class="mast__nav">
+      <div class="years" role="group" aria-label="Year on record">
+        <button data-year="2025" aria-pressed="false">2025</button>
+        <button data-year="2026" aria-pressed="true">2026</button>
+        <button data-year="2027" aria-pressed="false">2027</button>
+      </div>
+      <button class="mast__open" id="open" aria-expanded="false" aria-controls="agenda"><i aria-hidden="true"></i> <span>Agenda</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div>
+      <p class="hero__date"><i aria-hidden="true"></i><span id="today">Wednesday, 11 December 2026</span></p>
+      <h1>The university, <span>in time.</span></h1>
+    </div>
+    <div class="hero__next">
+      <p>Next</p>
+      <h2>Admissions for <b>2027</b> are open.</h2>
+      <p class="hero__meta">Rolling admission, all year. The e-PMB 2027 guide is published, and counsellors answer by WhatsApp.</p>
+      <a class="act" href="04.html">Apply now
+        <svg viewBox="0 0 18 9" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 4.5h16M13 1l3.5 3.5L13 8"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="record" id="record" aria-labelledby="record-h">
+    <div class="record__head">
+      <h2 id="record-h">The record</h2>
+      <p id="record-count">6 entries · 2026</p>
+    </div>
+    <div class="rows" id="rows">
+      <a class="row" data-year="2026" href="#"><span class="row__date">5 Feb 2026</span><span class="row__tag">Student life</span><span class="row__title">UKM Day 2026: from programming to the art of brewing coffee</span><span class="row__go" aria-hidden="true">→</span></a>
+      <a class="row" data-year="2026" href="#"><span class="row__date">20 Jan 2026</span><span class="row__tag">Alumni</span><span class="row__title">Alumni in focus: a full PhD scholarship at the University of Illinois Chicago</span><span class="row__go" aria-hidden="true">→</span></a>
+      <a class="row" data-year="2026" href="#"><span class="row__date">16 Jan 2026</span><span class="row__tag">Event</span><span class="row__title">Calvin 5K Run 2026: running to support mission scholarships</span><span class="row__go" aria-hidden="true">→</span></a>
+      <a class="row" data-year="2026" href="#"><span class="row__date">5 Jan 2026</span><span class="row__tag">Achievement</span><span class="row__title">Carbon-free methanol plant design wins first place at REACTION 2025</span><span class="row__go" aria-hidden="true">→</span></a>
+      <a class="row" data-year="2025" href="#"><span class="row__date">10 Oct 2025</span><span class="row__tag">Symposium</span><span class="row__title">National Symposium 2025: Christian education in the age of AI</span><span class="row__go" aria-hidden="true">→</span></a>
+      <a class="row" data-year="2025" href="#"><span class="row__date">11 Sep 2025</span><span class="row__tag">Campus</span><span class="row__title">Commencement, class of 2025</span><span class="row__go" aria-hidden="true">→</span></a>
+      <a class="row" data-year="2027" href="#"><span class="row__date">Now open</span><span class="row__tag">Admissions</span><span class="row__title">Admissions for 2027: rolling, with the e-PMB 2027 guide published</span><span class="row__go" aria-hidden="true">→</span></a>
+      <a class="row" data-year="2027" href="#"><span class="row__date">Now open</span><span class="row__tag">Scholarship</span><span class="row__title">Tuition and scholarships: talk to an admissions counsellor</span><span class="row__go" aria-hidden="true">→</span></a>
+    </div>
+    <p class="record__empty is-hidden" id="empty">No entries for this year yet.</p>
+  </section>
+
+  <div class="strip" aria-label="Calvin in pictures">
+    <div class="strip__track">
+      <figure><img src="img/photo52024-02-2911-07-40.jpg" alt="Students at Calvin Institute of Technology"><figcaption>Life at Calvin</figcaption></figure>
+      <figure><img src="img/mou-cit-x-calvin-5-scaled.jpg" alt="Partnership signing at Calvin Institute of Technology"><figcaption>Partnerships</figcaption></figure>
+      <figure><img src="img/tower-3.jpg" alt="Menara Calvin with the globe sculpture"><figcaption>Kemayoran, Jakarta</figcaption></figure>
+      <figure><img src="img/bsd-2.jpg" alt="Architect's view of the future CIT campus in BSD"><figcaption>BSD, the future campus</figcaption></figure>
+      <figure><img src="img/tower-5.jpg" alt="Steps and planting at Menara Calvin"><figcaption>Campus grounds</figcaption></figure>
+    </div>
+  </div>
+  <div class="strip__note"><span>Calvin in pictures</span><span>2025 — 2026</span></div>
+
+  <section class="long">
+    <div>
+      <h2>The long view.</h2>
+      <p class="long__note">Some things here are measured in years, not weeks.</p>
+    </div>
+    <div class="marks">
+      <div class="mark"><b>2026</b><div><h3>The Calvin Research Center opens</h3><p>Five interdisciplinary groups: AI, quantum computing, robotics and smart zones, ventilator, and drug discovery. Rp24.75 billion in industry research grants.</p></div></div>
+      <div class="mark"><b>Every year</b><div><h3>88.8% employed within six months</h3><p>Across the 2023, 2024 and 2025 cohorts. 75.3% are employed within three months of graduation.</p></div></div>
+      <div class="mark"><b>Ongoing</b><div><h3>A 44.4k sqm campus in BSD</h3><p>Planned: a 3,000-seat hall, a dormitory for 3,000 students, a 1,200-seat opera house, and a library of 100,000 books.</p></div></div>
+      <div class="mark"><b>Now</b><div><h3>Nine programmes, two faculties</h3><p>Science and Engineering; Business, Management and Humanities. One Reformed Liberal Arts Curriculum across both.</p></div></div>
+    </div>
+  </section>
+
+  <section class="entry">
+    <p class="entry__stamp">From the record</p>
+    <div>
+      <p>“CIT equipped me with a great spirit to keep doing my best in every responsibility.”</p>
+      <cite>Charis Hulu · IBDA, Class of 2023 · PhD, University of Illinois Chicago</cite>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <div>
+      <h3>Calvin Institute of Technology</h3>
+      <p>Menara Calvin Lt. 8, RMCI<br>Jl. Industri Blok B14 Kav. 1<br>Kemayoran, Jakarta Pusat<br>DKI Jakarta 10610, Indonesia</p>
+    </div>
+    <div><h3>Visit</h3><p><a href="03.html">Schedule a Visit</a><br><a href="03.html">Campus Spaces</a><br><a href="04.html">Contact Us</a></p></div>
+    <div><h3>Apply</h3><p><a href="04.html">How to Apply</a><br><a href="04.html">Tuition &amp; Scholarships</a><br><a href="04.html">Apply Now</a></p></div>
+    <div><h3>Read</h3><p><a href="#">News</a><br><a href="#">Events</a><br><a href="#">Gallery</a></p></div>
+  </div>
+  <div class="foot__base"><span>© 2026 Calvin Institute of Technology</span><span>Exploration 02 of 06 · The Term</span><span>Jakarta</span></div>
+</footer>
+
+<div class="agenda" id="agenda" role="dialog" aria-modal="true" aria-labelledby="agenda-h" data-open="false">
+  <div class="agenda__bar">
+    <a class="lockup lockup--sm" href="#" aria-label="Calvin Institute of Technology, home"><img src="img/cit-logo-color.png" alt="Calvin Institute of Technology" width="3000" height="980"></a>
+    <button id="close">Close ✕</button>
+  </div>
+  <div class="agenda__body">
+    <p class="agenda__kicker" id="agenda-h">Choose a year, then a destination</p>
+    <div class="agenda__years" id="agenda-years">
+      <button data-year="2025">2025</button>
+      <button data-year="2026" aria-pressed="true">2026</button>
+      <button data-year="2027">2027</button>
+    </div>
+    <div class="agenda__cols">
+      <div><h2 id="year-h">In 2026</h2><ul class="agenda__list" id="year-list"></ul></div>
+      <div><h2>The university</h2><ul class="agenda__list" id="sections"></ul></div>
+      <div><h2>Straight there</h2><ul class="agenda__list" id="quick"></ul></div>
+    </div>
+    <div class="agenda__util" id="util"></div>
+  </div>
+</div>
+
+<script src="js/cit-data.js"></script>
+<script>
+document.getElementById('today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+const ROWS = [...document.querySelectorAll('.row')];
+const rowsBox = document.getElementById('rows');
+
+function filterYear(year) {
+  let n = 0;
+  ROWS.forEach(r => {
+    const on = r.dataset.year === year;
+    r.classList.toggle('is-hidden', !on);
+    if (on) n++;
+  });
+  document.getElementById('record-count').textContent = n + (n === 1 ? ' entry · ' : ' entries · ') + year;
+  document.getElementById('empty').classList.toggle('is-hidden', n > 0);
+  document.querySelectorAll('.years button, .agenda__years button').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.year === year)));
+  document.querySelectorAll('.years button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.year === year)));
+  document.getElementById('year-h').textContent = 'In ' + year;
+  const items = ROWS.filter(r => r.dataset.year === year).map(r => [r.querySelector('.row__title').textContent, r.querySelector('.row__tag').textContent]);
+  document.getElementById('year-list').innerHTML = items.map(([t, g]) =>
+    '<li><a href="#">' + t + '<i aria-hidden="true">→</i></a></li>').join('');
+}
+document.querySelectorAll('.years button').forEach(b => b.addEventListener('click', () => filterYear(b.dataset.year)));
+document.querySelectorAll('.agenda__years button').forEach(b => b.addEventListener('click', () => filterYear(b.dataset.year)));
+
+document.getElementById('sections').innerHTML = CIT.sections.map(s =>
+  '<li><a href="#">' + s.label + '<i aria-hidden="true">→</i></a></li>').join('');
+document.getElementById('quick').innerHTML = ['Explore Study Programs', 'How to Apply', 'Schedule a Visit', 'Calvin Research Center']
+  .map(l => '<li><a href="#">' + l + '<i aria-hidden="true">→</i></a></li>').join('');
+document.getElementById('util').innerHTML = CIT.utility.map(u => '<a href="#">' + u.label + '</a>').join('');
+
+const agenda = document.getElementById('agenda');
+const openBtn = document.getElementById('open');
+let last = null;
+function openNav() { last = document.activeElement; agenda.dataset.open = 'true'; document.body.dataset.nav = 'open'; openBtn.setAttribute('aria-expanded', 'true'); document.getElementById('close').focus(); }
+function closeNav() { agenda.dataset.open = 'false'; delete document.body.dataset.nav; openBtn.setAttribute('aria-expanded', 'false'); if (last) last.focus(); }
+openBtn.addEventListener('click', openNav);
+document.getElementById('close').addEventListener('click', closeNav);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && agenda.dataset.open === 'true') closeNav(); });
+
+filterYear('2026');
+</script>
+</body>
+</html>

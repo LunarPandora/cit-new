@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CIT navigation — third exploration</title>
+    <link rel="icon" href="data:," />
+    <style>
+      @font-face {
+        font-family: "CIT Gotham";
+        src: url("/public/fonts/Gotham%20ScreenSmart/GothamSSm-Book.otf") format("opentype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "CIT Gotham";
+        src: url("/public/fonts/Gotham%20ScreenSmart/GothamSSm-Medium.otf") format("opentype");
+        font-weight: 500 600;
+      }
+      @font-face {
+        font-family: "CIT Gotham";
+        src: url("/public/fonts/Gotham%20ScreenSmart/GothamSSm-Bold.otf") format("opentype");
+        font-weight: 700 800;
+      }
+      @font-face {
+        font-family: "CIT Gotham Narrow";
+        src: url("/public/fonts/Gotham%20Narrow/GothamNarrow-Book.otf") format("opentype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "CIT Gotham Narrow";
+        src: url("/public/fonts/Gotham%20Narrow/GothamNarrow-Medium.otf") format("opentype");
+        font-weight: 500 600;
+      }
+      @font-face {
+        font-family: "CIT Gotham Narrow";
+        src: url("/public/fonts/Gotham%20Narrow/GothamNarrow-Bold.otf") format("opentype");
+        font-weight: 700 800;
+      }
+
+      :root {
+        --paper: #fcfbf8;
+        --field: #ece8df;
+        --ink: #17181c;
+        --muted: #5f646c;
+        --line: #d3ccbd;
+        --maroon: #800507;
+        --gold: #fcaf17;
+        --narrow: "CIT Gotham Narrow", "Gotham Narrow", "Arial Narrow", sans-serif;
+        --gotham: "CIT Gotham", "Avenir Next", Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--field); }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--gotham);
+        font-size: 15px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .sheet { max-width: 1400px; margin: 0 auto; padding: 0 60px 120px; }
+      a { color: inherit; }
+
+      /* ---------- cover ---------- */
+      .cover { padding: 64px 0 54px; display: grid; grid-template-columns: 96px 1fr; gap: 34px; }
+      .cover .bar { width: 10px; height: 210px; background: var(--maroon); }
+      .kicker { font-size: 13px; color: var(--muted); margin: 4px 0 26px; }
+      h1 {
+        margin: 0 0 26px;
+        font-family: var(--narrow);
+        font-weight: 600;
+        font-size: clamp(48px, 6.4vw, 88px);
+        line-height: 0.9;
+        letter-spacing: -0.035em;
+        max-width: 17ch;
+      }
+      .standfirst { margin: 0; font-size: 19px; line-height: 1.5; max-width: 66ch; color: #2b2e34; }
+      .standfirst em { font-style: normal; color: var(--maroon); }
+      .status {
+        margin-top: 30px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(23, 24, 28, 0.16);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 40px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .status b { color: var(--ink); font-weight: 500; }
+
+      /* ---------- blocks ---------- */
+      .block { display: grid; grid-template-columns: 96px 1fr; gap: 34px; padding-top: 34px; margin-top: 56px; border-top: 1px solid rgba(23, 24, 28, 0.18); }
+      .num { font-family: var(--narrow); font-size: 15px; color: var(--muted); padding-top: 6px; }
+      h2 { margin: 0; font-family: var(--narrow); font-weight: 600; font-size: 46px; line-height: 1; letter-spacing: -0.03em; }
+      h2 span { color: var(--maroon); }
+      .idea { margin: 12px 0 0; font-size: 21px; line-height: 1.35; max-width: 34ch; letter-spacing: -0.01em; }
+      .lead { margin: 18px 0 0; font-size: 15px; line-height: 1.6; max-width: 78ch; color: #3a3d43; }
+      h3 { margin: 0 0 10px; font-size: 15px; font-weight: 600; letter-spacing: 0; }
+
+      .cols { display: grid; grid-template-columns: 1fr 300px; gap: 44px; align-items: start; }
+      .asks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 40px; margin: 30px 0 0; }
+      .ask { font-size: 13.5px; line-height: 1.55; color: #2f3238; }
+      .ask b { display: block; font-weight: 600; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+      .side { font-size: 13px; line-height: 1.55; color: #3a3d43; }
+      .side h3 { font-size: 12px; color: var(--muted); font-weight: 600; }
+      .side ul { margin: 0; padding: 0 0 0 16px; }
+      .side li { margin-bottom: 5px; }
+
+      /* ---------- shots ---------- */
+      .shots { margin-top: 30px; }
+      figure { margin: 0 0 30px; }
+      .plate {
+        container-type: inline-size;
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: var(--paper);
+        overflow: hidden;
+        border: 1px solid rgba(23, 24, 28, 0.1);
+      }
+      .plate .s { position: absolute; inset: 0; font-size: 1cqw; line-height: 1.35; }
+      .plate a { text-decoration: none; color: inherit; }
+      .plate.bare { border-color: rgba(23, 24, 28, 0.08); }
+      figcaption { display: flex; gap: 12px; font-size: 12.5px; line-height: 1.5; color: var(--muted); margin-top: 9px; }
+      figcaption b { font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+      .logo { display: block; height: 2.1em; width: auto; }
+      .util { display: flex; gap: 2em; font-size: 1.05em; color: #454a51; }
+      .util .maroon { color: var(--maroon); }
+
+      /* ================= A — Quiet Portico ================= */
+      .pa .lintel {
+        display: flex; align-items: flex-end; justify-content: space-between;
+        height: 7.4em; padding: 0 4em 1.5em;
+      }
+      .pa .bays { display: grid; grid-template-columns: repeat(6, 1fr); height: 34.5em; border-top: 1px solid var(--line); }
+      .pa .bay { border-left: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 2.4em 1.5em 2.2em; }
+      .pa .bay .note { margin: 0; font-size: 1.02em; line-height: 1.45; color: var(--muted); max-width: 10em; }
+      .pa .bay:last-child { border-right: 1px solid var(--line); }
+      .pa .bay span { font-family: var(--narrow); font-size: 2.3em; font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
+      .pa .plinth {
+        display: flex; align-items: center; justify-content: space-between;
+        height: 5.2em; padding: 0 4em; border-top: 1px solid var(--maroon); border-bottom: 1px solid var(--line);
+      }
+      .pa .aud { display: flex; gap: 2.4em; font-size: 1.15em; color: var(--maroon); }
+      .pa .plinth p { margin: 0; font-size: 1em; color: var(--muted); }
+      .pa .beyond { padding: 2.6em 4em 0; }
+      .pa .beyond h4 { margin: 0 0 0.7em; font-family: var(--narrow); font-size: 1.9em; font-weight: 500; }
+      .pa .beyond p { margin: 0; font-size: 1.05em; color: var(--muted); max-width: 62em; }
+
+      .pa2 .bays { grid-template-columns: 50fr 8fr 8fr 8fr 8fr 8fr; height: 43.65em; }
+      .pa2 .bay.open { padding: 2.6em 3.4em; flex-direction: column; align-items: flex-start; justify-content: flex-start; border-left: 2px solid var(--gold); }
+      .pa2 .bay.open span.name { font-size: 3.1em; }
+      .pa2 .bay.open .sum { margin: 1.2em 0 0; font-size: 1.3em; color: var(--muted); max-width: 24em; }
+      .pa2 .bay.open .links { margin-top: 3em; border-top: 1px solid var(--line); padding-top: 1.4em; width: 100%; max-width: 34em; }
+      .pa2 .bay.open .links a { display: block; font-size: 1.5em; line-height: 2.15em; }
+      .pa2 .bay.open .back { margin-top: auto; font-size: 1.1em; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 0.3em; }
+      .pa2 .bay.slim { justify-content: center; align-items: center; padding: 0; }
+      .pa2 .bay.slim span { writing-mode: vertical-rl; font-size: 1.2em; color: var(--muted); font-weight: 400; }
+
+      /* ================= B — Expansive Shelf ================= */
+      .pb .top { display: flex; align-items: center; justify-content: space-between; height: 7.4em; padding: 0 0 0 4em; }
+      .pb .top .util { padding-right: 4em; }
+      .pb .shelfwrap { display: grid; grid-template-columns: 1fr 9em; border-top: 1px solid var(--line); }
+      .pb .shelf { padding: 0 0 0 4em; }
+      .pb .row { display: grid; grid-template-columns: 14em 1fr 20em; gap: 2.4em; align-items: baseline; padding: 1.5em 0; border-bottom: 1px solid var(--line); }
+      .pb .row:last-child { border-bottom: 0; }
+      .pb .row .sec { font-family: var(--narrow); font-size: 2.25em; font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
+      .pb .links { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.2em 1.6em; }
+      .pb .links span { font-size: 1.05em; line-height: 1.45; }
+      .pb .sum { font-size: 1em; color: var(--muted); }
+      .pb .tabs { border-left: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; gap: 2.6em; align-items: center; }
+      .pb .tabs span { writing-mode: vertical-rl; font-size: 1.15em; color: var(--maroon); }
+      .pb .tabs span.on { color: var(--ink); font-weight: 500; }
+      .pb .foot { display: flex; justify-content: space-between; align-items: center; padding: 1.5em 4em; border-top: 1px solid var(--line); font-size: 1em; color: var(--muted); }
+      .pb .foot .count { color: var(--ink); }
+
+      .pb2 .row { grid-template-columns: 14em 1fr 18em; padding: 3.4em 0; }
+      .pb2 .links { grid-template-columns: 1fr 1fr 1fr; }
+      .pb2 .shelf { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+      .pb2 .tabs span.on { color: var(--maroon); }
+
+      /* ================= C — Reading Room ================= */
+      .pc .head { display: flex; align-items: flex-end; justify-content: space-between; padding: 4.4em 5em 0; }
+      .pc .head .util { color: var(--muted); }
+      .pc .page { display: grid; grid-template-columns: 12em 1fr 14em; gap: 4em; padding: 3.4em 5em 0; }
+      .pc .margin { border-left: 1px solid var(--line); padding-left: 2em; }
+      .pc .margin a { display: block; font-size: 1.1em; line-height: 1; padding: 1.15em 0; color: var(--muted); }
+      .pc .margin a.on { color: var(--ink); font-weight: 500; border-left: 2px solid var(--gold); margin-left: -2.05em; padding-left: 1.85em; }
+      .pc .text h4 { margin: 0 0 0.5em; font-family: var(--narrow); font-size: 3.2em; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+      .pc .text .lede { margin: 0 0 1em; font-size: 1.35em; line-height: 1.4; }
+      .pc .text p.body { margin: 0 0 0.8em; font-size: 1.05em; line-height: 1.65; color: #35383e; max-width: 42em; }
+      .pc .list { margin-top: 2.2em; border-top: 1px solid var(--line); max-width: 42em; }
+      .pc .list div { display: grid; grid-template-columns: 1fr 1fr; gap: 2em; padding: 0.85em 0; border-bottom: 1px solid var(--line); font-size: 1.05em; }
+      .pc .notes { text-align: right; }
+      .pc .notes .index { display: inline-block; font-size: 1.15em; padding-bottom: 0.35em; border-bottom: 2px solid var(--gold); }
+      .pc .notes p { font-size: 0.95em; color: var(--muted); margin: 3em 0 0; line-height: 1.5; }
+
+      .pc2 .spread { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+      .pc2 .contents { padding: 3.6em 4em; background: #f6f3ec; }
+      .pc2 .contents h4 { margin: 0 0 1.6em; font-family: var(--narrow); font-size: 1.6em; font-weight: 500; }
+      .pc2 .contents .item { font-family: var(--narrow); font-size: 1.9em; font-weight: 500; line-height: 1; padding: 0.85em 0; border-bottom: 1px solid var(--line); }
+      .pc2 .contents .item.on { color: var(--maroon); }
+      .pc2 .contents .sub { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2em; padding: 1.1em 0 1.4em; }
+      .pc2 .contents .sub a { font-size: 1.05em; line-height: 1.9; }
+      .pc2 .contents .keys { margin-top: 2.4em; padding-top: 1.2em; border-top: 1px solid var(--line); display: flex; gap: 1.8em; font-size: 1em; color: var(--maroon); }
+      .pc2 .reading { padding: 3.6em 4em 0; border-left: 1px solid #e2dbcc; box-shadow: inset 22px 0 34px -30px rgba(23, 24, 28, 0.55); }
+      .pc2 .reading h4 { margin: 0 0 0.6em; font-family: var(--narrow); font-size: 2.6em; font-weight: 500; line-height: 1; }
+      .pc2 .reading p { font-size: 1em; line-height: 1.7; color: #35383e; margin: 0 0 0.9em; }
+      .pc2 .reading .lede { font-size: 1.25em; line-height: 1.45; margin-bottom: 1.2em; }
+      .pc2 .reading .list { margin-top: 1.6em; border-top: 1px solid var(--line); }
+      .pc2 .reading .list div { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; padding: 0.7em 0; border-bottom: 1px solid var(--line); font-size: 0.95em; }
+
+      /* ================= D — Field ================= */
+      .pd { background: #faf8f2; }
+      .pd .top { position: absolute; top: 3.4em; left: 4em; right: 4em; display: flex; justify-content: space-between; align-items: center; }
+      .pd .trail { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .pd .station { position: absolute; transform: translate(-50%, -50%); }
+      .pd .station .dot { width: 0.75em; height: 0.75em; border-radius: 50%; background: var(--gold); }
+      .pd .station .label { margin-top: 0.7em; font-family: var(--narrow); font-size: 1.4em; font-weight: 500; white-space: nowrap; letter-spacing: -0.01em; }
+      .pd .legend { position: absolute; left: 4em; bottom: 3.4em; font-size: 1em; max-width: 26em; }
+      .pd .legend .rule { width: 100%; height: 1px; background: var(--line); margin-bottom: 1.1em; }
+      .pd .legend .grp { display: flex; gap: 1.6em; color: var(--maroon); font-size: 1.05em; }
+      .pd .legend .keys { margin-top: 0.7em; display: flex; gap: 1.6em; color: var(--muted); font-size: 1.05em; }
+
+      .pd2 .station.on .dot { width: 1.1em; height: 1.1em; background: var(--maroon); }
+      .pd2 .station.on .label { font-size: 2.3em; color: var(--maroon); }
+      .pd2 .caption {
+        position: absolute; left: 4em; bottom: 3.6em; width: 34em;
+        border-top: 2px solid var(--gold); padding-top: 1.3em;
+      }
+      .pd2 .legend { left: auto; right: 4em; top: 9.2em; bottom: auto; }
+      .pd2 .caption .sum { font-size: 1.15em; color: var(--muted); margin: 0 0 1.3em; }
+      .pd2 .caption .links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2em 2.4em; }
+      .pd2 .caption .links a { font-size: 1.25em; line-height: 2; }
+      .pd2 .legend .open { margin-top: 0.9em; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.4em; }
+      .pd2 .legend .open a { font-size: 0.95em; line-height: 1.85; }
+      .pd2 .legend .grp .on { color: var(--ink); font-weight: 500; }
+
+      /* ================= E — Two Layers ================= */
+      .pe { background: #faf8f2; }
+      .pe .upper { position: absolute; left: 0; right: 0; top: 0; height: 58%; padding: 0 4em; border-bottom: 1px solid var(--line); }
+      .pe .upper .topline { display: flex; align-items: center; justify-content: space-between; height: 7.4em; }
+      .pe .names { display: flex; gap: 1.5em; align-items: baseline; margin-top: 4.6em; font-family: var(--narrow); font-size: 2.45em; font-weight: 500; letter-spacing: -0.02em; }
+      .pe .statement { margin: 1.4em 0 0; font-size: 1.15em; color: var(--muted); }
+      .pe .names span { white-space: nowrap; }
+      .pe .lower { position: absolute; left: 0; right: 0; top: 58%; bottom: 0; padding: 2.6em 4em 0; }
+      .pe .audrow { display: flex; gap: 2.4em; font-size: 1.5em; color: var(--maroon); }
+      .pe .lower p { margin: 2.4em 0 0; font-size: 1.1em; color: var(--muted); max-width: 55em; }
+      .pe .audgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2em; max-width: 78em; }
+      .pe .audgrid span { display: block; font-size: 1.5em; color: var(--maroon); }
+      .pe .audgrid em { font-style: normal; font-size: 1.05em; color: var(--muted); }
+      .pe .handle {
+        position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%);
+        width: 6em; height: 1.3em; background: var(--paper); border: 1px solid var(--line);
+        display: flex; align-items: center; justify-content: center; gap: 0.3em; z-index: 3;
+      }
+      .pe .handle i { width: 0.18em; height: 0.18em; border-radius: 50%; background: var(--maroon); }
+      .pe2 .upper { height: 70%; }
+      .pe2 .lower { top: 70%; padding-top: 1.6em; }
+      .pe2 .handle { top: 70%; }
+      .pe2 .names { margin-top: 0; font-size: 1.1em; color: var(--muted); gap: 1.8em; position: absolute; bottom: 2.4em; }
+      .pe2 .big { display: grid; grid-template-columns: 18em 1fr; gap: 3.4em; margin-top: 3.4em; }
+      .pe2 .big h4 { margin: 0; font-family: var(--narrow); font-size: 4.2em; font-weight: 500; line-height: 0.95; letter-spacing: -0.03em; }
+      .pe2 .big .sum { font-size: 1.2em; color: var(--muted); margin: 0.9em 0 0; max-width: 22em; }
+      .pe2 .big .links { columns: 2; column-gap: 3.2em; }
+      .pe2 .big .links a { display: block; font-size: 1.35em; line-height: 1.95; }
+      .pe2 .lower .audrow { font-size: 1.15em; }
+
+      /* ================= F — Curtain ================= */
+      .pf { background: #f6f3ec; }
+      .pf .field { position: absolute; inset: 0; padding: 3.4em 3.4em 3.4em 2.6em; display: grid; grid-template-columns: 10em 1fr; gap: 3em; }
+      .pf .aud { padding-top: 0.4em; }
+      .pf .aud a { display: block; font-size: 1.35em; color: var(--maroon); line-height: 2.1; }
+      .pf .aud a.sub { font-size: 1em; color: var(--ink); line-height: 1.9; padding-left: 0.6em; }
+      .pf .wall { columns: 3; column-gap: 3em; }
+      .pf .grp { break-inside: avoid; margin-bottom: 2.2em; }
+      .pf .grp h5 { margin: 0 0 0.5em; font-family: var(--narrow); font-size: 2em; font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
+      .pf .grp a { display: block; font-size: 1.05em; line-height: 1.95; color: #2f3238; }
+      .pf .panel {
+        position: absolute; top: 0; bottom: 0; width: 50%;
+        background: #17181c;
+        background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.028) 0 2px, rgba(0, 0, 0, 0) 2px 30px);
+        display: flex; flex-direction: column; justify-content: space-between; z-index: 2;
+      }
+      .pf .panel.left { left: 0; width: 47.8%; padding: 4.2em 0 3.4em 4em; border-right: 2px solid var(--maroon); }
+      .pf .panel.right { width: 47.8%; }
+      .pf .slit {
+        position: absolute; left: 50%; top: 0; bottom: 0; width: 4.4%; transform: translateX(-50%);
+        background: var(--paper); z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1em;
+      }
+      .pf .slit span { writing-mode: vertical-rl; font-size: 1.12em; color: var(--muted); letter-spacing: 0.02em; }
+      .pf .panel.right { right: 0; padding: 3.4em 4em 3.4em 0; align-items: flex-end; border-left: 2px solid var(--maroon); }
+      .pf .panel .wm { height: 2.2em; width: auto; align-self: flex-start; }
+      .pf .panel .foot { display: flex; gap: 2.2em; font-size: 1.15em; color: #e9e5da; }
+      .pf .panel.right .foot { flex-direction: column; align-items: flex-end; gap: 0.5em; }
+      .pf .panel .hint { font-size: 1em; color: #8d8f96; }
+      .pf .seamhandle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; width: 1.4em; height: 6em; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.45em; }
+      .pf .seamhandle i { width: 0.22em; height: 0.22em; border-radius: 50%; background: var(--gold); }
+
+      .pf2 .field { padding-left: 17em; padding-right: 16em; }
+      .pf2 .panel.left { width: 13%; padding-left: 2.2em; }
+      .pf2 .panel.right { width: 13%; padding-right: 2.2em; }
+      .pf2 .panel .foot { flex-direction: column; gap: 0.6em; font-size: 0.95em; }
+      .pf2 .panel .wm { height: 1.6em; }
+      .pf2 .panel .hint { display: none; }
+
+      /* ================= mobile plates ================= */
+      .plate.m { aspect-ratio: 9 / 18.4; width: 100%; max-width: 320px; }
+      .plate.m .s { font-size: 3.2cqw; }
+
+      /* A mobile */
+      .ma .lit { display: flex; align-items: center; justify-content: space-between; padding: 2.4em 2em 1.4em; }
+      .ma .lit .logo { height: 4.4em; }
+      .ma .bays { position: absolute; top: 8.6em; left: 0; right: 0; bottom: 12.4em; border-top: 1px solid var(--line); display: grid; grid-template-rows: repeat(6, 1fr); }
+      .ma .bay { border-bottom: 1px solid var(--line); padding: 0 2em; display: flex; align-items: center; justify-content: space-between; }
+      .ma .bay span { font-family: var(--narrow); font-size: 3.2em; font-weight: 500; line-height: 1; }
+      .ma .bay i { width: 0.9em; height: 0.9em; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transform: rotate(45deg); }
+      .ma .base { position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid var(--maroon); background: var(--paper); padding: 1.4em 2em 2em; }
+      .ma .base .aud { display: flex; flex-wrap: wrap; gap: 1.4em; font-size: 2.2em; color: var(--maroon); }
+      .ma .base .util { margin-top: 1em; font-size: 2.2em; color: var(--muted); }
+
+      /* B mobile */
+      .mb .lit { padding: 2.4em 2em 1.4em; display: flex; align-items: center; justify-content: space-between; }
+      .mb .lit .logo { height: 4.4em; }
+      .mb .lit .util { font-size: 2.1em; gap: 1.2em; }
+      .mb .row { border-top: 1px solid var(--line); padding: 1.8em 2em; }
+      .mb .s::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9em; background: linear-gradient(to bottom, rgba(252, 251, 248, 0), #fcfbf8 70%); }
+      .mb .row .sec { font-family: var(--narrow); font-size: 3.4em; font-weight: 500; line-height: 1; }
+      .mb .row .links { margin-top: 0.9em; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1em; }
+      .mb .row .links span { font-size: 1.85em; line-height: 1.6; }
+
+      /* C mobile */
+      .mc .lit { padding: 2.4em 2em 1.2em; display: flex; align-items: center; justify-content: space-between; }
+      .mc .lit .logo { height: 4.2em; }
+      .mc .lit .util { font-size: 2em; gap: 1.2em; }
+      .mc .strip { display: flex; gap: 1em; padding: 0 2em 1.4em; border-bottom: 1px solid var(--line); font-size: 1.7em; -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); color: var(--muted); white-space: nowrap; overflow: hidden; }
+      .mc .strip .on { color: var(--ink); box-shadow: 0 2px 0 var(--gold); }
+      .mc .body { padding: 2.4em 2em 14em; }
+      .mc .body h4 { margin: 0 0 0.3em; font-family: var(--narrow); font-size: 5em; font-weight: 500; line-height: 1; }
+      .mc .body .lede { font-size: 2.3em; line-height: 1.4; margin: 0.3em 0 0.9em; }
+      .mc .body p { font-size: 1.8em; line-height: 1.55; color: #35383e; margin: 0 0 0.7em; }
+      .mc .foot { position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid var(--line); padding: 1.4em 2em 2em; font-size: 2em; color: var(--muted); display: flex; justify-content: space-between; }
+
+      /* D mobile */
+      .md { background: #faf8f2; }
+      .md .lit { padding: 2.4em 2em 1.2em; display: flex; align-items: center; justify-content: space-between; }
+      .md .lit .logo { height: 4em; }
+      .md .lit .util { font-size: 1.9em; gap: 1em; }
+      .md .route { position: absolute; left: 5.4em; top: 11em; bottom: 12em; width: 1px; border-left: 1px dashed var(--line); }
+      .md .stops { position: absolute; left: 0; right: 0; top: 10.4em; bottom: 14em; overflow: hidden; }
+      .md .stop { position: relative; padding: 0.9em 2em 0.9em 9em; }
+      .md .stop .dot { position: absolute; left: 4.85em; top: 2.4em; width: 1.1em; height: 1.1em; border-radius: 50%; background: var(--gold); }
+      .md .stop.on .dot { background: var(--maroon); }
+      .md .stop .name { font-family: var(--narrow); font-size: 3.6em; font-weight: 500; line-height: 1; }
+      .md .stop.on .name { color: var(--maroon); }
+      .md .stop .sum { font-size: 1.9em; color: var(--muted); margin: 0.5em 0 0; max-width: 18em; }
+      .md .stop.on .links { margin-top: 1em; }
+      .md .stop.on .links a { display: block; font-size: 1.9em; line-height: 1.75; }
+      .md .legend { position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid var(--line); padding: 1.2em 2em 1.6em; font-size: 1.7em; }
+      .md .legend .grp { color: var(--maroon); display: flex; gap: 0.9em; flex-wrap: wrap; }
+      .md .legend .keys { margin-top: 0.4em; color: var(--muted); display: flex; gap: 0.9em; }
+
+      /* E mobile */
+      .me { background: #faf8f2; }
+      .me .upper { position: absolute; left: 0; right: 0; top: 0; height: 42%; padding: 2em; border-bottom: 1px solid var(--line); overflow: hidden; }
+      .me .upper .topline { display: flex; align-items: center; justify-content: space-between; }
+      .me .upper .topline .logo { height: 4em; }
+      .me .upper .util { font-size: 1.9em; gap: 1em; }
+      .me .upper .names { margin-top: 1.4em; font-family: var(--narrow); font-size: 2.2em; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
+      .me .lower { position: absolute; left: 0; right: 0; top: 42%; bottom: 0; padding: 2.4em 2em; }
+      .me .lower .audrow { font-size: 2.8em; color: var(--maroon); display: flex; flex-direction: column; gap: 0.5em; }
+      .me .lower p { font-size: 1.9em; color: var(--muted); margin: 1.2em 0 0; }
+      .me .handle { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: 8em; height: 2.2em; background: var(--paper); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 0.6em; }
+      .me .handle i { width: 0.4em; height: 0.4em; border-radius: 50%; background: var(--maroon); }
+
+      /* F mobile */
+      .mf { background: #f6f3ec; }
+      .mf .panel { position: absolute; inset: 0; background: #17181c; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 2px, rgba(0,0,0,0) 2px 28px); z-index: 2; padding: 3.4em 2em 2.4em; display: flex; flex-direction: column; justify-content: space-between; }
+      .mf .panel .wm { height: 4.4em; width: auto; align-self: flex-start; }
+      .mf .panel .hint { font-size: 1.9em; color: #9a9ca3; margin-top: 1em; }
+      .mf .panel .foot { display: flex; justify-content: space-between; font-size: 2em; color: #e9e5da; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 1.4em; }
+      .mf .grip { position: absolute; left: 50%; bottom: 11.6em; transform: translateX(-50%); display: flex; gap: 0.5em; }
+      .mf .grip i { width: 3em; height: 0.3em; background: #4a4c52; }
+
+      /* ---------- matrix, references, limits ---------- */
+      .matrix { width: 100%; border-collapse: collapse; margin-top: 26px; font-size: 12.5px; }
+      .matrix th { text-align: left; font-weight: 600; color: var(--muted); padding: 0 16px 10px 0; font-size: 12px; }
+      .matrix td { vertical-align: top; padding: 14px 16px 14px 0; border-top: 1px solid rgba(23, 24, 28, 0.14); line-height: 1.5; }
+      .matrix td:first-child { font-weight: 600; width: 150px; }
+      .matrix td:first-child span { display: block; font-weight: 400; color: var(--muted); }
+      .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; margin-top: 24px; font-size: 13px; line-height: 1.55; }
+      .refs div b { font-weight: 600; }
+      .refs div span { color: var(--muted); }
+      .limits { margin-top: 26px; padding: 22px 26px; background: #f6f3ec; font-size: 13.5px; line-height: 1.6; }
+      .limits ul { margin: 8px 0 0; padding-left: 18px; }
+      .limits li { margin-bottom: 4px; }
+      .note { font-size: 13px; color: var(--muted); margin-top: 18px; max-width: 80ch; }
+
+      @media (max-width: 1080px) {
+        .sheet { padding: 0 28px 80px; }
+        .cover, .block { grid-template-columns: 44px 1fr; gap: 20px; }
+        .cover .bar { width: 6px; height: 120px; }
+        .cols { grid-template-columns: 1fr; gap: 30px; }
+        .asks { grid-template-columns: 1fr; gap: 14px; }
+        .refs { grid-template-columns: 1fr; }
+        h2 { font-size: 36px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="sheet">
+      <header class="cover">
+        <div class="bar"></div>
+        <div>
+          <p class="kicker">Calvin Institute of Technology · navigation study · 11 December 2026</p>
+          <h1>Six navigation ideas, not six headers.</h1>
+          <p class="standfirst">
+            The last build was one page with six headers. This is a new set of ideas.
+            Each one changes where navigation lives, what you do to use it, and what the
+            screen becomes when it opens. <em>Nothing is implemented.</em> These are
+            static plates for review.
+          </p>
+          <div class="status">
+            <span><b>Status:</b> exploration only</span>
+            <span><b>Lab build:</b> unchanged, still rejected</span>
+            <span><b>Brand:</b> Gotham, maroon, gold, ink, paper</span>
+            <span><b>Pages touched:</b> none</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 01 -->
+      <section class="block">
+        <div class="num">01</div>
+        <div>
+          <h2>What went wrong</h2>
+          <p class="lead">
+            The six concepts differed in colour, position and animation. Underneath they
+            were the same object: a bar of sections, a panel of links, a hero, a card grid.
+            Looking back, I was designing six skins for one navigation, then adding page
+            content to make the skins look different. That is the mistake this round
+            corrects, and it is why the page content is now almost absent.
+          </p>
+          <table class="matrix" style="margin-top: 24px">
+            <thead>
+              <tr><th style="width: 210px">What was repeated</th><th>Why it failed the brief</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>A bar of six section names</td><td>Every concept still had a horizontal navbar. Moving it down or sideways did not change the model.</td></tr>
+              <tr><td>A panel or drawer of link columns</td><td>The opening was a rectangle in all six. Only the geometry of the rectangle changed.</td></tr>
+              <tr><td>An audience rail beside the sections</td><td>Audience navigation was an attachment, not part of the architecture.</td></tr>
+              <tr><td>A hero, statistics and photographs</td><td>Page styling stood in for navigation design. The navigation was never the subject.</td></tr>
+              <tr><td>Cards, panels and rounded boxes</td><td>Layout came from familiar UI parts, so the result read as assembled, not designed.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="block">
+        <div class="num">02</div>
+        <div>
+          <h2>The test each idea must pass</h2>
+          <p class="lead">
+            I wrote the test before drawing. It is applied to every concept below, and one
+            concept was discarded for failing it.
+          </p>
+          <div class="asks" style="margin-top: 24px">
+            <div class="ask"><b>1 · Character</b>Could this navigation sit on almost any university site? If yes, it is not an answer.</div>
+            <div class="ask"><b>2 · Depth</b>Is the difference only colour, radius, position or motion? If yes, reject it.</div>
+            <div class="ask"><b>3 · Structure</b>Strip the type away and keep only the geometry. Can I still tell the six apart?</div>
+            <div class="ask"><b>4 · Use</b>Is it genuinely interesting to use, not only to look at?</div>
+            <div class="ask"><b>5 · Clarity</b>Does it make the institution easier to understand, not just stranger?</div>
+            <div class="ask"><b>6 · Intent</b>Does every element have a reason to be there, including the empty space?</div>
+            <div class="ask"><b>7 · Identity</b>Could it only belong to Calvin Institute of Technology?</div>
+            <div class="ask"><b>8 · Restraint</b>Would one more feature, colour or box make it worse? Then stop.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- A -->
+      <section class="block">
+        <div class="num">A</div>
+        <div>
+          <h2>Quiet Portico <span>·</span> the colonnade</h2>
+          <p class="idea">Navigation is a threshold you step through, not a bar above the page.</p>
+          <p class="lead">
+            The first screen is a front: six tall openings in a wall. You do not open a menu.
+            You widen an opening until the screen is that section. There is no trigger, no
+            dim layer and no panel; the state of the screen is the state of the navigation.
+          </p>
+        </div>
+      </section>
+      <section class="block" style="border-top: 0; padding-top: 0; margin-top: 26px">
+        <div class="num"></div>
+        <div>
+          <div class="shots">
+            <figure>
+              <div class="plate pa">
+                <div class="s">
+                  <div class="lintel">
+                    <img class="logo" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+                    <div class="util"><span class="maroon">Search</span><span>Apply</span><span>Visit</span></div>
+                  </div>
+                  <div class="bays">
+                    <div class="bay"><p class="note">Programs, calendar and the people who teach.</p><span>Academics</span></div>
+                    <div class="bay"><p class="note">Steps, costs and a first visit.</p><span>Admissions</span></div>
+                    <div class="bay"><p class="note">Life on campus, in community and beyond it.</p><span>Life at<br />Calvin</span></div>
+                    <div class="bay"><p class="note">Who we are and what we hold to.</p><span>About</span></div>
+                    <div class="bay"><p class="note">What is happening on campus.</p><span>News &amp;<br />Events</span></div>
+                    <div class="bay"><p class="note">Programs that start somewhere else.</p><span>More to<br />Explore</span></div>
+                  </div>
+                  <div class="plinth">
+                    <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+                    <p>For families, graduates, offices and quick answers</p>
+                  </div>
+                  <div class="beyond">
+                    <h4>Programs, calendar and the people who teach.</h4>
+                    <p>Nine study programs, one academic calendar and the mentors who carry them.</p>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>At rest.</b> Six openings, one lintel, one plinth. The whole institution is visible as architecture. The page itself begins below the plinth.</figcaption>
+            </figure>
+            <figure>
+              <div class="plate pa pa2">
+                <div class="s">
+                  <div class="lintel">
+                    <img class="logo" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+                    <div class="util"><span class="maroon">Search</span><span>Apply</span><span>Visit</span></div>
+                  </div>
+                  <div class="bays">
+                    <div class="bay open">
+                      <span class="name">Academics</span>
+                      <p class="sum">Programs, calendar and the people who teach.</p>
+                      <div class="links">
+                        <a href="#">Explore Study Programs</a>
+                        <a href="#">Other Programs</a>
+                        <a href="#">Academic Calendar</a>
+                        <a href="#">Faculty &amp; Mentors</a>
+                      </div>
+                      <a class="back" href="#">Back to the front</a>
+                    </div>
+                    <div class="bay slim"><span>Admissions</span></div>
+                    <div class="bay slim"><span>Life at Calvin</span></div>
+                    <div class="bay slim"><span>About</span></div>
+                    <div class="bay slim"><span>News &amp; Events</span></div>
+                    <div class="bay slim"><span>More to Explore</span></div>
+                  </div>
+                  <div class="plinth">
+                    <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+                    <p>For families, graduates, offices and quick answers</p>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>In use.</b> One opening takes the screen. The other five stand aside as a spine and stay readable, so you always know where you are and what is next.</figcaption>
+            </figure>
+          </div>
+          <div class="cols">
+            <div class="asks">
+              <div class="ask"><b>1 · Central idea</b>The institute has a front. Sections are openings in it, not items on a list.</div>
+              <div class="ask"><b>2 · Navigation architecture</b>One plane. A lintel holds the lockup and the three utilities; six bays hold the sections; a plinth holds the four audiences.</div>
+              <div class="ask"><b>3 · Spatial composition</b>Vertical and full height. Names sit low in tall bays. Hairline piers are the only division; the type is the ornament.</div>
+              <div class="ask"><b>4 · Discovery</b>All six names are on screen at rest. Focus makes a bay stand ajar, so you see what is behind before you commit.</div>
+              <div class="ask"><b>5 · Primary and audience</b>Sections are the wall; audiences are the plinth below it and open upward in a short list. Two heights, never one surface.</div>
+              <div class="ask"><b>6 · Interaction</b>Widen and commit. Arrow keys walk the bays, Enter widens, Escape steps back. No overlay and no focus trap.</div>
+              <div class="ask"><b>7 · Responsive</b>Bays become six horizontal bands. A band opens in place. The plinth becomes a fixed base with audiences and utilities in two rows.</div>
+              <div class="ask"><b>8 · Why it is not the others</b>B hides nothing and opens nothing; A does nothing but open. C changes the page into a book; A changes the width of the architecture.</div>
+            </div>
+            <aside class="side">
+              <div class="plate m ma">
+                <div class="s">
+                  <div class="lit">
+                    <img class="logo" src="/public/brand/cit-logo-color.png" alt="" />
+                    <div class="util"><span class="maroon">Search</span></div>
+                  </div>
+                  <div class="bays">
+                    <div class="bay"><span>Academics</span><i></i></div>
+                    <div class="bay"><span>Admissions</span><i></i></div>
+                    <div class="bay"><span>Life at Calvin</span><i></i></div>
+                    <div class="bay"><span>About</span><i></i></div>
+                    <div class="bay"><span>News &amp; Events</span><i></i></div>
+                    <div class="bay"><span>More to Explore</span><i></i></div>
+                  </div>
+                  <div class="base">
+                    <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+                    <div class="util"><span>Apply</span><span>Visit</span></div>
+                  </div>
+                </div>
+              </div>
+              <h3 style="margin-top: 14px">Rejection test</h3>
+              <ul>
+                <li>Could sit on any university site: no. The screen is divided by architecture, not by a bar.</li>
+                <li>Cosmetic only: no. Remove the type and the six bays still read as a front.</li>
+                <li>Too close to another: C, D and F all hide something. A shows the whole building and only changes its proportions.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- B -->
+      <section class="block">
+        <div class="num">B</div>
+        <div>
+          <h2>Expansive Shelf <span>·</span> the open index</h2>
+          <p class="idea">No menu. The site map is the page, set like a printed schedule.</p>
+          <p class="lead">
+            This concept has no expanded state at all. Every section and every link is
+            already on the shelf. You scan, you flip the index between sections and
+            audiences, you filter it. Nothing is hidden, so nothing needs to open.
+          </p>
+        </div>
+      </section>
+      <section class="block" style="border-top: 0; padding-top: 0; margin-top: 26px">
+        <div class="num"></div>
+        <div>
+          <div class="shots">
+            <figure>
+              <div class="plate pb">
+                <div class="s">
+                  <div class="top">
+                    <img class="logo" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+                    <div class="util"><span>Search</span><span class="maroon">Apply</span><span>Visit</span></div>
+                  </div>
+                  <div class="shelfwrap">
+                    <div class="shelf">
+                      <div class="row"><div class="sec">Academics</div><div class="links"><span>Explore Study Programs</span><span>Other Programs</span><span>Academic Calendar</span><span>Faculty &amp; Mentors</span></div><div class="sum">Programs, calendar and the people who teach.</div></div>
+                      <div class="row"><div class="sec">Admissions</div><div class="links"><span>How to Apply</span><span>Tuition &amp; Scholarships</span><span>Referral Program</span><span>Schedule a Visit</span><span>Admissions FAQ</span><span>Apply Now</span></div><div class="sum">Steps, costs and a first visit.</div></div>
+                      <div class="row"><div class="sec">Life at Calvin</div><div class="links"><span>Spiritual Life</span><span>Dormitory Life</span><span>Student Life</span><span>Student Care</span><span>Career &amp; Calling</span><span>Campus Spaces</span></div><div class="sum">Life on campus, in community and beyond it.</div></div>
+                      <div class="row"><div class="sec">About</div><div class="links"><span>Calvin in Brief</span><span>Vision &amp; Mission</span><span>Calvin Research Center</span><span>More Than Education</span><span>Statement of Faith</span><span>Curriculum (RLAC)</span><span>Partnerships</span><span>Future of Calvin</span></div><div class="sum">Who we are and what we hold to.</div></div>
+                      <div class="row"><div class="sec">News &amp; Events</div><div class="links"><span>News</span><span>Events</span><span>Student Achievements</span><span>Gallery</span></div><div class="sum">What is happening on campus.</div></div>
+                      <div class="row"><div class="sec">More to Explore</div><div class="links"><span>Wonder Space</span><span>The U Project</span><span>Your Next Chapter</span><span>Challenge Accepted!</span></div><div class="sum">Programs that start somewhere else.</div></div>
+                    </div>
+                    <div class="tabs"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+                  </div>
+                  <div class="foot"><span class="count">Six sections. Thirty-two destinations.</span><span>The four audience indexes sit on the right edge.</span></div>
+                </div>
+              </div>
+              <figcaption><b>At rest.</b> The landing page is the catalogue. Six rows, every section link in place, summaries in the margin, audience indexes on the spine.</figcaption>
+            </figure>
+            <figure>
+              <div class="plate pb pb2">
+                <div class="s">
+                  <div class="top">
+                    <img class="logo" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+                    <div class="util"><span>Search</span><span class="maroon">Apply</span><span>Visit</span></div>
+                  </div>
+                  <div class="shelfwrap">
+                    <div class="shelf">
+                      <div class="row"><div class="sec">Parents</div><div class="links"><span>What Parents Need to Know</span><span>Parent Stories</span><span>Tuition &amp; Scholarships</span><span>Schedule a Visit</span><span>Parent FAQ</span></div><div class="sum">Five destinations for parents.</div></div>
+                      <div class="row"><div class="sec">Alumni</div><div class="links"><span>Alumni Stories</span><span>Honor Graduates</span><span>Alumni Events</span></div><div class="sum">Three destinations for alumni.</div></div>
+                      <div class="row"><div class="sec">Offices</div><div class="links"><span>Rectorate</span><span>LPMI</span><span>LPPM</span><span>PPKPT</span></div><div class="sum">Four destinations for staff and partners.</div></div>
+                      <div class="row"><div class="sec">Helpful Links</div><div class="links"><span>Library</span><span>Academic Calendar</span><span>Vocations at Calvin</span><span>Contact Us</span></div><div class="sum">Four destinations for quick answers.</div></div>
+                    </div>
+                    <div class="tabs"><span class="on">Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+                  </div>
+                  <div class="foot"><span class="count">Parents index. Sixteen audience destinations, all reachable.</span><span>The shelf flipped; it did not open.</span></div>
+                </div>
+              </div>
+              <figcaption><b>In use.</b> The same shelf, flipped to an audience. The geometry does not change, so the reader keeps their place and their reading habit.</figcaption>
+            </figure>
+          </div>
+          <div class="cols">
+            <div class="asks">
+              <div class="ask"><b>1 · Central idea</b>An institute confident enough to show its whole offer at once. Navigation as a printed index, not a set of doors.</div>
+              <div class="ask"><b>2 · Navigation architecture</b>Six rows on one plane: name, links in columns, summary in the margin. A spine of four audience groups flips the index. Search filters it in place.</div>
+              <div class="ask"><b>3 · Spatial composition</b>Horizontal reading, row by row, full bleed. Hairlines between rows, no boxes. Density is the visual idea.</div>
+              <div class="ask"><b>4 · Discovery</b>Nothing is hidden. Scanning replaces opening; typing narrows the shelf and dims the rows that do not match.</div>
+              <div class="ask"><b>5 · Primary and audience</b>One shelf, two indexes. The audience spine swaps the content of the same rows, so the two systems share a structure instead of competing.</div>
+              <div class="ask"><b>6 · Interaction</b>Two moves: flip the index, filter it. No overlays, no drawers, no focus traps, nothing to dismiss.</div>
+              <div class="ask"><b>7 · Responsive</b>Tablet keeps the six-name spine and shows a section at a time. Mobile stacks the shelf as a document with a sticky six-name bar and a scrolling audience strip.</div>
+              <div class="ask"><b>8 · Why it is not the others</b>B is the only concept with no expanded state. Every other direction depends on revealing something; B depends on arranging everything well.</div>
+            </div>
+            <aside class="side">
+              <div class="plate m mb">
+                <div class="s">
+                  <div class="lit">
+                    <img class="logo" src="/public/brand/cit-logo-color.png" alt="" />
+                    <div class="util"><span class="maroon">Search</span><span>Apply</span></div>
+                  </div>
+                  <div class="row"><div class="sec">Academics</div><div class="links"><span>Explore Study Programs</span><span>Other Programs</span><span>Academic Calendar</span><span>Faculty &amp; Mentors</span></div></div>
+                  <div class="row"><div class="sec">Admissions</div><div class="links"><span>How to Apply</span><span>Tuition &amp; Scholarships</span><span>Referral Program</span><span>Schedule a Visit</span></div></div>
+                  <div class="row"><div class="sec">Life at Calvin</div><div class="links"><span>Spiritual Life</span><span>Dormitory Life</span><span>Student Life</span><span>Student Care</span></div></div>
+                  <div class="row"><div class="sec">About</div><div class="links"><span>Calvin in Brief</span><span>Vision &amp; Mission</span><span>Research Center</span><span>Statement of Faith</span></div></div>
+                  <div class="row" style="opacity: 0.45"><div class="sec">News &amp; Events</div><div class="links"><span>News</span><span>Events</span></div></div>
+                </div>
+              </div>
+              <h3 style="margin-top: 14px">Rejection test</h3>
+              <ul>
+                <li>Could sit on any university site: no. Almost no university shows its full index on the landing page.</li>
+                <li>Cosmetic only: no. Its whole model is the absence of an opening.</li>
+                <li>Too close to another: D also shows every destination at rest, but D places them in space and asks you to travel. B asks you to read.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- C -->
+      <section class="block">
+        <div class="num">C</div>
+        <div>
+          <h2>Reading Room <span>·</span> the spread</h2>
+          <p class="idea">Navigation is the running contents of a book, and the institution opens as a spread.</p>
+          <p class="lead">
+            The contents live in the margin, at the edge of the text, and they are read
+            beside it rather than pressed over it. Opening the contents does not lay a panel
+            on the page. It opens the book: the text narrows to a right-hand page and the
+            full contents appear on a left-hand page, with the gutter between them.
+          </p>
+        </div>
+      </section>
+      <section class="block" style="border-top: 0; padding-top: 0; margin-top: 26px">
+        <div class="num"></div>
+        <div>
+          <div class="shots">
+            <figure>
+              <div class="plate pc">
+                <div class="s">
+                  <div class="head">
+                    <img class="logo" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+                    <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+                  </div>
+                  <div class="page">
+                    <div class="margin">
+                      <a class="on" href="#">Academics</a>
+                      <a href="#">Admissions</a>
+                      <a href="#">Life at Calvin</a>
+                      <a href="#">About</a>
+                      <a href="#">News &amp; Events</a>
+                      <a href="#">More to Explore</a>
+                    </div>
+                    <div class="text">
+                      <h4>Academics</h4>
+                      <p class="lede">Programs, calendar and the people who teach.</p>
+                      <p class="body">Nine study programs share one academic calendar and one habit of teaching: small groups, close reading and a mentor who knows your name. The curriculum is built on the liberal arts and opens into engineering, design and business.</p>
+                      <p class="body">Semesters begin in August and January. The calendar, the program list and the faculty directory are kept together so a visitor can move between them without losing the thread.</p>
+                      <div class="list">
+                        <div><span>Informatics</span><span>Engineering</span></div>
+                        <div><span>Information Systems</span><span>Design</span></div>
+                        <div><span>Business Management</span><span>Data Science</span></div>
+                        <div><span>Architecture</span><span>Film &amp; Media</span></div>
+                      </div>
+                    </div>
+                    <div class="notes">
+                      <span class="index">Index</span>
+                      <p>The contents sit in the margin and travel with you as you read.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>At rest.</b> A margin of six names, a measured page, and an Index control in the outer margin. No section is hidden, but no link list is open either.</figcaption>
+            </figure>
+            <figure>
+              <div class="plate pc pc2">
+                <div class="s">
+                  <div class="spread">
+                    <div class="contents">
+                      <h4>Contents</h4>
+                      <div class="item on">Academics</div>
+                      <div class="sub">
+                        <a href="#">Explore Study Programs</a>
+                        <a href="#">Other Programs</a>
+                        <a href="#">Academic Calendar</a>
+                        <a href="#">Faculty &amp; Mentors</a>
+                      </div>
+                      <div class="item">Admissions</div>
+                      <div class="item">Life at Calvin</div>
+                      <div class="item">About</div>
+                      <div class="item">News &amp; Events</div>
+                      <div class="item">More to Explore</div>
+                      <div class="keys"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+                    </div>
+                    <div class="reading">
+                      <h4>Academics</h4>
+                      <p class="lede">Programs, calendar and the people who teach.</p>
+                      <p>Nine study programs share one academic calendar and one habit of teaching: small groups, close reading and a mentor who knows your name.</p>
+                      <p>The curriculum is built on the liberal arts and opens into engineering, design and business. Semesters begin in August and January.</p>
+                      <p>The calendar, the program list and the faculty directory are kept together so a visitor can move between them without losing the thread.</p>
+                      <div class="list">
+                        <div><span>Informatics</span><span>Engineering</span></div>
+                        <div><span>Information Systems</span><span>Design</span></div>
+                        <div><span>Business Management</span><span>Data Science</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>In use.</b> The spread. The page you were reading keeps its place on the right and narrows; the contents take the left page. Audience groups sit at the foot of the contents, where a book puts its index.</figcaption>
+            </figure>
+          </div>
+          <div class="cols">
+            <div class="asks">
+              <div class="ask"><b>1 · Central idea</b>Reading is the primary act. Navigation belongs at the edge of the text, in the same material as the text.</div>
+              <div class="ask"><b>2 · Navigation architecture</b>A margin column of six names, a measured page and an Index control in the outer margin. The control opens a two-page spread.</div>
+              <div class="ask"><b>3 · Spatial composition</b>Two pages and a gutter. Contents on the left, the page you were reading on the right, held at a narrower measure.</div>
+              <div class="ask"><b>4 · Discovery</b>The margin names every section at all times and shows a summary on focus. The spread shows every link of the active section, with the current one marked by a gold hairline.</div>
+              <div class="ask"><b>5 · Primary and audience</b>Audience groups are a line at the foot of the contents page, each opening in place. They appear where the contents appear, so they belong to the book rather than the chrome.</div>
+              <div class="ask"><b>6 · Interaction</b>One open and one close. The page reflows, so opening changes the reading condition: measure, position and line length all move.</div>
+              <div class="ask"><b>7 · Responsive</b>Tablet lifts the margin to a single line above the page. Mobile becomes one page: contents first, then the text, with a Contents fold that stays at the top.</div>
+              <div class="ask"><b>8 · Why it is not the others</b>C is the only concept that changes the measure of the content when navigation opens. A and E re-proportion the screen; C re-typesets the page.</div>
+            </div>
+            <aside class="side">
+              <div class="plate m mc">
+                <div class="s">
+                  <div class="lit">
+                    <img class="logo" src="/public/brand/cit-logo-color.png" alt="" />
+                    <div class="util"><span>Search</span><span class="maroon">Index</span></div>
+                  </div>
+                  <div class="strip"><span class="on">Academics</span><span>Admissions</span><span>Life</span><span>About</span><span>News</span></div>
+                  <div class="body">
+                    <h4>Academics</h4>
+                    <p class="lede">Programs, calendar and the people who teach.</p>
+                    <p>Nine study programs share one academic calendar and one habit of teaching: small groups, close reading and a mentor who knows your name.</p>
+                  </div>
+                  <div class="foot"><span>Apply</span><span>Visit</span><span>Parents</span></div>
+                </div>
+              </div>
+              <h3 style="margin-top: 14px">Rejection test</h3>
+              <ul>
+                <li>Could sit on any university site: no. Universities put navigation over content; this one puts it in the margin and opens a spread.</li>
+                <li>Cosmetic only: no. The content measure changes, which no other concept does.</li>
+                <li>Too close to another: D hides links in place, C shows them on a separate page of the same book. Different act, different geometry.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- D -->
+      <section class="block">
+        <div class="num">D</div>
+        <div>
+          <h2>Field <span>·</span> the plan</h2>
+          <p class="idea">Destinations have places. You travel a route instead of scrolling a list.</p>
+          <p class="lead">
+            The screen is a drawn plan of the institution, set in hairline contours rather
+            than a photograph. Six stations sit on it, joined by a dotted trail in visitor
+            order. Each station opens its own caption where it stands, so navigation is a
+            matter of moving across ground rather than opening a drawer.
+          </p>
+        </div>
+      </section>
+      <section class="block" style="border-top: 0; padding-top: 0; margin-top: 26px">
+        <div class="num"></div>
+        <div>
+          <div class="shots">
+            <figure>
+              <div class="plate pd">
+                <div class="s">
+                  <div class="top">
+                    <img class="logo" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+                    <div class="util"><span class="maroon">Search</span><span>Apply</span><span>Visit</span></div>
+                  </div>
+                  <svg class="trail" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+                    <g fill="none" stroke="#cfc7b5" stroke-width="1.4">
+                      <path d="M-40 250 C 220 190, 360 330, 560 300 S 880 180, 1080 250 S 1420 330, 1660 250" />
+                      <path d="M-40 470 C 240 420, 380 560, 620 530 S 940 420, 1160 500 S 1440 570, 1660 470" />
+                      <path d="M-40 690 C 200 640, 420 760, 700 740 S 1040 640, 1300 700 S 1500 760, 1660 700" />
+                      <path d="M240 -40 C 300 180, 420 360, 400 560 S 360 820, 420 940" />
+                      <path d="M1180 -40 C 1120 200, 1240 380, 1200 600 S 1120 820, 1180 940" />
+                    </g>
+                    <polyline points="256,522 496,306 768,558 1008,270 1248,504 1440,342" fill="none" stroke="#a99d84" stroke-width="2.4" stroke-dasharray="3 11" stroke-linecap="round" />
+                  </svg>
+                  <div class="station" style="left: 16%; top: 58%"><div class="dot"></div><div class="label">Academics</div></div>
+                  <div class="station" style="left: 31%; top: 34%"><div class="dot"></div><div class="label">Admissions</div></div>
+                  <div class="station" style="left: 48%; top: 62%"><div class="dot"></div><div class="label">Life at Calvin</div></div>
+                  <div class="station" style="left: 63%; top: 30%"><div class="dot"></div><div class="label">About</div></div>
+                  <div class="station" style="left: 78%; top: 56%"><div class="dot"></div><div class="label">News &amp; Events</div></div>
+                  <div class="station" style="left: 90%; top: 38%"><div class="dot"></div><div class="label">More to Explore</div></div>
+                  <div class="legend">
+                    <div class="rule"></div>
+                    <div class="grp"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+                    <div class="keys"><span>Search</span><span>Apply</span><span>Visit</span></div>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>At rest.</b> A plan, six stations, one dotted route. Position carries meaning: study, joining and community occupy different ground. The legend holds the audiences and the utilities.</figcaption>
+            </figure>
+            <figure>
+              <div class="plate pd pd2">
+                <div class="s">
+                  <div class="top">
+                    <img class="logo" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+                    <div class="util"><span class="maroon">Search</span><span>Apply</span><span>Visit</span></div>
+                  </div>
+                  <svg class="trail" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+                    <g fill="none" stroke="#e0d9c8" stroke-width="1.4">
+                      <path d="M-40 250 C 220 190, 360 330, 560 300 S 880 180, 1080 250 S 1420 330, 1660 250" />
+                      <path d="M-40 690 C 200 640, 420 760, 700 740 S 1040 640, 1300 700 S 1500 760, 1660 700" />
+                    </g>
+                    <polyline points="256,522 496,306 768,558" fill="none" stroke="#c9bda3" stroke-width="2" stroke-dasharray="3 12" stroke-linecap="round" />
+                    <polyline points="768,558 1008,270" fill="none" stroke="#fcaf17" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round" />
+                  </svg>
+                  <div class="station" style="left: 16%; top: 58%"><div class="dot"></div><div class="label">Academics</div></div>
+                  <div class="station" style="left: 31%; top: 34%"><div class="dot"></div><div class="label">Admissions</div></div>
+                  <div class="station on" style="left: 48%; top: 62%"><div class="dot"></div><div class="label">Life at Calvin</div></div>
+                  <div class="station" style="left: 63%; top: 30%"><div class="dot"></div><div class="label">About</div></div>
+                  <div class="station" style="left: 78%; top: 56%"><div class="dot"></div><div class="label">News &amp; Events</div></div>
+                  <div class="station" style="left: 90%; top: 38%"><div class="dot"></div><div class="label">More to Explore</div></div>
+                  <div class="caption">
+                    <p class="sum">Life on campus, in community and beyond it.</p>
+                    <div class="links">
+                      <a href="#">Spiritual Life</a>
+                      <a href="#">Dormitory Life</a>
+                      <a href="#">Student Life</a>
+                      <a href="#">Student Care</a>
+                      <a href="#">Career &amp; Calling</a>
+                      <a href="#">Campus Spaces</a>
+                    </div>
+                  </div>
+                  <div class="legend">
+                    <div class="rule"></div>
+                    <div class="grp"><span class="on">Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+                    <div class="open">
+                      <a href="#">What Parents Need to Know</a>
+                      <a href="#">Parent Stories</a>
+                      <a href="#">Tuition &amp; Scholarships</a>
+                      <a href="#">Parent FAQ</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>In use.</b> One station takes weight and its caption appears at its own place; the next leg of the trail is marked in gold. The legend opens an audience without leaving the map.</figcaption>
+            </figure>
+          </div>
+          <div class="cols">
+            <div class="asks">
+              <div class="ask"><b>1 · Central idea</b>An institution is a place. Navigation should use the visitor's sense of place, not only their sense of list.</div>
+              <div class="ask"><b>2 · Navigation architecture</b>One field, six anchors, one legend. No header and no panel: each station opens a caption where it stands.</div>
+              <div class="ask"><b>3 · Spatial composition</b>Two dimensions with depth. Contours and a trail instead of a photograph; generous empty ground is part of the composition.</div>
+              <div class="ask"><b>4 · Discovery</b>All six names are on the field at once, and the trail shows the order a visitor might take. Arrow keys or a drag move along it.</div>
+              <div class="ask"><b>5 · Primary and audience</b>Sections are the stations; the four audience groups are the legend in the corner, opening as a map key. Utilities sit in the same key.</div>
+              <div class="ask"><b>6 · Interaction</b>Traverse. A caption is pinned to its station and never covers another; focus travels the trail so keyboard and pointer do the same thing.</div>
+              <div class="ask"><b>7 · Responsive</b>The plan becomes a vertical route: the trail runs down the page, stations alternate left and right, captions open inline. The legend becomes a fixed foot bar.</div>
+              <div class="ask"><b>8 · Why it is not the others</b>D is the only concept where position, not sequence, organises the destinations, and the only one with a route. B lists the institution; D places it.</div>
+            </div>
+            <aside class="side">
+              <div class="plate m md">
+                <div class="s">
+                  <div class="lit">
+                    <img class="logo" src="/public/brand/cit-logo-color.png" alt="" />
+                    <div class="util"><span>Search</span></div>
+                  </div>
+                  <div class="route"></div>
+                  <div class="stops">
+                  <div class="stop"><div class="dot"></div><div class="name">Academics</div></div>
+                  <div class="stop"><div class="dot"></div><div class="name">Admissions</div></div>
+                  <div class="stop on"><div class="dot"></div><div class="name">Life at Calvin</div><p class="sum">Life on campus, in community and beyond it.</p>
+                    <div class="links"><a href="#">Spiritual Life</a><a href="#">Dormitory Life</a><a href="#">Student Life</a><a href="#">Student Care</a></div>
+                  </div>
+                  <div class="stop"><div class="dot"></div><div class="name">About</div></div>
+                  <div class="stop"><div class="dot"></div><div class="name">News &amp; Events</div></div>
+                  </div>
+                  <div class="legend">
+                    <div class="grp"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+                    <div class="keys"><span>Search</span><span>Apply</span><span>Visit</span></div>
+                  </div>
+                </div>
+              </div>
+              <h3 style="margin-top: 14px">Rejection test</h3>
+              <ul>
+                <li>Could sit on any university site: no. Campus maps exist, but they are not the navigation.</li>
+                <li>Cosmetic only: no. Position, order and the caption anchor all carry meaning.</li>
+                <li>Too close to another: F also uses one surface, but F parts two panels over a wall of type. D has no panels and no wall.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- E -->
+      <section class="block">
+        <div class="num">E</div>
+        <div>
+          <h2>Two Layers <span>·</span> the seam</h2>
+          <p class="idea">One screen, two depths, and a seam you move to choose which layer you are in.</p>
+          <p class="lead">
+            The institution and the visitor are two layers of one surface, divided by a
+            horizontal seam. Moving the seam up enlarges the institutional layer; moving it
+            down enlarges the visitor layer. Neither layer ever covers the other, and the
+            compressed layer stays legible as a single line.
+          </p>
+        </div>
+      </section>
+      <section class="block" style="border-top: 0; padding-top: 0; margin-top: 26px">
+        <div class="num"></div>
+        <div>
+          <div class="shots">
+            <figure>
+              <div class="plate pe">
+                <div class="s">
+                  <div class="upper">
+                    <div class="topline">
+                      <img class="logo" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+                      <div class="util"><span class="maroon">Search</span><span>Apply</span><span>Visit</span></div>
+                    </div>
+                    <div class="names"><span>Academics</span><span>Admissions</span><span>Life at Calvin</span><span>About</span><span>News &amp; Events</span><span>More to Explore</span></div>
+                    <p class="statement">A technology institute in Surabaya, for students who build.</p>
+                  </div>
+                  <div class="lower">
+                    <div class="audgrid">
+                      <div><span>Parents</span><em>Five destinations</em></div>
+                      <div><span>Alumni</span><em>Three destinations</em></div>
+                      <div><span>Offices</span><em>Four destinations</em></div>
+                      <div><span>Helpful Links</span><em>Four quick answers</em></div>
+                    </div>
+                    <p>Pull the seam down to read one audience in full.</p>
+                  </div>
+                  <div class="handle"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <figcaption><b>At rest.</b> The institution is one line of six names above the seam; the four audience groups sit below it with the size of each index. The seam is the only control on the page.</figcaption>
+            </figure>
+            <figure>
+              <div class="plate pe pe2">
+                <div class="s">
+                  <div class="upper">
+                    <div class="topline">
+                      <img class="logo" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+                      <div class="util"><span class="maroon">Search</span><span>Apply</span><span>Visit</span></div>
+                    </div>
+                    <div class="big">
+                      <div>
+                        <h4>Academics</h4>
+                        <p class="sum">Programs, calendar and the people who teach.</p>
+                      </div>
+                      <div class="links">
+                        <a href="#">Explore Study Programs</a>
+                        <a href="#">Other Programs</a>
+                        <a href="#">Academic Calendar</a>
+                        <a href="#">Faculty &amp; Mentors</a>
+                      </div>
+                    </div>
+                    <div class="names"><span>Admissions</span><span>Life at Calvin</span><span>About</span><span>News &amp; Events</span><span>More to Explore</span></div>
+                  </div>
+                  <div class="lower">
+                    <div class="audrow"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+                  </div>
+                  <div class="handle"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <figcaption><b>In use.</b> The seam moved up. The institutional layer grew into the active section and its links; the audience layer compressed to one legible line. Pulling the other way does the reverse.</figcaption>
+            </figure>
+          </div>
+          <div class="cols">
+            <div class="asks">
+              <div class="ask"><b>1 · Central idea</b>The institution and the visitor are two depths of one surface, and their balance is the navigation.</div>
+              <div class="ask"><b>2 · Navigation architecture</b>An upper layer with the six sections on one line, a lower layer with the four audiences, and a seam between them that is the only control.</div>
+              <div class="ask"><b>3 · Spatial composition</b>Proportion, not placement. Both layers are always present and never overlap; the seam decides how much of each you see.</div>
+              <div class="ask"><b>4 · Discovery</b>Both maps are readable at rest: six names above, four groups below. Pulling the seam toward a layer reveals that layer's destinations, and the other layer stays as a reminder.</div>
+              <div class="ask"><b>5 · Primary and audience</b>They are the two layers. Neither can hide the other, so a parent never loses the institution and a student never loses the audience index.</div>
+              <div class="ask"><b>6 · Interaction</b>Pull. The seam is draggable and the arrow keys move it. Its position is the navigation state, so the state can be read at a glance.</div>
+              <div class="ask"><b>7 · Responsive</b>Tablet turns the seam into a two-position snap. Mobile stacks the layers with a pull handle that snaps between them; the compressed layer becomes a sticky line.</div>
+              <div class="ask"><b>8 · Why it is not the others</b>E is the only concept where navigation is a quantity — how much of each layer you see — and the only one where primary and audience share one control.</div>
+            </div>
+            <aside class="side">
+              <div class="plate m me">
+                <div class="s">
+                  <div class="upper">
+                    <div class="topline">
+                      <img class="logo" src="/public/brand/cit-logo-color.png" alt="" />
+                      <div class="util"><span class="maroon">Search</span></div>
+                    </div>
+                    <div class="names">Academics · Admissions · Life at Calvin · About · News &amp; Events · More to Explore</div>
+                  </div>
+                  <div class="lower">
+                    <div class="audrow"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+                    <p>For families, graduates, offices and quick answers. Pull down for one audience.</p>
+                  </div>
+                  <div class="handle"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <h3 style="margin-top: 14px">Rejection test</h3>
+              <ul>
+                <li>Could sit on any university site: no. Nothing on a university site is operated by moving a boundary.</li>
+                <li>Cosmetic only: no. The seam is the navigation; remove it and both systems lose their control.</li>
+                <li>Too close to another: A also uses a full screen, but A commits everything to one section. E always keeps both systems in view.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- F -->
+      <section class="block">
+        <div class="num">F</div>
+        <div>
+          <h2>Curtain <span>·</span> the parting</h2>
+          <p class="idea">A wall of names, closed by a curtain that parts around your attention.</p>
+          <p class="lead">
+            Every destination is set in one continuous field of type. Two ink panels close
+            over it and meet at a slit, so a strip of names shows through at rest. Parting
+            the curtain moves the panels apart from the middle, and the opening widens where
+            the pointer or the focus is, as fabric would.
+          </p>
+        </div>
+      </section>
+      <section class="block" style="border-top: 0; padding-top: 0; margin-top: 26px">
+        <div class="num"></div>
+        <div>
+          <div class="shots">
+            <figure>
+              <div class="plate pf">
+                <div class="s">
+                  <div class="field">
+                    <div class="aud"><a href="#">Parents</a><a href="#">Alumni</a><a href="#">Offices</a><a href="#">Helpful Links</a></div>
+                    <div class="wall">
+                      <div class="grp"><h5>Academics</h5><a href="#">Explore Study Programs</a><a href="#">Other Programs</a><a href="#">Academic Calendar</a><a href="#">Faculty &amp; Mentors</a></div>
+                      <div class="grp"><h5>Admissions</h5><a href="#">How to Apply</a><a href="#">Tuition &amp; Scholarships</a><a href="#">Referral Program</a><a href="#">Schedule a Visit</a><a href="#">Admissions FAQ</a><a href="#">Apply Now</a></div>
+                      <div class="grp"><h5>Life at Calvin</h5><a href="#">Spiritual Life</a><a href="#">Dormitory Life</a><a href="#">Student Life</a><a href="#">Student Care</a><a href="#">Career &amp; Calling</a><a href="#">Campus Spaces</a></div>
+                      <div class="grp"><h5>About</h5><a href="#">Calvin in Brief</a><a href="#">Vision &amp; Mission</a><a href="#">Calvin Research Center</a><a href="#">More Than Education</a><a href="#">Statement of Faith</a><a href="#">Curriculum (RLAC)</a></div>
+                      <div class="grp"><h5>News &amp; Events</h5><a href="#">News</a><a href="#">Events</a><a href="#">Student Achievements</a><a href="#">Gallery</a></div>
+                      <div class="grp"><h5>More to Explore</h5><a href="#">Wonder Space</a><a href="#">The U Project</a><a href="#">Your Next Chapter</a><a href="#">Challenge Accepted!</a></div>
+                    </div>
+                  </div>
+                  <div class="slit"><span>Academics</span><span>Admissions</span><span>Life at Calvin</span><span>About</span><span>News &amp; Events</span><span>More to Explore</span></div>
+                  <div class="panel left">
+                    <img class="wm" src="/public/brand/cit-logo-white.png" alt="Calvin Institute of Technology" />
+                    <div class="foot"><span>Search</span><span class="hint">Pull the seam, or press Menu</span></div>
+                  </div>
+                  <div class="panel right">
+                    <div class="foot"><span>Apply</span><span>Visit</span><span>Menu</span></div>
+                  </div>
+                  <div class="seamhandle"><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <figcaption><b>At rest.</b> The curtain is closed. A strip of names shows through the slit, so the field is suggested without being listed. Utilities are printed on the panels and always reachable.</figcaption>
+            </figure>
+            <figure>
+              <div class="plate pf pf2">
+                <div class="s">
+                  <div class="field">
+                    <div class="aud">
+                      <a href="#">Parents</a>
+                      <a class="sub" href="#">Parent Stories</a>
+                      <a class="sub" href="#">Parent FAQ</a>
+                      <a href="#">Alumni</a>
+                      <a href="#">Offices</a>
+                      <a href="#">Helpful Links</a>
+                    </div>
+                    <div class="wall">
+                      <div class="grp"><h5>Academics</h5><a href="#">Explore Study Programs</a><a href="#">Other Programs</a><a href="#">Academic Calendar</a><a href="#">Faculty &amp; Mentors</a></div>
+                      <div class="grp"><h5>Admissions</h5><a href="#">How to Apply</a><a href="#">Tuition &amp; Scholarships</a><a href="#">Referral Program</a><a href="#">Schedule a Visit</a><a href="#">Admissions FAQ</a><a href="#">Apply Now</a></div>
+                      <div class="grp"><h5>Life at Calvin</h5><a href="#">Spiritual Life</a><a href="#">Dormitory Life</a><a href="#">Student Life</a><a href="#">Student Care</a><a href="#">Career &amp; Calling</a><a href="#">Campus Spaces</a></div>
+                      <div class="grp"><h5>About</h5><a href="#">Calvin in Brief</a><a href="#">Vision &amp; Mission</a><a href="#">Calvin Research Center</a><a href="#">More Than Education</a><a href="#">Statement of Faith</a><a href="#">Curriculum (RLAC)</a></div>
+                      <div class="grp"><h5>News &amp; Events</h5><a href="#">News</a><a href="#">Events</a><a href="#">Student Achievements</a><a href="#">Gallery</a></div>
+                      <div class="grp"><h5>More to Explore</h5><a href="#">Wonder Space</a><a href="#">The U Project</a><a href="#">Your Next Chapter</a><a href="#">Challenge Accepted!</a></div>
+                    </div>
+                  </div>
+                  <div class="panel left">
+                    <img class="wm" src="/public/brand/cit-logo-white.png" alt="" />
+                    <div class="foot"><span>Search</span><span>Apply</span><span>Visit</span></div>
+                  </div>
+                  <div class="panel right">
+                    <div class="foot"><span>Close</span></div>
+                  </div>
+                  <div class="seamhandle"><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <figcaption><b>In use.</b> Parted. The field is one surface with no dividers; the big names are the sections, the audience column is the maroon edge, and the parents group is open in place.</figcaption>
+            </figure>
+          </div>
+          <div class="cols">
+            <div class="asks">
+              <div class="ask"><b>1 · Central idea</b>The whole site is one field of names behind a curtain. Opening is a physical act, not a menu command.</div>
+              <div class="ask"><b>2 · Navigation architecture</b>Two ink panels, one paper field. All section links and all audience links share the field; the audience column stands at its edge.</div>
+              <div class="ask"><b>3 · Spatial composition</b>Depth and fabric. The seam is a slit, not a header; parting moves two panels apart and lets one continuous surface show through.</div>
+              <div class="ask"><b>4 · Discovery</b>A strip of names at the slit promises what is behind. Dragging, pressing Menu or using the keyboard opens the whole field at once.</div>
+              <div class="ask"><b>5 · Primary and audience</b>Section names are the large breaks in the wall; audience groups are the maroon column: the same field, two scales of type.</div>
+              <div class="ask"><b>6 · Interaction</b>Part and release. The curtain springs partly closed on release, or stays open when opened from Menu. Escape closes it.</div>
+              <div class="ask"><b>7 · Responsive</b>The curtain becomes one ink sheet that pulls up from the bottom. The field reflows to one column; the audience column becomes a bar at the foot of the field.</div>
+              <div class="ask"><b>8 · Why it is not the others</b>F is the only concept with an aperture and a continuous field. A opens by widening one bay inside the screen; F opens by moving two panels apart over one shared surface.</div>
+            </div>
+            <aside class="side">
+              <div class="plate m mf">
+                <div class="s">
+                  <div class="panel">
+                    <img class="wm" src="/public/brand/cit-logo-white.png" alt="" />
+                    <div>
+                      <div class="hint">All destinations are behind the curtain.</div>
+                      <div class="grip"><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="foot"><span>Search</span><span>Apply</span><span>Visit</span></div>
+                  </div>
+                </div>
+              </div>
+              <h3 style="margin-top: 14px">Rejection test</h3>
+              <ul>
+                <li>Could sit on any university site: no. A curtain over a type field is not a web pattern, it is a material.</li>
+                <li>Cosmetic only: no. The aperture is the interaction and it also sets the visual identity.</li>
+                <li>Too close to another: A reveals one opening; F reveals one continuous surface. B's shelf has no covering at all.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="block">
+        <div class="num">03</div>
+        <div>
+          <h2>How the six differ</h2>
+          <p class="lead">
+            Read this table as the structural test. No two rows share a location, an action
+            and a rendering of the result.
+          </p>
+          <table class="matrix">
+            <thead>
+              <tr><th>Concept</th><th>Where navigation lives</th><th>What you do</th><th>What appears</th><th>Audience</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>A Quiet Portico<span>full screen</span></td><td>A colonnade of six openings that fills the screen</td><td>Widen one opening</td><td>The section takes the screen; the other five become a spine</td><td>Plinth at the foot, opens upward</td></tr>
+              <tr><td>B Expansive Shelf<span>the page</span></td><td>The page is the index, row by row</td><td>Scan, flip, filter</td><td>Nothing: everything is already out</td><td>A spine on the right flips the same index</td></tr>
+              <tr><td>C Reading Room<span>the margin</span></td><td>The margin of the text, plus a contents page</td><td>Open the spread</td><td>A left page of contents beside the narrowed text</td><td>Foot of the contents page, opens in place</td></tr>
+              <tr><td>D Field<span>a plan</span></td><td>A drawn plan with six stations and a trail</td><td>Travel the route</td><td>A caption anchored at the active station</td><td>Legend at the corner, opens as a key</td></tr>
+              <tr><td>E Two Layers<span>one seam</span></td><td>Two stacked layers divided by a movable seam</td><td>Pull the seam</td><td>One layer grows; the other compresses to a line</td><td>The other layer, always present</td></tr>
+              <tr><td>F Curtain<span>one field</span></td><td>One type field behind two ink panels</td><td>Part the panels</td><td>The whole field at once, through the opening</td><td>Maroon column at the edge of the field</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="block">
+        <div class="num">04</div>
+        <div>
+          <h2>References studied</h2>
+          <p class="lead">
+            Inspirations, not templates. Each row says what I took from it, and where that
+            shows up above.
+          </p>
+          <div class="refs">
+            <div><b>Sandberg Instituut, Amsterdam</b> (Correspondence, 2025). <span>A seven-column grid taken from the building; the menu follows the window positions. Taken: geometry can come from the institution itself. Used in B and F.</span></div>
+            <div><b>Oculi Mundi</b> (Fabrique, Q42). <span>The menu is a space you scroll through; destinations have positions in a world. Taken: spatial navigation instead of a list. Used in D.</span></div>
+            <div><b>Observatorium</b> (2001). <span>A grid archive that is also the navigation, with no guided path. Taken: the index as the whole experience. Used in B.</span></div>
+            <div><b>Stedelijk Museum, Amsterdam</b> (Mevis &amp; Van Deursen; Norday). <span>Typography instead of images; the site itself is the statement. Taken: type can carry navigation without decoration. Used in C and F.</span></div>
+            <div><b>MUDA, Amsterdam</b> (Etter Studio). <span>A menu with its own geometry in the middle of the viewport. Taken: an opening can be an object. Used in F.</span></div>
+            <div><b>Princeton University Art Museum</b> (Bluecadet). <span>Essay-led pages with exposed second-level menus. Taken: reading pages suit an academic institution. Used in C.</span></div>
+            <div><b>NYU</b> redesign. <span>All navigation in one permanent column. Taken: a permanent index is workable at institutional scale. Used in C's margin.</span></div>
+            <div><b>M+ Hong Kong</b>. <span>Navigation sits inside the page rather than above it. Taken: the navigation can be part of the composition. Used in A and E.</span></div>
+            <div><b>Printed matter</b>. <span>The Whole Earth Catalog index, gallery wall schedules, book contents pages. Taken: a page can be an index, and a contents page can be a spread. Used in B and C.</span></div>
+            <div><b>Architecture</b>. <span>Carlo Scarpa's thresholds, the Japanese shoji screen, Aldo Rossi's colonnades. Taken: a wall can be a doorway, and a screen can be moved. Used in A and F.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="block">
+        <div class="num">05</div>
+        <div>
+          <h2>Limits and next step</h2>
+          <div class="limits">
+            <b>What these plates are.</b> Static drawings, built in HTML and CSS at brand
+            type sizes. They show composition at rest and in use, and one responsive state.
+            Motion, keyboard order, focus behaviour, screen-reader naming and real content
+            are described, not tested. No concept has been through an accessibility audit or
+            a contrast measurement. No production file was changed.
+            <ul>
+              <li>Every destination is shown as a placeholder. Nothing navigates.</li>
+              <li>Mobile is shown as one plate per concept. Tablet is described in text only.</li>
+              <li>Contrast on the ink curtain and the paper field is untested at large type sizes.</li>
+              <li>The old build is still in the lab, unchanged. It is not a fallback.</li>
+            </ul>
+          </div>
+          <p class="note">
+            If one direction is approved, or a combination of two, the next step is a
+            single working prototype of that direction with the real content, then keyboard,
+            screen-reader and responsive testing. I would not build all six again.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

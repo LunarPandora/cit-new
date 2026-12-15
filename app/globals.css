@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+/* ---------- CIT type: Gotham, from the project font folder ----------
+   Source: CIT Design Guide 2025, "CIT Typography". Gotham is the only
+   brand face. No serif and no mono face is used in a concept. */
+
+@font-face {
+  font-family: "CIT Gotham";
+  src: url("/fonts/Gotham%20ScreenSmart/GothamSSm-Book.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CIT Gotham";
+  src: url("/fonts/Gotham%20ScreenSmart/GothamSSm-Medium.otf") format("opentype");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CIT Gotham";
+  src: url("/fonts/Gotham%20ScreenSmart/GothamSSm-Bold.otf") format("opentype");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CIT Gotham Narrow";
+  src: url("/fonts/Gotham%20Narrow/GothamNarrow-Book.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CIT Gotham Narrow";
+  src: url("/fonts/Gotham%20Narrow/GothamNarrow-Bold.otf") format("opentype");
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* CIT brand codes, Design Guide 2025.
+     Maroon #800507, Orange #FCAF17, Gray #808285, Blue #0F4C81.
+     Shades are the same brand codes mixed towards black or white. */
+  --color-maroon: #800507;
+  --color-maroon-deep: #600405;
+  --color-maroon-ink: #3a0203;
+  --color-maroon-soft: #9c3c3e;
+  --color-gold: #fcaf17;
+  --color-gold-deep: #ca8c12;
+  --color-citgrey: #808285;
+  --color-navy: #0f4c81;
+
+  --color-ink: #17181c;
+  --color-slate-ink: #5a616b;
+  --color-paper: #fcfbf8;
+  --color-paper-2: #f2efe8;
+  --color-line: #ded8cb;
+
+  --color-lab: #e9e6df;
+  --color-lab-surface: #fbfaf7;
+  --color-lab-line: #d3cec3;
+
+  --font-gotham: "CIT Gotham", "Gotham Rounded", "Avenir Next", Avenir, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-narrow: "CIT Gotham Narrow", "Gotham Narrow", "CIT Gotham", "Avenir Next Condensed",
+    "Arial Narrow", sans-serif;
+
+  --shadow-stage: 0 18px 40px -28px rgba(23, 24, 28, 0.45);
+}
+
+/* The preview width is set by the lab, not by the browser window.
+   Tablet rules are the collapse layer: they also hold at mobile, and the
+   mobile rules below them override what a narrow screen must change. */
+@custom-variant vp-tablet (&:where([data-vp="tablet"] *, [data-vp="mobile"] *));
+@custom-variant vp-mobile (&:where([data-vp="mobile"] *));
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-gotham);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  html {
+    scroll-padding-top: 84px;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-maroon-ink);
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* One focus ring for every concept. Gold on paper, maroon and photography. */
+  :where(a, button, input, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Stepped list offsets, used by the Band concept. They halve on tablet
+   and collapse on mobile, so a long programme name never overflows. */
+.step-0 { padding-left: 0; }
+.step-1 { padding-left: 28px; }
+.step-2 { padding-left: 56px; }
+.step-3 { padding-left: 84px; }
+.step-4 { padding-left: 112px; }
+.step-5 { padding-left: 140px; }
+
+[data-vp="tablet"] .step-1 { padding-left: 14px; }
+[data-vp="tablet"] .step-2 { padding-left: 28px; }
+[data-vp="tablet"] .step-3 { padding-left: 42px; }
+[data-vp="tablet"] .step-4 { padding-left: 56px; }
+[data-vp="tablet"] .step-5 { padding-left: 70px; }
+
+[data-vp="mobile"] .step-1,
+[data-vp="mobile"] .step-2,
+[data-vp="mobile"] .step-3,
+[data-vp="mobile"] .step-4,
+[data-vp="mobile"] .step-5 { padding-left: 0; }
+
+/* Placeholder feedback, ported from the old prototype. */
+@keyframes cit-hit {
+  0% {
+    background-color: rgba(252, 174, 29, 0.3);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.is-hit {
+  animation: cit-hit 0.42s ease-out;
+}
+
+@keyframes cit-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cit-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float-pulse {
+  0%,
+  100% {
+    box-shadow: 0 16px 28px -18px rgba(58, 2, 3, 0.7);
+  }
+  50% {
+    box-shadow:
+      0 16px 28px -18px rgba(58, 2, 3, 0.7),
+      0 0 18px 3px rgba(128, 5, 7, 0.34);
+  }
+}
+
+.float-glow {
+  animation: float-pulse 2.6s ease-in-out 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-glow {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Research prototype shell ----------
+   One measure for every page. The supporting pages share this frame; their
+   bodies differ. */
+
+.shell {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 48px);
+}
+
+.margin-note {
+  font-family: var(--font-narrow);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-slate-ink);
+  letter-spacing: 0.005em;
+}
+
+.margin-note-light {
+  color: #eee2e2;
+}
+
+@keyframes dock-pulse {
+  0% {
+    opacity: 0.64;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}

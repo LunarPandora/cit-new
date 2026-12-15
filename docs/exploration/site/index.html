@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six CIT websites — exploration</title>
+<meta name="description" content="Six complete website directions for Calvin Institute of Technology, built on the official brand resources and the institution's own content.">
+<link rel="icon" href="img/cit-logo-color.png">
+<link rel="stylesheet" href="css/brand.css">
+<style>
+:root { --pad: clamp(18px, 4.4vw, 72px); --line: #d6d0c1; --soft: #6d6f74; }
+body { background: #f5f2ea; }
+
+.mast { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--pad); border-bottom: 1px solid var(--ink); }
+.mast p { font-family: var(--narrow); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+
+.hero { padding: clamp(40px, 7vw, 100px) var(--pad) clamp(24px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 24px clamp(20px, 4vw, 64px); align-items: end; }
+.hero h1 { font-size: clamp(36px, 5.6vw, 84px); line-height: .94; letter-spacing: -.04em; font-weight: 700; max-width: 18ch; }
+.hero h1 span { color: var(--maroon); }
+.hero p { font-size: 14px; line-height: 1.65; color: #3a3d42; }
+.hero p b { font-weight: 500; }
+
+.list { border-top: 1px solid var(--ink); margin: 0 var(--pad); }
+.item { display: grid; grid-template-columns: 54px minmax(0, 2.6fr) minmax(0, 3.4fr) 96px; gap: 14px clamp(14px, 2.4vw, 40px); padding: clamp(16px, 2.4vw, 30px) 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.item__no { font-family: var(--narrow); font-size: 11px; letter-spacing: .1em; color: var(--soft); }
+.item h2 { font-size: clamp(20px, 2vw, 28px); letter-spacing: -.02em; font-weight: 500; }
+.item h2 a { text-decoration: none; }
+.item h2 a:hover { color: var(--maroon); }
+.item p { font-size: 13.5px; line-height: 1.6; color: #3a3d42; }
+.item p span { display: block; font-family: var(--narrow); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin-top: 4px; }
+.item a.open { font-family: var(--narrow); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; justify-self: end; border-bottom: 1px solid var(--maroon); padding-bottom: 3px; }
+.item a.open:hover { color: var(--maroon); }
+
+.audit { padding: clamp(34px, 5vw, 70px) var(--pad) 0; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px clamp(20px, 4vw, 56px); }
+.audit h2 { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.02em; max-width: 13ch; }
+.audit__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px clamp(18px, 3vw, 40px); }
+.audit__grid section { border-top: 1px solid var(--ink); padding-top: 10px; }
+.audit__grid h3 { font-family: var(--narrow); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--maroon); margin-bottom: 6px; font-weight: 500; }
+.audit__grid p, .audit__grid li { font-size: 12.5px; line-height: 1.6; color: #3a3d42; }
+.audit__grid code { font-family: var(--narrow); font-size: 12px; color: var(--maroon); }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.swatches span { font-family: var(--narrow); font-size: 10px; letter-spacing: .06em; color: #fff; padding: 8px 10px; min-width: 92px; }
+.foot { margin-top: clamp(34px, 5vw, 60px); border-top: 1px solid var(--ink); padding: 14px var(--pad) 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: var(--narrow); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+@media (max-width: 1000px) {
+  .hero, .audit { grid-template-columns: 1fr; }
+  .item { grid-template-columns: 40px minmax(0, 1fr); }
+  .item p { grid-column: 2; }
+  .item a.open { grid-column: 2; justify-self: start; }
+  .audit__grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <a class="lockup" href="#" aria-label="Calvin Institute of Technology"><img src="img/cit-logo-color.png" alt="Calvin Institute of Technology" width="3000" height="980"></a>
+  <p>Six website directions · Exploration</p>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <h1>Six websites, one institution, <span>one brand.</span></h1>
+    <p><b>Each direction is a complete page:</b> header and navigation in two states, a representative page with real CIT content, and a footer. Each has its own composition, type scale, surface and interaction model. All six use the official CIT logo, Gotham, the brand colours, CIT photography and CIT's own words.</p>
+  </section>
+
+  <div class="list">
+    <div class="item">
+      <span class="item__no">01</span>
+      <h2><a href="01.html">The Threshold</a></h2>
+      <p>A printed invitation. Maroon field, gold hairlines, oversized Gotham, photography in a tall column.<span>Navigation: “what brings you here?” — six reasons, then the pages each reason needs. Content: a four-step path, the nine programmes with a preview plate, the founder, four charges, the future campus.</span><br><a href="../threshold/index.html" style="color: var(--maroon); text-decoration: underline; text-underline-offset: 3px; font-size: 13px;">The seven-page built site →</a></p>
+      <a class="open" href="01.html">Open</a>
+    </div>
+    <div class="item">
+      <span class="item__no">02</span>
+      <h2><a href="02.html">The Term</a></h2>
+      <p>The university in time. Paper, full-width rules, dates in Gotham Narrow, a year ruler that filters the page.<span>Navigation: 2025 · 2026 · 2027, expanding to the full agenda and the six anchors. Content: the dated record, a photographic contact strip, the long view.</span></p>
+      <a class="open" href="02.html">Open</a>
+    </div>
+    <div class="item">
+      <span class="item__no">03</span>
+      <h2><a href="03.html">The Grounds</a></h2>
+      <p>An architectural survey. Site paper, thin line work, dimension rails, large building photography.<span>Navigation: a plan of six grounds; each zone opens its destinations. Content: Menara Calvin today, the 44.4k sqm BSD campus, rooms that carry a curriculum, a visit.</span></p>
+      <a class="open" href="03.html">Open</a>
+    </div>
+    <div class="item">
+      <span class="item__no">04</span>
+      <h2><a href="04.html">The Catalogue</a></h2>
+      <p>A book. Folio rail, running head, one measure of Gotham Narrow, marginal notes, numbered plates.<span>Navigation: a contents spread with three columns and page numbers. Content: nine programmes as a table, rolling admission, life, research, the dated record.</span></p>
+      <a class="open" href="04.html">Open</a>
+    </div>
+    <div class="item">
+      <span class="item__no">05</span>
+      <h2><a href="05.html">The Question</a></h2>
+      <p>A reference index. One large question, then everything small, dense and alphabetical.<span>Navigation: type a word; the other 47 destinations fade. Content: all 48 destinations A–Z, the questions people ask, one plate.</span></p>
+      <a class="open" href="05.html">Open</a>
+    </div>
+    <div class="item">
+      <span class="item__no">06</span>
+      <h2><a href="06.html">The Web</a></h2>
+      <p>A night map. Ink ground, gold lines, white type, photography as evidence.<span>Navigation: a graph of six anchors joined by relations, with a panel of destinations. Content: the six anchors, the connections between them, a student's route.</span></p>
+      <a class="open" href="06.html">Open</a>
+    </div>
+  </div>
+
+  <section class="audit">
+    <h2>The brand resources, and where each one is used.</h2>
+    <div class="audit__grid">
+      <section>
+        <h3>Logos</h3>
+        <p><code>assets/brand/cit-logo-color.png</code> on paper, <code>cit-logo-white.png</code> on maroon and ink. Horizontal lockup at 150–218 px on screen. No text substitute. Favicon from the logo file.</p>
+      </section>
+      <section>
+        <h3>Typography</h3>
+        <p>Gotham ScreenSmart Book, Medium, Bold and Black, and Gotham Narrow Book, Medium and Bold — the files in <code>public/fonts/</code>. No other family is loaded. Narrow is used for notes, labels and archive text; Gotham for display and reading.</p>
+      </section>
+      <section>
+        <h3>Colour</h3>
+        <div class="swatches">
+          <span style="background:#800507">#800507</span>
+          <span style="background:#FCAF17;color:#3a2a00">#FCAF17</span>
+          <span style="background:#808285">#808285</span>
+          <span style="background:#16181d">#16181D</span>
+          <span style="background:#0F4C81">#0F4C81</span>
+        </div>
+        <p>Maroon, gold and grey from the design guide and the theme. Ink and paper as neutrals. Guide blue is named but not used as a field.</p>
+      </section>
+      <section>
+        <h3>Content</h3>
+        <p>Programme names and concentrations, the motto, the four charges, the founder's words, research groups, the 88.8% outcome, the BSD plan, the address and contacts: from <code>calvin.ac.id</code> and <code>apply.calvin.ac.id</code>, compiled in <code>data/page.ts</code>. Nav labels from <code>data/navigation.ts</code>.</p>
+      </section>
+      <section>
+        <h3>Photography</h3>
+        <p>The CIT tower and grounds (DSC series), campus life, the MoU signing, the BSD land and the architect's views — all from the supplied CIT folders. Programme images from the CIT admissions site. No stock, no generated images.</p>
+      </section>
+      <section>
+        <h3>Rules kept</h3>
+        <p>No rounded squares, no card grids, no boxed navigation, no invented claims, no new fonts or colours. Keyboard focus, Escape and reduced motion are supported. Links are placeholders.</p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Calvin Institute of Technology · Exploration 5, site directions</span>
+  <span>Six complete pages · 2026</span>
+</footer>
+</body>
+</html>

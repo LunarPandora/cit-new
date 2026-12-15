@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CIT navigation — six ways to move</title>
+    <link rel="icon" href="data:," />
+    <style>
+      @font-face {
+        font-family: "CIT Gotham";
+        src: url("/public/fonts/Gotham%20ScreenSmart/GothamSSm-Book.otf") format("opentype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "CIT Gotham";
+        src: url("/public/fonts/Gotham%20ScreenSmart/GothamSSm-Medium.otf") format("opentype");
+        font-weight: 500 600;
+      }
+      @font-face {
+        font-family: "CIT Gotham";
+        src: url("/public/fonts/Gotham%20ScreenSmart/GothamSSm-Bold.otf") format("opentype");
+        font-weight: 700 800;
+      }
+      @font-face {
+        font-family: "CIT Gotham Narrow";
+        src: url("/public/fonts/Gotham%20Narrow/GothamNarrow-Book.otf") format("opentype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "CIT Gotham Narrow";
+        src: url("/public/fonts/Gotham%20Narrow/GothamNarrow-Medium.otf") format("opentype");
+        font-weight: 500 600;
+      }
+      @font-face {
+        font-family: "CIT Gotham Narrow";
+        src: url("/public/fonts/Gotham%20Narrow/GothamNarrow-Bold.otf") format("opentype");
+        font-weight: 700 800;
+      }
+
+      :root {
+        --paper: #fcfbf8;
+        --field: #e9e5db;
+        --ink: #17181c;
+        --muted: #5f646c;
+        --line: #d3ccbd;
+        --maroon: #800507;
+        --gold: #fcaf17;
+        --ghost: #e7e2d5;
+        --narrow: "CIT Gotham Narrow", "Gotham Narrow", "Arial Narrow", sans-serif;
+        --gotham: "CIT Gotham", "Avenir Next", Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--field); }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--gotham);
+        font-size: 15px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .page { max-width: 1360px; margin: 0 auto; padding: 0 56px 120px; }
+      a { color: inherit; text-decoration: none; }
+
+      /* ---------- cover: one colour field, no frame ---------- */
+      .bleed { background: var(--maroon); margin: 0 calc(50% - 50vw); padding: 92px 0 76px; }
+      .bleed-in { max-width: 1360px; margin: 0 auto; padding: 0 56px; }
+      .cover { color: var(--paper); }
+      .cover .meta { margin: 0 0 40px; font-size: 13px; color: #e8c9c4; }
+      .cover h1 {
+        margin: 0 0 30px;
+        font-family: var(--narrow);
+        font-weight: 600;
+        font-size: clamp(52px, 7vw, 96px);
+        line-height: 0.9;
+        letter-spacing: -0.035em;
+        max-width: 16ch;
+      }
+      .cover .sub { margin: 0; font-size: 20px; line-height: 1.45; max-width: 54ch; color: #f6ece7; }
+      .cover .foot { margin-top: 54px; display: flex; flex-wrap: wrap; gap: 8px 44px; font-size: 13px; color: #e8c9c4; }
+      .cover .foot b { color: var(--paper); font-weight: 500; }
+
+      /* ---------- editorial blocks ---------- */
+      .block { padding-top: 38px; margin-top: 64px; border-top: 1px solid rgba(23, 24, 28, 0.18); }
+      .block:first-of-type { margin-top: 56px; }
+      .block h2 {
+        margin: 0 0 18px;
+        font-family: var(--narrow);
+        font-weight: 600;
+        font-size: 44px;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+      .two p { margin: 0 0 12px; max-width: 52ch; }
+      .two ul { margin: 0; padding: 0; list-style: none; }
+      .two li { padding: 7px 0; border-top: 1px solid rgba(23, 24, 28, 0.1); max-width: 52ch; }
+      .two li:first-child { border-top: 0; }
+      .small { font-size: 13px; color: var(--muted); }
+
+      /* ---------- chapter ---------- */
+      .chapter { padding-top: 40px; margin-top: 84px; border-top: 1px solid rgba(23, 24, 28, 0.18); display: grid; grid-template-columns: 84px 1fr; gap: 26px; }
+      .chapter .n { font-family: var(--narrow); font-size: 15px; color: var(--muted); padding-top: 8px; }
+      .chapter h2 {
+        margin: 0;
+        font-family: var(--narrow);
+        font-weight: 600;
+        font-size: 58px;
+        line-height: 0.95;
+        letter-spacing: -0.035em;
+      }
+      .chapter .idea { margin: 14px 0 0; font-size: 22px; line-height: 1.35; max-width: 38ch; letter-spacing: -0.01em; }
+
+      /* ---------- screens: no frame, no radius, no shadow ---------- */
+      .screen {
+        container-type: inline-size;
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: var(--paper);
+        overflow: hidden;
+      }
+      .screen .s { position: absolute; inset: 0; font-size: 1cqw; line-height: 1.35; }
+      .screen a { color: inherit; }
+      .wm { position: absolute; left: 4em; top: 3.4em; height: 2.2em; width: auto; }
+      .util { position: absolute; left: 4em; bottom: 3.4em; display: flex; gap: 2em; font-size: 1.1em; color: var(--muted); }
+      .aud { position: absolute; right: 4em; bottom: 3.4em; display: flex; gap: 2em; font-size: 1.1em; color: var(--maroon); }
+      .cap { margin: 12px 0 30px; font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 92ch; }
+      .cap b { color: var(--ink); font-weight: 600; }
+
+      /* ---------- rationale: hanging labels, no boxes ---------- */
+      .rationale { display: grid; grid-template-columns: 12.5em 1fr; gap: 0 30px; max-width: 940px; margin: 34px 0 40px; }
+      .rationale .q { display: contents; }
+      .rationale b { font-weight: 600; font-size: 12px; color: var(--muted); padding: 9px 0 0; }
+      .rationale p { margin: 0; padding: 9px 0 0; font-size: 14px; line-height: 1.55; max-width: 62ch; }
+
+      .foot { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; margin-top: 8px; }
+      .foot h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+      .foot p { margin: 0 0 10px; font-size: 14px; line-height: 1.55; max-width: 52ch; }
+      .screen.phone { width: 300px; aspect-ratio: 9 / 18.4; }
+      .screen.phone .s { font-size: 3.2cqw; }
+
+      /* ---------- table, references, limits ---------- */
+      table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 13px; }
+      th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 0 18px 10px 0; }
+      td { vertical-align: top; padding: 13px 18px 13px 0; border-top: 1px solid rgba(23, 24, 28, 0.14); line-height: 1.5; }
+      td:first-child { font-weight: 600; width: 150px; }
+      td:first-child span { display: block; font-weight: 400; color: var(--muted); }
+      .refs { margin-top: 22px; max-width: 1000px; }
+      .refs div { padding: 12px 0; border-top: 1px solid rgba(23, 24, 28, 0.1); font-size: 13.5px; line-height: 1.55; }
+      .refs div:first-child { border-top: 0; }
+      .refs b { font-weight: 600; }
+      .refs span { color: var(--muted); }
+      .limits { margin-top: 22px; max-width: 900px; font-size: 14px; line-height: 1.6; }
+      .limits ul { margin: 10px 0 0; padding-left: 18px; }
+      .limits li { margin-bottom: 5px; }
+
+      /* ================= 01 THE LINE ================= */
+      .s-line .rule { position: absolute; left: 0; right: 0; top: 52%; height: 1px; background: var(--ink); opacity: 0.5; }
+      .s-line .names { position: absolute; left: 0; right: 0; top: 52%; height: 0; }
+      .s-line .names span { position: absolute; bottom: 0.55em; font-family: var(--narrow); font-size: 2.2em; font-weight: 500; white-space: nowrap; }
+      .s-line .names .last { left: auto; right: 4em; }
+      .s-line .names .on { color: var(--maroon); }
+      .s-line .tick { position: absolute; top: 52%; width: 2px; height: 1.2em; background: var(--gold); transform: translateY(-100%); }
+      .s-line .drop { position: absolute; left: 4%; top: 57%; width: 19em; }
+      .s-line .drop .sum { margin: 0 0 1.2em; font-size: 1.05em; color: var(--muted); }
+      .s-line .drop a { display: block; font-size: 1.35em; line-height: 2; }
+
+      /* ================= 02 THE SENTENCE ================= */
+      .s-sentence .sentence { position: absolute; left: 4em; right: 4em; top: 21%; font-family: var(--narrow); font-size: 4.4em; font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; }
+      .s-sentence .sentence .on { color: var(--maroon); font-size: 1.22em; }
+      .s-sentence .note { position: absolute; left: 4em; top: 66%; width: 48em; border-top: 2px solid var(--gold); padding-top: 1.2em; }
+      .s-sentence .note .sum { margin: 0 0 1em; font-size: 1.1em; color: var(--muted); }
+      .s-sentence .note .links { columns: 2; column-gap: 3em; }
+      .s-sentence .note a { display: block; font-size: 1.3em; line-height: 1.95; }
+
+      /* ================= 03 THE FOLD ================= */
+      .s-fold .sheet { position: absolute; left: 18%; right: 0; top: -14%; bottom: -14%; padding: 10em 0; transform: skewY(-7deg); display: grid; grid-template-rows: repeat(6, 1fr); grid-template-columns: 1fr; }
+      .s-fold .band { border-top: 1px solid var(--line); display: flex; align-items: center; padding: 0 4em; background: #faf7f0; }
+      .s-fold .band .in { transform: skewY(7deg); display: flex; align-items: baseline; gap: 2.4em; }
+      .s-fold .band span { font-family: var(--narrow); font-size: 2.3em; font-weight: 500; white-space: nowrap; }
+      .s-fold .margin { position: absolute; left: 4em; top: 0; bottom: 0; width: 12em; z-index: 3; }
+      .s-fold .margin .wm { left: 0; top: 3.4em; height: 2.6em; }
+      .s-fold .margin .aud { left: 0; right: auto; bottom: auto; top: 42%; flex-direction: column; align-items: flex-start; gap: 0.7em; font-size: 1.15em; }
+      .s-fold .margin .util { left: 0; bottom: 3.4em; flex-direction: column; gap: 0.5em; }
+      .s-fold .band.open { background: var(--maroon); color: var(--paper); border-top-color: var(--maroon); }
+      .s-fold .band.open .in { display: block; }
+      .s-fold .band.open span { font-size: 3em; }
+      .s-fold .band.open .sum { margin: 0.7em 0 1em; font-size: 1.1em; color: #f0d9d4; max-width: 26em; }
+      .s-fold .band.open .links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3em; max-width: 44em; }
+      .s-fold .band.open a { display: block; font-size: 1.25em; line-height: 1.95; }
+
+      /* ================= 04 THE STAIR ================= */
+      .s-stair .steps { position: absolute; left: 4em; top: 12%; right: 20em; }
+      .s-stair .step { margin-bottom: 1.9em; }
+      .s-stair .step span { display: block; padding-bottom: 0.22em; border-bottom: 1px solid var(--line); font-family: var(--narrow); font-size: 2.6em; font-weight: 500; white-space: nowrap; }
+      .s-stair .step:nth-child(2) { margin-left: 3em; }
+      .s-stair .step:nth-child(3) { margin-left: 6em; }
+      .s-stair .step:nth-child(4) { margin-left: 9em; }
+      .s-stair .step:nth-child(5) { margin-left: 12em; }
+      .s-stair .step:nth-child(6) { margin-left: 15em; }
+      .s-stair .step.on span { border-bottom-color: var(--gold); color: var(--maroon); }
+      .s-stair .step .links { margin-top: 0.9em; columns: 2; column-gap: 2.4em; width: 40em; }
+      .s-stair .step .links a { display: block; font-size: 1.25em; line-height: 1.95; }
+      .s-stair .aud { top: 12%; bottom: auto; flex-direction: column; align-items: flex-end; gap: 0.6em; }
+
+      /* ================= 05 THE GHOST ================= */
+      .s-ghost .ghost { position: absolute; left: -0.02em; bottom: -0.08em; font-family: var(--narrow); font-size: 22em; font-weight: 600; line-height: 0.8; letter-spacing: -0.04em; color: #e0daca; white-space: nowrap; }
+      .s-ghost .index { position: absolute; left: 4em; top: 15em; display: flex; flex-direction: column; gap: 0.85em; font-size: 1.5em; }
+      .s-ghost .index span { color: var(--muted); }
+      .s-ghost .index .on { color: var(--ink); font-weight: 500; }
+      .s-ghost .aud { top: 15em; bottom: auto; flex-direction: column; align-items: flex-end; gap: 0.7em; font-size: 1.15em; }
+      .s-ghost .util { left: 4em; top: 8.6em; bottom: auto; }
+      .s-ghost .links { position: absolute; left: 31%; top: 15em; width: 30em; }
+      .s-ghost .links .sum { margin: 0 0 1.2em; font-size: 1.1em; color: var(--muted); }
+      .s-ghost .links a { display: block; font-size: 1.55em; line-height: 2.1; }
+
+      /* ================= 06 THE DIAL ================= */
+      .s-dial .circle { position: absolute; left: 64%; top: 50%; width: 44em; height: 44em; transform: translate(-50%, -50%); border: 1px solid var(--line); border-radius: 50%; }
+      .s-dial .node { position: absolute; font-family: var(--narrow); font-size: 1.4em; font-weight: 500; color: var(--muted); white-space: nowrap; }
+      .s-dial .node i { position: absolute; left: 0; top: 0; width: 0.32em; height: 0.32em; border-radius: 50%; background: var(--gold); transform: translate(-50%, -50%); }
+      .s-dial .node span { position: absolute; }
+      .s-dial .n-top span { left: 0; bottom: 0.9em; transform: translateX(-50%); }
+      .s-dial .n-br span { left: 0.9em; top: -0.4em; }
+      .s-dial .n-bl span { right: 0.9em; top: -0.4em; }
+      .s-dial .n-bot span { left: 0; top: 0.9em; transform: translateX(-50%); }
+      .s-dial .node.on { color: var(--maroon); font-size: 2.2em; }
+      .s-dial .inside { position: absolute; left: 64%; top: 50%; transform: translate(-50%, -50%); width: 26em; }
+      .s-dial .inside .sum { margin: 0 0 1.1em; font-size: 1.1em; color: var(--muted); }
+      .s-dial .inside a { display: block; font-size: 1.25em; line-height: 1.95; }
+      .s-dial .side { position: absolute; left: 4em; top: 0; bottom: 0; width: 14em; }
+      .s-dial .side .wm { left: 0; top: 3.4em; }
+      .s-dial .side .util { left: 0; bottom: auto; top: 11em; flex-direction: column; gap: 0.5em; }
+      .s-dial .side .aud { left: 0; right: auto; bottom: auto; top: 19em; flex-direction: column; align-items: flex-start; gap: 0.7em; font-size: 1.15em; }
+
+      /* ================= phone screens ================= */
+      .screen.phone .util { left: 1.6em; bottom: 2.2em; font-size: 1.5em; gap: 1em; }
+      .screen.phone .aud { right: 1.6em; bottom: 6.2em; font-size: 1.5em; gap: 0.8em; }
+      .screen.phone .wm { left: 1.6em; top: 2.4em; height: 3.4em; }
+
+      .p-line .rule { position: absolute; left: 34%; top: 0; bottom: 0; width: 1px; background: var(--ink); opacity: 0.4; }
+      .p-line .names { position: absolute; left: 0; top: 10em; width: 34%; display: flex; flex-direction: column; gap: 1.2em; align-items: flex-end; padding-right: 0.7em; }
+      .p-line .names span { font-family: var(--narrow); font-size: 1.6em; font-weight: 500; text-align: right; line-height: 1.1; }
+      .p-line .names .on { color: var(--maroon); }
+      .p-line .drop { position: absolute; left: 40%; top: 10em; width: 56%; }
+      .p-line .drop .sum { font-size: 1.5em; color: var(--muted); margin: 0 0 0.8em; }
+      .p-line .drop a { display: block; font-size: 1.7em; line-height: 1.85; }
+
+      .p-sentence .sentence { position: absolute; left: 1.6em; right: 1.6em; top: 9em; font-family: var(--narrow); font-size: 2.2em; font-weight: 500; line-height: 1.18; letter-spacing: -0.02em; }
+      .p-sentence .sentence .on { color: var(--maroon); }
+      .p-sentence .note { position: absolute; left: 1.6em; right: 1.6em; top: 32em; border-top: 2px solid var(--gold); padding-top: 0.9em; }
+      .p-sentence .note .sum { font-size: 1.5em; color: var(--muted); margin: 0 0 0.7em; }
+      .p-sentence .note a { display: block; font-size: 1.7em; line-height: 1.85; }
+
+      .p-fold .aud { top: 2.6em; bottom: auto; }
+      .p-fold .sheet { position: absolute; left: 0; right: 0; top: 9em; bottom: 12em; display: grid; grid-template-rows: 0.8fr 2.8fr 0.8fr 0.8fr 0.8fr 0.8fr; grid-template-columns: 100%; }
+      .p-fold .band { border-top: 1px solid var(--line); display: flex; align-items: center; padding: 0 1.6em; background: #faf7f0; }
+      .p-fold .band span { font-family: var(--narrow); font-size: 2.2em; font-weight: 500; }
+      .p-fold .band.open { background: var(--maroon); color: var(--paper); align-items: flex-start; padding-top: 1em; }
+      .p-fold .band.open span { font-size: 2.6em; }
+      .p-fold .band.open .sum { font-size: 1.4em; color: #f0d9d4; margin: 0.3em 0 0.5em; }
+      .p-fold .band.open a { display: block; font-size: 1.5em; line-height: 1.7; }
+
+      .p-stair .steps { position: absolute; left: 1.6em; top: 10em; right: 1.6em; }
+      .p-stair .step { margin-bottom: 0.9em; }
+      .p-stair .step span { display: block; border-bottom: 1px solid var(--line); padding-bottom: 0.18em; font-family: var(--narrow); font-size: 2.4em; font-weight: 500; }
+      .p-stair .step:nth-child(2) { margin-left: 1.2em; }
+      .p-stair .step:nth-child(3) { margin-left: 2.4em; }
+      .p-stair .step:nth-child(4) { margin-left: 3.6em; }
+      .p-stair .step:nth-child(5) { margin-left: 4.8em; }
+      .p-stair .step:nth-child(6) { margin-left: 6em; }
+      .p-stair .step.on span { color: var(--maroon); border-bottom-color: var(--gold); }
+      .p-stair .step .links { margin-top: 0.5em; }
+      .p-stair .step .links a { display: block; font-size: 1.6em; line-height: 1.75; }
+
+      .p-ghost .ghost { position: absolute; left: 0.2em; top: 12%; font-family: var(--narrow); font-size: 6.4em; font-weight: 600; line-height: 0.85; letter-spacing: -0.04em; color: #e0daca; white-space: nowrap; }
+      .p-ghost .links { position: absolute; left: 1.6em; right: 1.6em; top: 22em; }
+      .p-ghost .links .sum { font-size: 1.5em; color: var(--muted); margin: 0 0 0.7em; }
+      .p-ghost .links a { display: block; font-size: 1.7em; line-height: 1.85; }
+      .p-ghost .index { position: absolute; left: 0; right: 0; bottom: 9.4em; display: flex; gap: 0.9em; padding: 0 1.6em; font-size: 1.3em; overflow: hidden; white-space: nowrap; -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
+      .p-ghost .index span { color: var(--muted); }
+      .p-ghost .index .on { color: var(--ink); }
+
+      .p-dial .arc { display: none; }
+      .p-dial .names { position: absolute; left: 1.6em; right: 1.6em; top: 10em; display: flex; flex-wrap: wrap; gap: 0.4em 1em; padding-top: 0.7em; border-top: 1px solid var(--line); font-family: var(--narrow); font-size: 1.8em; font-weight: 500; }
+      .p-dial .names span { color: var(--muted); }
+      .p-dial .names .on { color: var(--maroon); }
+      .p-dial .links { position: absolute; left: 1.6em; right: 1.6em; top: 27em; }
+      .p-dial .links .sum { font-size: 1.5em; color: var(--muted); margin: 0 0 0.6em; }
+      .p-dial .links a { display: block; font-size: 1.7em; line-height: 1.8; }
+
+      @media (max-width: 1000px) {
+        .page { padding: 0 26px 80px; }
+        .bleed-in { padding: 0 26px; }
+        .two { grid-template-columns: 1fr; gap: 30px; }
+        .chapter { grid-template-columns: 44px 1fr; gap: 16px; }
+        .chapter h2 { font-size: 40px; }
+        .rationale { grid-template-columns: 1fr; gap: 0; }
+        .rationale b { padding-top: 14px; }
+        .rationale p { padding-top: 2px; }
+        .foot { grid-template-columns: 1fr; gap: 28px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bleed">
+      <div class="bleed-in">
+        <header class="cover">
+          <p class="meta">Calvin Institute of Technology · navigation study 04 · 11 December 2026</p>
+          <h1>Six ways to move through an institution.</h1>
+          <p class="sub">
+            No bars. No buttons. No boxes. Each idea arranges type in space and asks you
+            to move through it in a different way. Nothing is implemented.
+          </p>
+          <div class="foot">
+            <span><b>Status</b> visual approval only</span>
+            <span><b>Brand</b> Gotham, maroon, gold, ink, paper</span>
+            <span><b>Production code</b> untouched</span>
+          </div>
+        </header>
+      </div>
+    </div>
+
+    <main class="page">
+      <section class="block">
+        <div class="two">
+          <div>
+            <h2>What I removed</h2>
+            <ul>
+              <li>No horizontal navbar, no vertical rail, no drawer, no floating menu.</li>
+              <li>No rectangular buttons. Apply, Visit and Search are set as type.</li>
+              <li>No cards, no bordered groups, no grid of tiles.</li>
+              <li>No hero photograph, no statistics, no oversized headline standing in for an idea.</li>
+              <li>No rounded corners, no shadows, no glass.</li>
+              <li>No uppercase micro-labels, no monospace, no decorative numbering.</li>
+            </ul>
+          </div>
+          <div>
+            <h2>What I kept</h2>
+            <p>
+              The brand, the six section labels and their order, the four audience groups,
+              and every destination. Apply, Visit and Search stay reachable at every width.
+              Contact stays inside Helpful Links.
+            </p>
+            <p>
+              Each chapter shows the navigation at rest, in use and on a phone. The eight
+              questions you asked are answered beside the screens. The screens show only
+              enough page to judge the navigation.
+            </p>
+            <p class="small">
+              The previous presentation is kept as <a href="v3.html">v3.html</a> for
+              comparison. It is not a fallback.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 01 THE LINE ============ -->
+      <section class="chapter">
+        <div class="n">01</div>
+        <div>
+          <h2>The Line</h2>
+          <p class="idea">The institution is a horizon. Six names stand on one line, and the page is the space above and below it.</p>
+        </div>
+      </section>
+
+      <div class="screen s-line">
+        <div class="s">
+          <img class="wm" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+          <div class="rule"></div>
+          <div class="names">
+            <span style="left: 4%">Academics</span>
+            <span style="left: 17%">Admissions</span>
+            <span style="left: 32%">Life at Calvin</span>
+            <span style="left: 49%">About</span>
+            <span style="left: 59%">News &amp; Events</span>
+            <span class="last">More to Explore</span>
+          </div>
+          <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+          <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+        </div>
+      </div>
+      <p class="cap"><b>At rest.</b> One rule across the page. Six names sit on it at uneven intervals. Nothing is enclosed, and the page has no header.</p>
+
+      <div class="screen s-line">
+        <div class="s">
+          <img class="wm" src="/public/brand/cit-logo-color.png" alt="" />
+          <div class="rule"></div>
+          <div class="names">
+            <span class="on" style="left: 4%">Academics</span>
+            <span style="left: 17%">Admissions</span>
+            <span style="left: 32%">Life at Calvin</span>
+            <span style="left: 49%">About</span>
+            <span style="left: 59%">News &amp; Events</span>
+            <span class="last">More to Explore</span>
+          </div>
+          <div class="tick" style="left: 4%"></div>
+          <div class="drop">
+            <p class="sum">Programs, calendar and the people who teach.</p>
+            <a href="#">Explore Study Programs</a>
+            <a href="#">Other Programs</a>
+            <a href="#">Academic Calendar</a>
+            <a href="#">Faculty &amp; Mentors</a>
+          </div>
+          <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+          <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+        </div>
+      </div>
+      <p class="cap"><b>In use.</b> A gold mark appears on the line and the links hang from that point, like notes under a rule. The other five names do not move.</p>
+
+      <div class="rationale">
+        <div class="q"><b>Central idea</b><p>The institution is a horizon. The six sections stand on one line, and the page is the space above and below it.</p></div>
+        <div class="q"><b>Architecture</b><p>One hairline across the full width, six names on it, utilities at one foot and audiences at the other. No bar, no background, no container.</p></div>
+        <div class="q"><b>Spatial composition</b><p>A single horizontal division. Vast empty above, type on the edge, links hanging below. The line is the only structure.</p></div>
+        <div class="q"><b>Discovery</b><p>All six names are on the line at rest. Moving along it marks a name in gold, and its links drop from that point.</p></div>
+        <div class="q"><b>Primary and audience</b><p>Sections are on the line. Audiences are a quiet row at the foot, opening upward in place.</p></div>
+        <div class="q"><b>Interaction</b><p>Slide along the line. Arrow keys move the mark, Enter drops the links, Escape lifts them. Nothing covers the page.</p></div>
+        <div class="q"><b>Responsive</b><p>The line turns vertical at the left edge. Names run down it and the links hang to the right.</p></div>
+        <div class="q"><b>Why it is not the others</b><p>The Line is the only concept with one rule and no change of page. The Sentence reflows; the Line only adds a note below itself.</p></div>
+      </div>
+
+      <div class="foot">
+        <div class="screen phone p-line">
+          <div class="s">
+            <img class="wm" src="/public/brand/cit-logo-color.png" alt="" />
+            <div class="rule"></div>
+            <div class="names">
+              <span class="on">Academics</span><span>Admissions</span><span>Life at Calvin</span><span>About</span><span>News &amp; Events</span><span>More to Explore</span>
+            </div>
+            <div class="drop">
+              <p class="sum">Programs, calendar and the people who teach.</p>
+              <a href="#">Explore Study Programs</a>
+              <a href="#">Other Programs</a>
+              <a href="#">Academic Calendar</a>
+              <a href="#">Faculty &amp; Mentors</a>
+            </div>
+            <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+            <div class="aud"><span>Parents</span><span>Alumni</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>Why it is not the others</h3>
+          <p>The Line never changes the page. It adds a note below a rule. The Sentence rewrites its own line breaks, the Fold changes the plane, the Stair changes the height of the page.</p>
+          <p>On a phone the rule turns vertical, so the same idea survives without becoming a list.</p>
+        </div>
+      </div>
+
+      <!-- ============ 02 THE SENTENCE ============ -->
+      <section class="chapter">
+        <div class="n">02</div>
+        <div>
+          <h2>The Sentence</h2>
+          <p class="idea">The six sections are one sentence. Navigation is reading, and the active word is the one being spoken.</p>
+        </div>
+      </section>
+
+      <div class="screen s-sentence">
+        <div class="s">
+          <img class="wm" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+          <p class="sentence">Academics, Admissions, Life at Calvin, About, News &amp; Events, More to Explore.</p>
+          <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+          <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+        </div>
+      </div>
+      <p class="cap"><b>At rest.</b> The whole navigation is a paragraph. It reads as a sentence, not a list, and it fills the page without a single container.</p>
+
+      <div class="screen s-sentence">
+        <div class="s">
+          <img class="wm" src="/public/brand/cit-logo-color.png" alt="" />
+          <p class="sentence"><span class="on">Academics</span>, Admissions, Life at Calvin, About, News &amp; Events, More to Explore.</p>
+          <div class="note">
+            <p class="sum">Programs, calendar and the people who teach.</p>
+            <div class="links">
+              <a href="#">Explore Study Programs</a>
+              <a href="#">Other Programs</a>
+              <a href="#">Academic Calendar</a>
+              <a href="#">Faculty &amp; Mentors</a>
+            </div>
+          </div>
+          <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+          <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+        </div>
+      </div>
+      <p class="cap"><b>In use.</b> The active word grows and turns maroon. The sentence reflows around it, so the line breaks change. Its links are set as a note under the paragraph.</p>
+
+      <div class="rationale">
+        <div class="q"><b>Central idea</b><p>The six sections are one sentence. Navigation is reading, and the active word is the one being spoken.</p></div>
+        <div class="q"><b>Architecture</b><p>A single paragraph of section names at display size, with utilities and audiences at the foot. No list, no menu, no container.</p></div>
+        <div class="q"><b>Spatial composition</b><p>Running text across the full measure. The active word grows and the sentence reflows around it, so the composition is never fixed.</p></div>
+        <div class="q"><b>Discovery</b><p>The sentence is always complete. Moving through it enlarges a word and shows its links as a note beneath the paragraph.</p></div>
+        <div class="q"><b>Primary and audience</b><p>Sections are the sentence. Audiences are a second, smaller line at the foot, opening in place.</p></div>
+        <div class="q"><b>Interaction</b><p>Move through the sentence. The line breaks change as the active word grows, which is the point: the navigation is alive.</p></div>
+        <div class="q"><b>Responsive</b><p>The sentence becomes a column of words. The active word opens its links beneath it.</p></div>
+        <div class="q"><b>Why it is not the others</b><p>The Sentence is the only concept that reflows as you use it. Nothing else moves its own line breaks.</p></div>
+      </div>
+
+      <div class="foot">
+        <div class="screen phone p-sentence">
+          <div class="s">
+            <img class="wm" src="/public/brand/cit-logo-color.png" alt="" />
+            <p class="sentence"><span class="on">Academics</span>, Admissions, Life at Calvin, About, News &amp; Events, More to Explore.</p>
+            <div class="note">
+              <p class="sum">Programs, calendar and the people who teach.</p>
+              <a href="#">Explore Study Programs</a>
+              <a href="#">Other Programs</a>
+              <a href="#">Academic Calendar</a>
+              <a href="#">Faculty &amp; Mentors</a>
+            </div>
+            <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+            <div class="aud"><span>Parents</span><span>Alumni</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>Why it is not the others</h3>
+          <p>Every other concept keeps its geometry when it opens. The Sentence changes its own line breaks, so the page is different each time you move.</p>
+          <p>On a phone the paragraph becomes a column, and the active word still opens its links in place.</p>
+        </div>
+      </div>
+
+      <!-- ============ 03 THE FOLD ============ -->
+      <section class="chapter">
+        <div class="n">03</div>
+        <div>
+          <h2>The Fold</h2>
+          <p class="idea">One sheet of paper, folded into six bands. The institution is a surface, not a stack of pages.</p>
+        </div>
+      </section>
+
+      <div class="screen s-fold">
+        <div class="s">
+          <div class="sheet">
+            <div class="band"><div class="in"><span>Academics</span></div></div>
+            <div class="band"><div class="in"><span>Admissions</span></div></div>
+            <div class="band"><div class="in"><span>Life at Calvin</span></div></div>
+            <div class="band"><div class="in"><span>About</span></div></div>
+            <div class="band"><div class="in"><span>News &amp; Events</span></div></div>
+            <div class="band"><div class="in"><span>More to Explore</span></div></div>
+          </div>
+          <div class="margin">
+            <img class="wm" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+            <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+            <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>At rest.</b> Six diagonal bands of one sheet, with the lockup, audiences and utilities printed in the margin. The fold lines are the only division.</p>
+
+      <div class="screen s-fold">
+        <div class="s">
+          <div class="sheet" style="grid-template-rows: 2.5fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr">
+            <div class="band open">
+              <div class="in">
+                <span>Academics</span>
+                <p class="sum">Programs, calendar and the people who teach.</p>
+                <div class="links">
+                  <a href="#">Explore Study Programs</a>
+                  <a href="#">Other Programs</a>
+                  <a href="#">Academic Calendar</a>
+                  <a href="#">Faculty &amp; Mentors</a>
+                </div>
+              </div>
+            </div>
+            <div class="band"><div class="in"><span>Admissions</span></div></div>
+            <div class="band"><div class="in"><span>Life at Calvin</span></div></div>
+            <div class="band"><div class="in"><span>About</span></div></div>
+            <div class="band"><div class="in"><span>News &amp; Events</span></div></div>
+            <div class="band"><div class="in"><span>More to Explore</span></div></div>
+          </div>
+          <div class="margin">
+            <img class="wm" src="/public/brand/cit-logo-color.png" alt="" />
+            <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+            <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>In use.</b> The chosen band opens to a third of the sheet and turns maroon. Its links are printed on the same plane. The other five close to thin bands.</p>
+
+      <div class="rationale">
+        <div class="q"><b>Central idea</b><p>One sheet of paper, folded into six bands. The institution is a surface, not a stack of pages.</p></div>
+        <div class="q"><b>Architecture</b><p>Six diagonal bands, each a section, with the lockup, audiences and utilities printed in the left margin. No header, no panel.</p></div>
+        <div class="q"><b>Spatial composition</b><p>Diagonal planes with subtle tonal steps. The fold lines divide the sheet; the margin holds everything that is not a section.</p></div>
+        <div class="q"><b>Discovery</b><p>All six names are on the sheet. Choosing a band opens it: the band grows and its links are set on the same plane.</p></div>
+        <div class="q"><b>Primary and audience</b><p>Audiences are printed in the margin as four names, opening on the sheet itself.</p></div>
+        <div class="q"><b>Interaction</b><p>Open a fold. The chosen band takes a third of the sheet and turns maroon; the other five close.</p></div>
+        <div class="q"><b>Responsive</b><p>The sheet flattens. Bands stack, the chosen one opens in place, and the margin becomes a foot line.</p></div>
+        <div class="q"><b>Why it is not the others</b><p>The Fold is the only concept built on diagonals, and the only one where the opened surface changes colour as a plane.</p></div>
+      </div>
+
+      <div class="foot">
+        <div class="screen phone p-fold">
+          <div class="s">
+            <img class="wm" src="/public/brand/cit-logo-color.png" alt="" />
+            <div class="sheet">
+              <div class="band open"><div><span>Academics</span><a href="#">Explore Study Programs</a><a href="#">Other Programs</a><a href="#">Academic Calendar</a><a href="#">Faculty &amp; Mentors</a></div></div>
+              <div class="band"><span>Admissions</span></div>
+              <div class="band"><span>Life at Calvin</span></div>
+              <div class="band"><span>About</span></div>
+              <div class="band"><span>News &amp; Events</span></div>
+              <div class="band"><span>More to Explore</span></div>
+            </div>
+            <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+            <div class="aud"><span>Parents</span><span>Alumni</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>Why it is not the others</h3>
+          <p>The Fold is the only concept with diagonals and the only one where the opened area is a colour plane, not a panel. Nothing floats above the page.</p>
+          <p>On a phone the sheet flattens into bands, and the chosen band still opens in place.</p>
+        </div>
+      </div>
+
+      <!-- ============ 04 THE STAIR ============ -->
+      <section class="chapter">
+        <div class="n">04</div>
+        <div>
+          <h2>The Stair</h2>
+          <p class="idea">The institution descends. Each section is a step, set lower and further in than the one before.</p>
+        </div>
+      </section>
+
+      <div class="screen s-stair">
+        <div class="s">
+          <img class="wm" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+          <div class="steps">
+            <div class="step"><span>Academics</span></div>
+            <div class="step"><span>Admissions</span></div>
+            <div class="step"><span>Life at Calvin</span></div>
+            <div class="step"><span>About</span></div>
+            <div class="step"><span>News &amp; Events</span></div>
+            <div class="step"><span>More to Explore</span></div>
+          </div>
+          <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+          <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+        </div>
+      </div>
+      <p class="cap"><b>At rest.</b> Six treads of type, each one lower and further in. The empty ground at the top right and bottom left is part of the composition.</p>
+
+      <div class="screen s-stair">
+        <div class="s">
+          <img class="wm" src="/public/brand/cit-logo-color.png" alt="" />
+          <div class="steps">
+            <div class="step on"><span>Academics</span>
+              <div class="links">
+                <a href="#">Explore Study Programs</a>
+                <a href="#">Other Programs</a>
+                <a href="#">Academic Calendar</a>
+                <a href="#">Faculty &amp; Mentors</a>
+              </div>
+            </div>
+            <div class="step"><span>Admissions</span></div>
+            <div class="step"><span>Life at Calvin</span></div>
+            <div class="step"><span>About</span></div>
+            <div class="step"><span>News &amp; Events</span></div>
+            <div class="step"><span>More to Explore</span></div>
+          </div>
+          <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+          <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+        </div>
+      </div>
+      <p class="cap"><b>In use.</b> The chosen tread turns gold and its links hang from it. The steps below move further down, so the stair grows as you open it.</p>
+
+      <div class="rationale">
+        <div class="q"><b>Central idea</b><p>The institution descends. Each section is a step, set lower and further in than the one before.</p></div>
+        <div class="q"><b>Architecture</b><p>Six treads of type, each a hairline under a name, with the audience column at the top right and utilities at the foot.</p></div>
+        <div class="q"><b>Spatial composition</b><p>A diagonal cascade with empty ground at the top right and bottom left. Asymmetry is the composition.</p></div>
+        <div class="q"><b>Discovery</b><p>The stair is always visible. Choosing a step lengthens it: the links hang from that tread and push the steps below further down.</p></div>
+        <div class="q"><b>Primary and audience</b><p>Sections are the steps. Audiences are a vertical column at the top right, opening downward.</p></div>
+        <div class="q"><b>Interaction</b><p>Step down. The active tread extends and its links hang; the stair grows by the height of the links.</p></div>
+        <div class="q"><b>Responsive</b><p>The stair keeps its offsets at a smaller scale, then flattens to a list with hanging indents.</p></div>
+        <div class="q"><b>Why it is not the others</b><p>The Stair is the only concept where opening changes the height of the page and the position of everything below it.</p></div>
+      </div>
+
+      <div class="foot">
+        <div class="screen phone p-stair">
+          <div class="s">
+            <img class="wm" src="/public/brand/cit-logo-color.png" alt="" />
+            <div class="steps">
+              <div class="step on"><span>Academics</span>
+                <div class="links"><a href="#">Explore Study Programs</a><a href="#">Other Programs</a><a href="#">Academic Calendar</a><a href="#">Faculty &amp; Mentors</a></div>
+              </div>
+              <div class="step"><span>Admissions</span></div>
+              <div class="step"><span>Life at Calvin</span></div>
+              <div class="step"><span>About</span></div>
+              <div class="step"><span>News &amp; Events</span></div>
+            </div>
+            <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+            <div class="aud"><span>Parents</span><span>Alumni</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>Why it is not the others</h3>
+          <p>Only the Stair changes the page's height when it opens. The Line adds a note, the Fold changes a plane, the Ghost changes the ground.</p>
+          <p>On a phone the offsets shrink but stay, so the stair is still a stair.</p>
+        </div>
+      </div>
+
+      <!-- ============ 05 THE GHOST ============ -->
+      <section class="chapter">
+        <div class="n">05</div>
+        <div>
+          <h2>The Ghost</h2>
+          <p class="idea">The current section is the ground of the page. A giant word sits behind everything, and navigation is the act of changing it.</p>
+        </div>
+      </section>
+
+      <div class="screen s-ghost">
+        <div class="s">
+          <div class="ghost">Academics</div>
+          <img class="wm" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+          <div class="index">
+            <span class="on">Academics</span><span>Admissions</span><span>Life at Calvin</span><span>About</span><span>News &amp; Events</span><span>More to Explore</span>
+          </div>
+          <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+          <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+        </div>
+      </div>
+      <p class="cap"><b>At rest.</b> The largest element on the page is navigation: the current section's name, set as a ghost behind the index. No rules, no containers.</p>
+
+      <div class="screen s-ghost">
+        <div class="s">
+          <div class="ghost">Academics</div>
+          <img class="wm" src="/public/brand/cit-logo-color.png" alt="" />
+          <div class="index">
+            <span class="on">Academics</span><span>Admissions</span><span>Life at Calvin</span><span>About</span><span>News &amp; Events</span><span>More to Explore</span>
+          </div>
+          <div class="links">
+            <p class="sum">Programs, calendar and the people who teach.</p>
+            <a href="#">Explore Study Programs</a>
+            <a href="#">Other Programs</a>
+            <a href="#">Academic Calendar</a>
+            <a href="#">Faculty &amp; Mentors</a>
+          </div>
+          <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+          <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+        </div>
+      </div>
+      <p class="cap"><b>In use.</b> The links are printed in ink over the ghost. The word does not move; it is the ground, and the index changes it.</p>
+
+      <div class="rationale">
+        <div class="q"><b>Central idea</b><p>The current section is the ground of the page. A giant word sits behind everything, and navigation is the act of changing it.</p></div>
+        <div class="q"><b>Architecture</b><p>A ghost word at display scale, an index column at the left, an audience column at the right, utilities at the foot. No rules, no containers.</p></div>
+        <div class="q"><b>Spatial composition</b><p>Figure and ground. The word is the paper's texture; the index and the links are printed over it.</p></div>
+        <div class="q"><b>Discovery</b><p>The index names all six sections. Moving down it changes the ghost word behind the page.</p></div>
+        <div class="q"><b>Primary and audience</b><p>Sections are the index and the ghost. Audiences are a maroon column at the right edge, opening in place.</p></div>
+        <div class="q"><b>Interaction</b><p>Change the ground. The word changes as you move, and the links appear over it in ink.</p></div>
+        <div class="q"><b>Responsive</b><p>The ghost shrinks and sits behind the top of the page. The index becomes a strip at the foot.</p></div>
+        <div class="q"><b>Why it is not the others</b><p>The Ghost is the only concept where the largest element on screen is navigation, and the only one where the page's ground changes.</p></div>
+      </div>
+
+      <div class="foot">
+        <div class="screen phone p-ghost">
+          <div class="s">
+            <div class="ghost">Academics</div>
+            <img class="wm" src="/public/brand/cit-logo-color.png" alt="" />
+            <div class="links">
+              <p class="sum">Programs, calendar and the people who teach.</p>
+              <a href="#">Explore Study Programs</a>
+              <a href="#">Other Programs</a>
+              <a href="#">Academic Calendar</a>
+              <a href="#">Faculty &amp; Mentors</a>
+            </div>
+            <div class="index"><span class="on">Academics</span><span>Admissions</span><span>Life</span><span>About</span></div>
+            <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+            <div class="aud"><span>Parents</span><span>Alumni</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>Why it is not the others</h3>
+          <p>Only the Ghost makes navigation the largest thing on the page, and only the Ghost changes the page's ground rather than its surface.</p>
+          <p>On a phone the word sits behind the top of the page and the index becomes a strip at the foot.</p>
+        </div>
+      </div>
+
+      <!-- ============ 06 THE DIAL ============ -->
+      <section class="chapter">
+        <div class="n">06</div>
+        <div>
+          <h2>The Dial</h2>
+          <p class="idea">The institution is a dial. Six sections sit around a circle, and you turn it to bring one to the top.</p>
+        </div>
+      </section>
+
+      <div class="screen s-dial">
+        <div class="s">
+          <div class="circle"></div>
+          <div class="node n-top on" style="left: 64%; top: 10.8%"><i></i><span>Academics</span></div>
+          <div class="node n-br" style="left: 83.1%; top: 30.5%"><i></i><span>Admissions</span></div>
+          <div class="node n-br" style="left: 83.1%; top: 69.5%"><i></i><span>Life at Calvin</span></div>
+          <div class="node n-bot" style="left: 64%; top: 89.2%"><i></i><span>About</span></div>
+          <div class="node n-bl" style="left: 45%; top: 69.5%"><i></i><span>News &amp; Events</span></div>
+          <div class="node n-bl" style="left: 45%; top: 30.5%"><i></i><span>More to Explore</span></div>
+          <div class="inside">
+            <p class="sum">Programs, calendar and the people who teach.</p>
+            <a href="#">Explore Study Programs</a>
+            <a href="#">Other Programs</a>
+            <a href="#">Academic Calendar</a>
+            <a href="#">Faculty &amp; Mentors</a>
+          </div>
+          <div class="side">
+            <img class="wm" src="/public/brand/cit-logo-color.png" alt="Calvin Institute of Technology" />
+            <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+            <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>At rest.</b> One hairline circle. Six names on its edge, the active one at the top, its links inside. The left margin holds the lockup, utilities and audiences.</p>
+
+      <div class="screen s-dial">
+        <div class="s">
+          <div class="circle"></div>
+          <div class="node n-top on" style="left: 64%; top: 10.8%"><i></i><span>Admissions</span></div>
+          <div class="node n-br" style="left: 83.1%; top: 30.5%"><i></i><span>Academics</span></div>
+          <div class="node n-br" style="left: 83.1%; top: 69.5%"><i></i><span>Life at Calvin</span></div>
+          <div class="node n-bot" style="left: 64%; top: 89.2%"><i></i><span>About</span></div>
+          <div class="node n-bl" style="left: 45%; top: 69.5%"><i></i><span>News &amp; Events</span></div>
+          <div class="node n-bl" style="left: 45%; top: 30.5%"><i></i><span>More to Explore</span></div>
+          <div class="inside">
+            <p class="sum">Steps, costs and a first visit.</p>
+            <a href="#">How to Apply</a>
+            <a href="#">Tuition &amp; Scholarships</a>
+            <a href="#">Referral Program</a>
+            <a href="#">Schedule a Visit</a>
+            <a href="#">Admissions FAQ</a>
+            <a href="#">Apply Now</a>
+          </div>
+          <div class="side">
+            <img class="wm" src="/public/brand/cit-logo-color.png" alt="" />
+            <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+            <div class="aud"><span>Parents</span><span>Alumni</span><span>Offices</span><span>Helpful Links</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>In use.</b> The dial has turned: Admissions is at the top and its links are inside the circle. The names travel around the edge; the circle stays still.</p>
+
+      <div class="rationale">
+        <div class="q"><b>Central idea</b><p>The institution is a dial. Six sections sit around a circle, and you turn it to bring one to the top.</p></div>
+        <div class="q"><b>Architecture</b><p>One hairline circle, six names on its edge, the active section's links inside it. Utilities and audiences in the left margin.</p></div>
+        <div class="q"><b>Spatial composition</b><p>Radial. The circle is the composition; the left margin holds everything that is not a section.</p></div>
+        <div class="q"><b>Discovery</b><p>All six names are on the dial. Turning it brings a name to the top, where it becomes the active section.</p></div>
+        <div class="q"><b>Primary and audience</b><p>Sections are the dial. Audiences are a column in the left margin, opening in place.</p></div>
+        <div class="q"><b>Interaction</b><p>Turn the dial. Drag it or use the arrow keys; the names travel around the circle and the links change inside it.</p></div>
+        <div class="q"><b>Responsive</b><p>The dial becomes a half arc at the top, and the links sit below it.</p></div>
+        <div class="q"><b>Why it is not the others</b><p>The Dial is the only radial concept and the only one where navigation rotates.</p></div>
+      </div>
+
+      <div class="foot">
+        <div class="screen phone p-dial">
+          <div class="s">
+            <img class="wm" src="/public/brand/cit-logo-color.png" alt="" />
+            <div class="arc"></div>
+            <div class="names"><span class="on">Academics</span><span>Admissions</span><span>Life at Calvin</span><span>About</span><span>News &amp; Events</span><span>More to Explore</span></div>
+            <div class="links">
+              <p class="sum">Programs, calendar and the people who teach.</p>
+              <a href="#">Explore Study Programs</a>
+              <a href="#">Other Programs</a>
+              <a href="#">Academic Calendar</a>
+              <a href="#">Faculty &amp; Mentors</a>
+            </div>
+            <div class="util"><span>Search</span><span>Apply</span><span>Visit</span></div>
+            <div class="aud"><span>Parents</span><span>Alumni</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>Why it is not the others</h3>
+          <p>The Dial is the only concept that rotates, and the only one where the destinations sit on a curve. Nothing else uses a circle.</p>
+          <p>On a phone the circle becomes a half arc above the links.</p>
+        </div>
+      </div>
+
+      <!-- ============ COMPARISON ============ -->
+      <section class="block">
+        <h2>How the six differ</h2>
+        <p class="small" style="max-width: 70ch">Read this as the structural test. No two rows share a geometry, an action and a result.</p>
+        <table>
+          <thead>
+            <tr><th>Concept</th><th>Geometry</th><th>What you do</th><th>What changes</th><th>Audience</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>The Line<span>one rule</span></td><td>One horizontal rule across the page</td><td>Slide along the line</td><td>A note hangs below the rule</td><td>Row at the foot, opens upward</td></tr>
+            <tr><td>The Sentence<span>running text</span></td><td>One paragraph of section names</td><td>Move through the sentence</td><td>The line breaks reflow</td><td>Second line at the foot</td></tr>
+            <tr><td>The Fold<span>diagonal planes</span></td><td>Six diagonal bands of one sheet</td><td>Open a fold</td><td>One band grows and turns maroon</td><td>Printed in the margin</td></tr>
+            <tr><td>The Stair<span>descending treads</span></td><td>Six steps, each lower and further in</td><td>Step down</td><td>The page grows taller</td><td>Column at the top right</td></tr>
+            <tr><td>The Ghost<span>figure and ground</span></td><td>A giant word behind an index</td><td>Change the ground</td><td>The largest word changes</td><td>Column at the right edge</td></tr>
+            <tr><td>The Dial<span>circle</span></td><td>Six names around one circle</td><td>Turn the dial</td><td>The names rotate; links change inside</td><td>Column in the left margin</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ============ REFERENCES ============ -->
+      <section class="block">
+        <h2>References studied</h2>
+        <p class="small" style="max-width: 70ch">Inspirations, not templates. Each line says what I took and where it shows.</p>
+        <div class="refs">
+          <div><b>Sandberg Instituut, Amsterdam</b> (Correspondence, 2025). <span>A grid taken from the building; the menu follows the window positions. Taken: geometry can come from the institution. Used in the Fold and the Dial.</span></div>
+          <div><b>Oculi Mundi</b> (Fabrique, Q42). <span>The menu is a space you move through. Taken: navigation can be spatial rather than listed. Used in the Line and the Dial.</span></div>
+          <div><b>Stedelijk Museum, Amsterdam</b> (Mevis &amp; Van Deursen; Norday). <span>Typography instead of images; the site is the statement. Taken: type alone can carry navigation. Used in the Sentence and the Ghost.</span></div>
+          <div><b>Observatorium</b> (2001). <span>A grid archive that is also the navigation. Taken: the index can be the whole experience. Used in the Ghost.</span></div>
+          <div><b>MUDA, Amsterdam</b> (Etter Studio). <span>A menu with its own geometry in the viewport. Taken: an opening can be an object. Used in the Fold.</span></div>
+          <div><b>M+ Hong Kong</b>. <span>Navigation sits inside the page, not above it. Taken: navigation can be the composition. Used in the Line and the Stair.</span></div>
+          <div><b>Printed matter</b>. <span>Book contents pages, gallery wall schedules, the Whole Earth Catalog index. Taken: a page can be an index, and a rule can hold a navigation. Used in the Line and the Sentence.</span></div>
+          <div><b>Architecture</b>. <span>Carlo Scarpa's thresholds, the shoji screen, Aldo Rossi's colonnades, the sundial. Taken: a line, a fold and a circle are structures, not decoration. Used in the Line, the Fold and the Dial.</span></div>
+        </div>
+      </section>
+
+      <!-- ============ LIMITS ============ -->
+      <section class="block">
+        <h2>Limits</h2>
+        <div class="limits">
+          <p>
+            These are static drawings in HTML and CSS at brand type sizes. They show the
+            navigation at rest, in use and on a phone. Motion, keyboard order, focus
+            behaviour, screen-reader naming and real content are described, not tested.
+            No concept has had an accessibility audit or a contrast measurement. Every
+            destination is a placeholder. Tablet is described in text only.
+          </p>
+          <ul>
+            <li>No production file was changed. The lab still holds the rejected build.</li>
+            <li>The previous presentation is kept as <a href="v3.html">v3.html</a> for comparison.</li>
+            <li>If one direction is approved, I will build one prototype and test it. I will not build six.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

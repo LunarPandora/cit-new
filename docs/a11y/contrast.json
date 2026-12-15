@@ -1,0 +1,182 @@
+[
+  {
+    "name": "ink on paper",
+    "use": "body text",
+    "fg": "#17181c",
+    "bg": "#fcfbf8",
+    "ratio": 17.14,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "muted on paper",
+    "use": "secondary text",
+    "fg": "#5a616b",
+    "bg": "#fcfbf8",
+    "ratio": 6.05,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "muted on paper2",
+    "use": "secondary text on tone",
+    "fg": "#5a616b",
+    "bg": "#f2efe8",
+    "ratio": 5.45,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "maroon on paper",
+    "use": "links, active labels",
+    "fg": "#800507",
+    "bg": "#fcfbf8",
+    "ratio": 10.45,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "maroon on paper2",
+    "use": "links on tone",
+    "fg": "#800507",
+    "bg": "#f2efe8",
+    "ratio": 9.41,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "white on maroon",
+    "use": "ribbon, buttons, strip",
+    "fg": "#ffffff",
+    "bg": "#800507",
+    "ratio": 10.81,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "white on maroon-deep",
+    "use": "hover button",
+    "fg": "#ffffff",
+    "bg": "#600405",
+    "ratio": 13.84,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "maroon-ink on gold",
+    "use": "gold button label",
+    "fg": "#3a0203",
+    "bg": "#fcaf17",
+    "ratio": 9.48,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "gold on maroon",
+    "use": "active audience label",
+    "fg": "#fcaf17",
+    "bg": "#800507",
+    "ratio": 5.81,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "gold on maroon-ink",
+    "use": "emphasis on dark",
+    "fg": "#fcaf17",
+    "bg": "#3a0203",
+    "ratio": 9.48,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "grey on paper",
+    "use": "brand grey if used for text",
+    "fg": "#808285",
+    "bg": "#fcfbf8",
+    "ratio": 3.72,
+    "aaNormal": false,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "white on ink",
+    "use": "footer text",
+    "fg": "#ffffff",
+    "bg": "#17181c",
+    "ratio": 17.74,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "white 75 on ink",
+    "use": "footer secondary",
+    "fg": "#c5c5c6",
+    "bg": "#17181c",
+    "ratio": 10.29,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "white 60 on ink",
+    "use": "panel secondary",
+    "fg": "#a2a3a4",
+    "bg": "#17181c",
+    "ratio": 7.02,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "white 60 on maroon",
+    "use": "inactive strip names, old",
+    "fg": "#cc9b9c",
+    "bg": "#800507",
+    "ratio": 4.5,
+    "aaNormal": false,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "white 72 on maroon",
+    "use": "strip names, ribbon location",
+    "fg": "#dbb9ba",
+    "bg": "#800507",
+    "ratio": 6,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "navy on paper",
+    "use": "brand blue as text",
+    "fg": "#0f4c81",
+    "bg": "#fcfbf8",
+    "ratio": 8.56,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  },
+  {
+    "name": "white on navy",
+    "use": "brand blue as surface",
+    "fg": "#ffffff",
+    "bg": "#0f4c81",
+    "ratio": 8.86,
+    "aaNormal": true,
+    "aaLarge": true,
+    "ui": true
+  }
+]

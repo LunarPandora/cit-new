@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calvin Institute of Technology — The index</title>
+<meta name="description" content="Every destination at Calvin Institute of Technology, indexed. Ask for what you need and the rest goes away.">
+<link rel="icon" href="img/cit-logo-color.png">
+<link rel="stylesheet" href="css/brand.css">
+<style>
+/* 05 — THE QUESTION
+   World: a reference index. One question, set large. Everything else is small,
+   dense and alphabetical. No images in the navigation; one plate on the page. */
+
+:root { --pad: clamp(18px, 4.4vw, 72px); --line: #d6d0c1; --soft: #6d6f74; }
+body { background: #f6f3ec; color: var(--ink); }
+
+.mast { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--pad); border-bottom: 1px solid var(--ink); }
+.mast__right { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); font-family: var(--narrow); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.mast__right a { text-decoration: none; }
+.mast__right a:hover, .mast__right button { white-space: nowrap; }
+.mast__right button:hover { color: var(--maroon); }
+.mast__right b { color: var(--maroon); font-weight: 500; }
+
+/* The question */
+.ask { padding: clamp(44px, 7vw, 108px) var(--pad) clamp(20px, 3vw, 36px); }
+.ask__label { font-family: var(--narrow); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+.ask h1 { font-size: clamp(38px, 6.6vw, 104px); line-height: .95; letter-spacing: -.04em; font-weight: 700; margin-top: 12px; }
+.ask h1 span { color: #c9c3b4; }
+.ask__field { margin-top: clamp(22px, 3vw, 40px); display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.ask__field:focus-within { border-color: var(--maroon); }
+.ask__field label { font-family: var(--narrow); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--maroon); }
+.ask__field input { flex: 1; min-width: 0; border: 0; background: none; font-family: var(--sans); font-size: clamp(20px, 2.4vw, 34px); font-weight: 400; letter-spacing: -.02em; color: var(--ink); padding: 4px 0; }
+.ask__field input::placeholder { color: #b9b2a2; }
+.ask__field input:focus { outline: none; }
+.ask__field button { font-family: var(--narrow); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.ask__field button:hover { color: var(--maroon); }
+.ask__hint { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-family: var(--narrow); font-size: 11px; letter-spacing: .08em; color: var(--soft); }
+.ask__hint b { color: var(--maroon); font-weight: 500; }
+
+/* Live results */
+.hits { padding: 0 var(--pad) clamp(20px, 3vw, 40px); }
+.hits__list { border-top: 1px solid var(--ink); }
+.hit { display: grid; grid-template-columns: minmax(0, 1fr) 190px 28px; gap: 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.hit:hover { color: var(--maroon); }
+.hit span:first-child { font-size: clamp(16px, 1.5vw, 20px); }
+.hit span:nth-child(2) { font-family: var(--narrow); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); text-align: right; }
+.hit i { color: var(--maroon); font-style: normal; justify-self: end; }
+.hits__none { padding: 14px 0; font-size: 14px; color: var(--soft); border-bottom: 1px solid var(--line); }
+.is-hidden { display: none !important; }
+
+/* Index */
+.index { padding: clamp(26px, 4vw, 56px) var(--pad) clamp(40px, 5vw, 70px); border-top: 1px solid var(--ink); }
+.index__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; margin-bottom: 18px; }
+.index__head h2 { font-size: clamp(20px, 2vw, 28px); letter-spacing: -.02em; }
+.index__head p { font-family: var(--narrow); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.cols { columns: 4 210px; column-gap: clamp(18px, 3vw, 44px); }
+.entry { break-inside: avoid; padding: 6px 0; border-top: 1px solid var(--line); }
+.entry a { display: block; font-size: 13.5px; line-height: 1.35; text-decoration: none; }
+.entry a:hover { color: var(--maroon); }
+.entry span { display: block; font-family: var(--narrow); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin-top: 2px; }
+.entry.is-dim { opacity: .22; }
+
+/* One plate */
+.plate { position: relative; }
+.plate img { width: 100%; height: clamp(240px, 38vw, 460px); object-fit: cover; }
+.plate figcaption { position: absolute; left: var(--pad); bottom: 14px; color: #fff; font-family: var(--narrow); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+
+/* Questions */
+.queries { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 20px clamp(20px, 3vw, 48px); padding: clamp(34px, 5vw, 64px) var(--pad); }
+.queries h2 { font-size: clamp(20px, 2vw, 28px); letter-spacing: -.02em; max-width: 12ch; }
+.queries ul { display: grid; gap: 0; }
+.queries li { border-top: 1px solid var(--line); }
+.queries li:last-child { border-bottom: 1px solid var(--line); }
+.queries button { width: 100%; display: flex; justify-content: space-between; gap: 14px; align-items: baseline; padding: 13px 0; text-align: left; font-size: clamp(16px, 1.5vw, 20px); }
+.queries button:hover { color: var(--maroon); }
+.queries button span { font-family: var(--narrow); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+
+/* Footer */
+.foot { border-top: 1px solid var(--ink); padding: clamp(26px, 3.6vw, 44px) var(--pad) 18px; }
+.foot__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; }
+.foot p, .foot a { font-size: 12.5px; line-height: 1.7; text-decoration: none; color: #2c2e33; }
+.foot a:hover { color: var(--maroon); }
+.foot h3 { font-family: var(--narrow); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
+.foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--narrow); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+
+/* Full index overlay */
+.full { position: fixed; inset: 0; z-index: 90; background: #f6f3ec; display: none; overflow-y: auto; }
+.full[data-open="true"] { display: block; }
+body[data-nav="open"] { overflow: hidden; }
+.full__bar { position: sticky; top: 0; background: #f6f3ec; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 12px var(--pad); border-bottom: 1px solid var(--ink); }
+.full__bar button { font-family: var(--narrow); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.full__bar button:hover { color: var(--maroon); }
+.full__ask { padding: clamp(18px, 3vw, 36px) var(--pad) 10px; }
+.full__ask p { font-family: var(--narrow); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+.full__field { display: flex; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--ink); margin-top: 10px; padding-bottom: 6px; }
+.full__field:focus-within { border-color: var(--maroon); }
+.full__field input { flex: 1; min-width: 0; border: 0; background: none; font-family: var(--sans); font-size: clamp(24px, 4vw, 52px); letter-spacing: -.03em; font-weight: 500; padding: 4px 0; }
+.full__field input:focus { outline: none; }
+.full__field input::placeholder { color: #bdb6a6; }
+.full__count { font-family: var(--narrow); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin-top: 8px; }
+.full__body { padding: 8px var(--pad) 30px; }
+.full__body .cols { columns: 5 200px; }
+.full__util { display: flex; flex-wrap: wrap; gap: 8px 26px; padding: 14px var(--pad); border-top: 1px solid var(--ink); }
+.full__util a { font-family: var(--narrow); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); text-decoration: none; }
+.full__util a:hover { color: var(--maroon); }
+
+@media (max-width: 900px) {
+  .queries { grid-template-columns: 1fr; }
+  .hit { grid-template-columns: minmax(0, 1fr) 120px 20px; }
+  .hit span:nth-child(2) { font-size: 10px; }
+}
+@media (max-width: 640px) {
+  .lockup { width: 150px; }
+  .mast__right a { display: none; }
+  .mast__right span { display: none; }
+  .ask h1 { font-size: clamp(34px, 10vw, 48px); }
+  .hit { grid-template-columns: 1fr 20px; }
+  .hit span:nth-child(2) { grid-column: 1; text-align: left; font-size: 10px; }
+  .hit i { grid-column: 2; grid-row: 1 / span 2; }
+  .cols { columns: 2 140px; }
+  .full__body .cols { columns: 2 140px; }
+  .foot__in { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <a class="lockup" href="#" aria-label="Calvin Institute of Technology, home"><img src="img/cit-logo-color.png" alt="Calvin Institute of Technology" width="3000" height="980"></a>
+  <div class="mast__right">
+    <span>Index · <b>48</b> destinations</span>
+    <a href="04.html">Admissions</a>
+    <button id="open" aria-expanded="false" aria-controls="full">Open the index</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="ask">
+    <p class="ask__label">The index</p>
+    <h1>What do you <span>need?</span></h1>
+    <div class="ask__field">
+      <label for="q">Ask</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Type a word: apply, dorm, research…" aria-describedby="count">
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <p class="ask__hint" id="count"><span>All 48 destinations are already on this page. Typing only removes.</span><span>Press / to jump here</span></p>
+  </section>
+
+  <section class="hits" aria-live="polite">
+    <div class="hits__list" id="hits"></div>
+    <p class="hits__none is-hidden" id="none">Nothing matches that word. Try a broader one.</p>
+  </section>
+
+  <section class="index" id="index">
+    <div class="index__head"><h2>Every destination</h2><p>A – Z · 48 entries</p></div>
+    <div class="cols" id="cols"></div>
+  </section>
+
+  <figure class="plate">
+    <img src="img/mg7709-scaled-1.jpg" alt="Students in a laboratory at Calvin Institute of Technology">
+    <figcaption>Learning by doing · Calvin Institute of Technology</figcaption>
+  </figure>
+
+  <section class="queries">
+    <h2>Questions people ask.</h2>
+    <ul>
+      <li><button data-q="apply">How do I apply?<span>Admissions</span></button></li>
+      <li><button data-q="program">What can I study?<span>Academics</span></button></li>
+      <li><button data-q="tuition">What does it cost?<span>Fees</span></button></li>
+      <li><button data-q="dorm">Where will I live?<span>Life at Calvin</span></button></li>
+      <li><button data-q="visit">Can I see the campus?<span>Visit</span></button></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <div><h3>Calvin Institute of Technology</h3><p>Menara Calvin Lt. 8, RMCI<br>Jl. Industri Blok B14 Kav. 1<br>Kemayoran, Jakarta Pusat 10610<br>Indonesia</p></div>
+    <div><h3>Contact</h3><p>0812-1272-1250<br>admissions@calvin.ac.id<br>0800-1-CALVIN</p></div>
+    <div><h3>Follow</h3><p><a href="#">Instagram</a> · <a href="#">YouTube</a> · <a href="#">Facebook</a></p></div>
+  </div>
+  <div class="foot__base"><span>© 2026 Calvin Institute of Technology</span><span>Exploration 05 of 06 · The Question</span><span>Index of 48</span></div>
+</footer>
+
+<div class="full" id="full" role="dialog" aria-modal="true" aria-labelledby="full-h" data-open="false">
+  <div class="full__bar">
+    <a class="lockup lockup--sm" href="#" aria-label="Calvin Institute of Technology, home"><img src="img/cit-logo-color.png" alt="Calvin Institute of Technology" width="3000" height="980"></a>
+    <button id="close">Close ✕</button>
+  </div>
+  <div class="full__ask">
+    <p id="full-h">The whole index</p>
+    <div class="full__field"><input id="fq" type="search" autocomplete="off" placeholder="Search 48 destinations" aria-label="Search all destinations"></div>
+    <p class="full__count" id="fcount">48 destinations · six sections · four audience groups</p>
+  </div>
+  <div class="full__body"><div class="cols" id="fcols"></div></div>
+  <div class="full__util" id="util"></div>
+</div>
+
+<script src="js/cit-data.js"></script>
+<script>
+/* Build one alphabetical index from the fixed CIT content. */
+const ENTRIES = [];
+CIT.sections.forEach(s => s.links.forEach(l => ENTRIES.push({ label: l, group: s.label })));
+CIT.utility.forEach(u => u.links.forEach(l => ENTRIES.push({ label: l, group: u.label })));
+ENTRIES.sort((a, b) => a.label.localeCompare(b.label));
+
+const isHidden = el => el.classList.contains('is-hidden');
+function renderCols(q, colsTarget) {
+  const query = q.trim().toLowerCase();
+  colsTarget.innerHTML = '';
+  ENTRIES.forEach(e => {
+    const hit = !query || e.label.toLowerCase().includes(query) || e.group.toLowerCase().includes(query);
+    const div = document.createElement('div');
+    div.className = 'entry' + (hit ? '' : ' is-dim');
+    div.innerHTML = '<a href="#">' + e.label + '</a><span>' + e.group + '</span>';
+    colsTarget.appendChild(div);
+  });
+  return ENTRIES.filter(e => !query || e.label.toLowerCase().includes(query) || e.group.toLowerCase().includes(query)).length;
+}
+
+function renderHits(q) {
+  const query = q.trim().toLowerCase();
+  const box = document.getElementById('hits');
+  if (!query) {
+    box.innerHTML = '<a class="hit" href="#"><span>Start with a word, or read the whole index below.</span><span>48 destinations</span><i aria-hidden="true">↓</i></a>';
+    document.getElementById('none').classList.add('is-hidden');
+    document.getElementById('count').firstElementChild.textContent = 'All 48 destinations are already on this page. Typing only removes.';
+    return;
+  }
+  const hits = ENTRIES.filter(e => e.label.toLowerCase().includes(query) || e.group.toLowerCase().includes(query));
+  box.innerHTML = hits.map(e =>
+    '<a class="hit" href="#"><span>' + e.label + '</span><span>' + e.group + '</span><i aria-hidden="true">→</i></a>').join('');
+  document.getElementById('none').classList.toggle('is-hidden', hits.length > 0);
+  document.getElementById('count').firstElementChild.textContent = hits.length + (hits.length === 1 ? ' destination matches “' : ' destinations match “') + q.trim() + '”.';
+}
+
+const q = document.getElementById('q');
+q.addEventListener('input', () => { renderHits(q.value); renderCols(q.value, document.getElementById('cols')); });
+document.getElementById('clear').addEventListener('click', () => { q.value = ''; renderHits(''); renderCols('', document.getElementById('cols')); q.focus(); });
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); q.focus(); }
+});
+document.querySelectorAll('.queries button').forEach(b => b.addEventListener('click', () => {
+  q.value = b.dataset.q; renderHits(b.dataset.q); renderCols(b.dataset.q, document.getElementById('cols'));
+  q.focus(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}));
+
+/* The index inside a single page is written once; every render rebuilds it. */
+const cols = document.getElementById('cols');
+renderHits('');
+renderCols('', cols);
+
+/* Overlay */
+const full = document.getElementById('full');
+const fq = document.getElementById('fq');
+const btn = document.getElementById('open');
+let last = null;
+function openNav() {
+  last = document.activeElement;
+  full.dataset.open = 'true'; document.body.dataset.nav = 'open';
+  btn.setAttribute('aria-expanded', 'true');
+  document.getElementById('fcols').innerHTML = cols.innerHTML;
+  fq.focus();
+}
+function closeNav() { full.dataset.open = 'false'; delete document.body.dataset.nav; btn.setAttribute('aria-expanded', 'false'); if (last) last.focus(); }
+btn.addEventListener('click', openNav);
+document.getElementById('close').addEventListener('click', closeNav);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && full.dataset.open === 'true') closeNav(); });
+fq.addEventListener('input', () => {
+  const n = renderCols(fq.value, document.getElementById('fcols'));
+  document.getElementById('fcount').textContent = n + ' of 48 destinations';
+});
+document.getElementById('util').innerHTML = CIT.utility.map(u => '<a href="#">' + u.label + '</a>').join('');
+</script>
+</body>
+</html>
